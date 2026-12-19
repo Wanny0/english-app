@@ -1,0 +1,251 @@
+[
+  {
+    "id": "d001",
+    "topic": "카페/주문",
+    "title": "카페에서 커스텀 음료 주문하기",
+    "summary_ko": "아이스 아메리카노에 샷 추가·덜 달게 등 자연스럽게 주문하는 대화",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Hi there! What can I get started for you today?",
+        "ko": "안녕하세요! 오늘 어떤 음료로 준비해 드릴까요?"
+      },
+      {
+        "speaker": "B",
+        "en": "Hi! Can I get an iced oat milk latte, please?",
+        "ko": "안녕하세요! 아이스 귀리 우유 라떼 한 잔 주시겠어요?"
+      },
+      {
+        "speaker": "A",
+        "en": "Sure. Would you like a regular or large size?",
+        "ko": "네. 레귤러와 라지 중 어떤 사이즈로 드릴까요?"
+      },
+      {
+        "speaker": "B",
+        "en": "Large, please. And could you make it less sweet?",
+        "ko": "라지로 주세요. 그리고 덜 달게 해 주실 수 있나요?"
+      },
+      {
+        "speaker": "A",
+        "en": "No problem at all. For here or to go?",
+        "ko": "물론이죠. 드시고 가시나요, 포장해 가시나요?"
+      },
+      {
+        "speaker": "B",
+        "en": "To go, please. Thank you!",
+        "ko": "포장으로 주세요. 감사합니다!"
+      }
+    ]
+  },
+  {
+    "id": "d002",
+    "topic": "일상/약속",
+    "title": "친구와 주말 약속 잡기",
+    "summary_ko": "서로 일정을 맞춰 브런치 약속을 잡는 자연스러운 스몰토크",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Hey, are you free this Saturday morning?",
+        "ko": "안녕, 이번 주 토요일 오전에 시간 괜찮아?"
+      },
+      {
+        "speaker": "B",
+        "en": "Let me check. Yeah, I don't have any plans until 2 p.m. What's up?",
+        "ko": "확인해 볼게. 응, 오후 2시 전까진 일정 없어. 무슨 일이야?"
+      },
+      {
+        "speaker": "A",
+        "en": "A new brunch place just opened near the station. Want to try it?",
+        "ko": "역 근처에 새 브런치 가게가 열었대. 같이 가볼래?"
+      },
+      {
+        "speaker": "B",
+        "en": "Sounds awesome! I've been craving pancakes lately.",
+        "ko": "완전 좋지! 안 그래도 요즘 팬케이크가 당겼거든."
+      },
+      {
+        "speaker": "A",
+        "en": "Great! Let's meet at 11 in front of Exit 3.",
+        "ko": "좋아! 11시에 3번 출구 앞에서 보자."
+      }
+    ]
+  },
+  {
+    "id": "d003",
+    "topic": "여행/호텔",
+    "title": "호텔 체크인 & 방 문제 해결",
+    "summary_ko": "에어컨 소음 문제를 정중하게 알리고 방 교체를 요청하는 롤플레이",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Good evening, front desk. How may I help you?",
+        "ko": "안녕하세요, 프런트 데스크입니다. 무엇을 도와드릴까요?"
+      },
+      {
+        "speaker": "B",
+        "en": "Hi, I just checked into Room 504, and the air conditioner is making a loud noise.",
+        "ko": "안녕하세요, 방금 504호에 체크인했는데 에어컨에서 큰 소음이 나요."
+      },
+      {
+        "speaker": "A",
+        "en": "I'm so sorry about that. Let me check if we have another room available.",
+        "ko": "정말 죄송합니다. 다른 빈 객실이 있는지 확인해 보겠습니다."
+      },
+      {
+        "speaker": "B",
+        "en": "Thank you. Is there any chance we could get a quieter room on a higher floor?",
+        "ko": "감사합니다. 혹시 좀 더 조용한 고층 방으로 받을 수 있을까요?"
+      },
+      {
+        "speaker": "A",
+        "en": "Yes, we can move you to Room 912 right away. Here is your new key card.",
+        "ko": "네, 바로 912호로 옮겨드릴 수 있습니다. 여기 새 카드 키입니다."
+      }
+    ]
+  },
+  {
+    "id": "d004",
+    "topic": "직장/스몰토크",
+    "title": "월요일 아침 동료와 스몰토크",
+    "summary_ko": "출근 후 엘리베이터·라운지에서 주말 근황을 가볍게 나누는 대화",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Morning! How was your weekend?",
+        "ko": "좋은 아침이에요! 주말 잘 보내셨어요?"
+      },
+      {
+        "speaker": "B",
+        "en": "It was pretty relaxing. I mostly stayed home and caught up on sleep.",
+        "ko": "꽤 여유로웠어요. 주로 집에 있으면서 밀린 잠을 잤어요."
+      },
+      {
+        "speaker": "A",
+        "en": "That sounds nice. I went hiking on Sunday, and my legs are still sore.",
+        "ko": "좋네요. 저는 일요일에 등산 갔는데 다리가 아직도 뻐근해요."
+      },
+      {
+        "speaker": "B",
+        "en": "Haha, at least the weather was perfect for hiking! Ready for this week?",
+        "ko": "하하, 그래도 등산하기엔 날씨가 완벽했잖아요! 이번 주도 파이팅해요!"
+      }
+    ]
+  },
+  {
+    "id": "d005",
+    "topic": "음식/식당",
+    "title": "식당에서 주문 착오 정중히 알리기",
+    "summary_ko": "주문한 메뉴와 다른 음식이 나왔을 때 기분 상하지 않게 교환 요청하기",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Here is your pasta. Enjoy your meal!",
+        "ko": "주문하신 파스타 나왔습니다. 맛있게 드세요!"
+      },
+      {
+        "speaker": "B",
+        "en": "Excuse me, I'm afraid there's been a mix-up. I ordered the tomato pasta, not cream.",
+        "ko": "실례지만 뭔가 착오가 있는 것 같아요. 크림이 아니라 토마토 파스타를 시켰거든요."
+      },
+      {
+        "speaker": "A",
+        "en": "Oh, my apologies! I'll have the kitchen prepare the right one right away.",
+        "ko": "아, 정말 죄송합니다! 주방에 바로 말씀드려 제대로 된 메뉴로 준비해 드릴게요."
+      },
+      {
+        "speaker": "B",
+        "en": "Thank you so much. I really appreciate it.",
+        "ko": "정말 감사합니다."
+      }
+    ]
+  },
+  {
+    "id": "d006",
+    "topic": "여행/길묻기",
+    "title": "여행지에서 지하철역 길 묻기",
+    "summary_ko": "현지인에게 가장 가까운 역과 출구 방향을 자연스럽게 물어보는 대화",
+    "turns": [
+      {
+        "speaker": "B",
+        "en": "Excuse me, could you tell me where the nearest subway station is?",
+        "ko": "실례지만, 가장 가까운 지하철역이 어디 있는지 알려주실 수 있나요?"
+      },
+      {
+        "speaker": "A",
+        "en": "Sure! Walk straight down this street for two blocks and turn left at the bakery.",
+        "ko": "물론이죠! 이 길로 두 블록 쭉 직진하신 다음 빵집에서 왼쪽으로 도세요."
+      },
+      {
+        "speaker": "B",
+        "en": "Got it. Is it within walking distance from here?",
+        "ko": "알겠습니다. 여기서 걸어갈 수 있는 거리인가요?"
+      },
+      {
+        "speaker": "A",
+        "en": "Yes, it only takes about five minutes on foot.",
+        "ko": "네, 걸어서 5분 정도밖에 안 걸려요."
+      }
+    ]
+  },
+  {
+    "id": "d007",
+    "topic": "쇼핑/교환",
+    "title": "매장에서 사이즈 교환 요청하기",
+    "summary_ko": "어제 산 옷이 작아서 영수증을 가지고 다른 사이즈로 교환하는 대화",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Hi, welcome! How can I help you today?",
+        "ko": "안녕하세요, 어서 오세요! 무엇을 도와드릴까요?"
+      },
+      {
+        "speaker": "B",
+        "en": "Hi, I bought this jacket yesterday, and I'd like to exchange it for a larger size.",
+        "ko": "안녕하세요, 어제 이 재킷을 샀는데 더 큰 사이즈로 교환하고 싶어요."
+      },
+      {
+        "speaker": "A",
+        "en": "Sure thing. Do you happen to have the receipt with you?",
+        "ko": "물론이죠. 혹시 영수증 가지고 계신가요?"
+      },
+      {
+        "speaker": "B",
+        "en": "Yes, here it is. And the tag is still attached.",
+        "ko": "네, 여기 있어요. 택도 그대로 붙어 있어요."
+      },
+      {
+        "speaker": "A",
+        "en": "Perfect! Let me grab a size Large for you right now.",
+        "ko": "완벽하네요! 지금 바로 라지 사이즈로 가져다드릴게요."
+      }
+    ]
+  },
+  {
+    "id": "d008",
+    "topic": "롤플레이/약속변경",
+    "title": "급한 일로 약속 시간 변경하기",
+    "summary_ko": "오픽 롤플레이 단골: 회사 일로 늦거나 날짜를 미루고 대안 제시하기",
+    "turns": [
+      {
+        "speaker": "A",
+        "en": "Hey! Are we still on for dinner at 6:30 tonight?",
+        "ko": "안녕! 오늘 저녁 6시 반 저녁 약속 그대로지?"
+      },
+      {
+        "speaker": "B",
+        "en": "I'm so sorry, something urgent came up at work. Would it be possible to move it to 7:30?",
+        "ko": "정말 미안해, 회사에 갑자기 급한 일이 생겼어. 혹시 7시 반으로 옮기는 거 가능할까?"
+      },
+      {
+        "speaker": "A",
+        "en": "No worries at all! 7:30 actually works even better for me.",
+        "ko": "전혀 괜찮아! 7시 반이 사실 나한테도 더 잘 맞아."
+      },
+      {
+        "speaker": "B",
+        "en": "Thank you for understanding! Dinner is on me tonight—I'll make it up to you.",
+        "ko": "이해해 줘서 고마워! 오늘 저녁은 내가 살게, 꼭 만회할게."
+      }
+    ]
+  }
+]

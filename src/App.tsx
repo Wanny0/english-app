@@ -4,6 +4,7 @@ import {
   GraduationCap,
   Home,
   MessageSquareQuote,
+  Mic,
   Settings,
   Sparkles
 } from 'lucide-react';
@@ -12,6 +13,7 @@ import { ExpressionsView } from './components/ExpressionsView';
 import { GrammarView } from './components/GrammarView';
 import { HomeView } from './components/HomeView';
 import { QuizCenterView } from './components/QuizCenterView';
+import { SpeakingView } from './components/SpeakingView';
 import { VocabView } from './components/VocabView';
 import {
   DEFAULT_EXPRESSIONS,
@@ -240,6 +242,10 @@ export function App() {
           />
         )}
 
+        {tab === 'speaking' && (
+          <SpeakingView expressions={expressions} settings={settings} />
+        )}
+
         {tab === 'data' && (
           <DataManagerView
             vocab={vocab}
@@ -320,6 +326,13 @@ export function App() {
         >
           <Sparkles size={20} />
           <span>퀴즈</span>
+        </button>
+        <button
+          className={`nav-item ${tab === 'speaking' ? 'active' : ''}`}
+          onClick={() => setTab('speaking')}
+        >
+          <Mic size={20} />
+          <span>회화</span>
         </button>
       </nav>
     </div>
