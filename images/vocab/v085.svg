@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="240" rx="18" fill="url(#g)" />
+  <circle cx="420" cy="40" r="70" fill="rgba(255,255,255,0.08)" />
+  <circle cx="50" cy="210" r="60" fill="rgba(255,255,255,0.08)" />
+  
+        <polygon points="240,78 296,168 184,168" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="240" y1="108" x2="240" y2="138" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="240" cy="153" r="4" fill="#fff"/>
+      
+  <rect x="18" y="16" width="96" height="26" rx="13" fill="rgba(15,23,42,0.28)" />
+  <text x="66" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">돌발/문제해결</text>
+  <rect x="408" y="16" width="54" height="26" rx="13" fill="rgba(255,255,255,0.24)" />
+  <text x="435" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff">IH</text>
+  <rect x="18" y="190" width="444" height="34" rx="10" fill="rgba(15,23,42,0.32)" />
+  <text x="240" y="211" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#fee2e2">two road signs choice plan B</text>
+</svg>
