@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BookOpen, CheckCircle2, Volume2 } from 'lucide-react';
 import type { AppSettings, GrammarItem, UserProgress } from '../types/models';
 import { makeProgressKey } from '../utils/storage';
-import { speakEnglish } from '../utils/tts';
+import { playAudioWithFallback } from '../utils/tts';
 
 interface GrammarViewProps {
   grammar: GrammarItem[];
@@ -95,7 +95,14 @@ export function GrammarView({
             <strong>⭕ 자연스러운 영어</strong>
             <button
               className="btn btn-soft btn-sm"
-              onClick={() => speakEnglish(current.right_example, settings.ttsRate, settings.ttsLang)}
+              onClick={() =>
+                playAudioWithFallback(
+                  `./audio/grammar/${current.id}.mp3`,
+                  current.right_example,
+                  settings.ttsRate,
+                  settings.ttsLang
+                )
+              }
             >
               <Volume2 size={14} /> 듣기
             </button>

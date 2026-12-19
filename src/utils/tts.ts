@@ -6,6 +6,7 @@ export interface TtsCallbacks {
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let activeAudio: HTMLAudioElement | null = null;
 let speakTimer: number | null = null;
 
 export function isTtsSupported(): boolean {
@@ -24,13 +25,23 @@ export function initTtsVoices(): void {
 }
 
 export function stopSpeaking(): void {
-  if (!isTtsSupported()) return;
   if (speakTimer !== null) {
     window.clearTimeout(speakTimer);
     speakTimer = null;
   }
+  if (activeAudio) {
+    try {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    } catch {
+      // ignore
+    }
+    activeAudio = null;
+  }
   activeUtterance = null;
-  window.speechSynthesis.cancel();
+  if (isTtsSupported()) {
+    window.speechSynthesis.cancel();
+  }
 }
 
 export function speakEnglish(
@@ -69,7 +80,6 @@ export function speakEnglish(
     utterance.pitch = 1.0;
 
     const voices = cachedVoices.length > 0 ? cachedVoices : synth.getVoices();
-    // 오프라인(localService) 영어 음성을 우선 선택하고, 없으면 기기 기본 엔진(lang)에 맡긴다.
     const localMatch =
       voices.find((v) => v.localService && v.lang === lang) ||
       voices.find((v) => v.localService && v.lang.startsWith('en'));
@@ -91,7 +101,7 @@ export function speakEnglish(
         activeUtterance = null;
       }
       callbacks?.onError?.(
-        '음성을 재생할 수 없습니다. 안드로이드 설정 → 글자 읽어주기(TTS)에서 영어 음성을 확인해 주세요.'
+        '음성을 재생할 수 없습니다. 기기 소리 크기 또는 TTS 설정을 확인해 주세요.'
       );
     };
 
@@ -104,4 +114,49 @@ export function speakEnglish(
   } else {
     runSpeak();
   }
+}
+
+/**
+ * 사전 녹음된 AI 원어민 MP3를 우선 재생하고, 파일이 없으면 브라우저 TTS로 폴백한다.
+ */
+export function playAudioWithFallback(
+  audioUrl: string | undefined,
+  fallbackText: string,
+  rate = 0.95,
+  lang: 'en-US' | 'en-GB' = 'en-US',
+  callbacks?: TtsCallbacks
+): void {
+  stopSpeaking();
+
+  if (!audioUrl) {
+    speakEnglish(fallbackText, rate, lang, callbacks);
+    return;
+  }
+
+  const audio = new Audio(audioUrl);
+  audio.playbackRate = rate;
+  activeAudio = audio;
+
+  audio.onplay = () => {
+    callbacks?.onStart?.();
+  };
+  audio.onended = () => {
+    if (activeAudio === audio) {
+      activeAudio = null;
+    }
+    callbacks?.onEnd?.();
+  };
+  audio.onerror = () => {
+    if (activeAudio === audio) {
+      activeAudio = null;
+    }
+    speakEnglish(fallbackText, rate, lang, callbacks);
+  };
+
+  audio.play().catch(() => {
+    if (activeAudio === audio) {
+      activeAudio = null;
+    }
+    speakEnglish(fallbackText, rate, lang, callbacks);
+  });
 }

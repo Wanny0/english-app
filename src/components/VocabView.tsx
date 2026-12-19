@@ -10,7 +10,7 @@ import {
 import type { AppSettings, UserProgress, VocabItem } from '../types/models';
 import { isDueForReview, type SrsRating } from '../utils/srs';
 import { makeProgressKey } from '../utils/storage';
-import { speakEnglish } from '../utils/tts';
+import { playAudioWithFallback } from '../utils/tts';
 
 interface VocabViewProps {
   vocab: VocabItem[];
@@ -81,9 +81,13 @@ export function VocabView({
     setImgError(false);
   }, [current?.id]);
 
-  const playAudio = (text: string, rate = settings.ttsRate) => {
+  const playVocabAudio = (
+    audioPath: string | undefined,
+    fallbackText: string,
+    rate = settings.ttsRate
+  ) => {
     setTtsNotice('');
-    speakEnglish(text, rate, settings.ttsLang, {
+    playAudioWithFallback(audioPath, fallbackText, rate, settings.ttsLang, {
       onStart: () => setIsSpeaking(true),
       onEnd: () => setIsSpeaking(false),
       onError: (msg) => {
@@ -93,13 +97,14 @@ export function VocabView({
     });
   };
 
+  // 실전 퀴즈: 영어 + 한글 뜻이 함께 나오는 4지선다 보기 생성
   const quizOptions = useMemo(() => {
     if (!current || vocab.length === 0) return [];
     const others = vocab
       .filter((v) => v.id !== current.id)
       .sort((a, b) => a.word.localeCompare(b.word));
-    const distractors = others.slice(0, 3).map((v) => v.meaning_ko);
-    const all = [current.meaning_ko, ...distractors];
+    const distractors = others.slice(0, 3);
+    const all = [current, ...distractors];
     const shift = current.id.charCodeAt(current.id.length - 1) % all.length;
     return [...all.slice(shift), ...all.slice(0, shift)];
   }, [current, vocab]);
@@ -129,6 +134,8 @@ export function VocabView({
 
   const progress = progressMap[makeProgressKey('vocab', current.id)];
   const showImage = Boolean(current.image_url) && !imgError;
+  const wordAudioUrl = `./audio/vocab/${current.id}.mp3`;
+  const exampleAudioUrl = `./audio/vocab/${current.id}_ex.mp3`;
 
   return (
     <>
@@ -163,7 +170,7 @@ export function VocabView({
         ))}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
         <span className="muted">
           {safeIndex + 1} / {filtered.length} ({current.opic_topic})
         </span>
@@ -177,7 +184,10 @@ export function VocabView({
       </div>
 
       {ttsNotice && (
-        <div className="tip-box" style={{ background: '#fef2f2', borderColor: '#fecaca', color: '#991b1b' }}>
+        <div
+          className="tip-box"
+          style={{ background: '#fef2f2', borderColor: '#fecaca', color: '#991b1b' }}
+        >
           ⚠️ {ttsNotice}
         </div>
       )}
@@ -201,24 +211,24 @@ export function VocabView({
                       style={{
                         display: 'flex',
                         justifyContent: 'space-between',
-                        fontSize: '0.76rem',
+                        fontSize: '0.74rem',
                         opacity: 0.92
                       }}
                     >
                       <span>
-                        <ImageIcon size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                        연상 장면 키워드
+                        <ImageIcon size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                        연상 장면
                       </span>
                       <span>{current.level || 'IM'}</span>
                     </div>
-                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
                       {current.image_keyword || current.opic_topic}
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <div style={{ textAlign: 'center', marginTop: 6 }}>
+                  <div style={{ textAlign: 'center' }}>
                     <span className="tag tag-blue">{current.part_of_speech}</span>
                   </div>
                   <div className="word-title">{current.word}</div>
@@ -227,13 +237,13 @@ export function VocabView({
                   <div className="tts-row" onClick={(e) => e.stopPropagation()}>
                     <button
                       className="btn btn-soft btn-sm"
-                      onClick={() => playAudio(current.word, settings.ttsRate)}
+                      onClick={() => playVocabAudio(wordAudioUrl, current.word, settings.ttsRate)}
                     >
-                      <Volume2 size={15} /> {isSpeaking ? '재생 중...' : '듣기'}
+                      <Volume2 size={14} /> {isSpeaking ? '재생 중' : '듣기'}
                     </button>
                     <button
                       className="btn btn-secondary btn-sm"
-                      onClick={() => playAudio(current.word, 0.72)}
+                      onClick={() => playVocabAudio(wordAudioUrl, current.word, 0.72)}
                     >
                       천천히 0.7x
                     </button>
@@ -241,61 +251,61 @@ export function VocabView({
                       className="btn btn-secondary btn-sm"
                       onClick={() => setShowTip((s) => !s)}
                     >
-                      <HelpCircle size={15} /> 연상 팁
+                      <HelpCircle size={14} /> 연상 팁
                     </button>
                   </div>
 
                   {showTip && current.memory_tip && (
-                    <div className="tip-box" onClick={(e) => e.stopPropagation()}>
+                    <div className="tip-box" style={{ marginTop: 6 }} onClick={(e) => e.stopPropagation()}>
                       💡 {current.memory_tip}
                     </div>
                   )}
                 </div>
 
-                <div className="muted" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
-                  카드를 탭하면 뜻과 회화 예문이 나옵니다
+                <div className="muted" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
+                  카드를 탭하면 뜻·회화 예문이 나옵니다
                 </div>
               </div>
 
               {/* 뒷면 */}
               <div className="flashcard-face flashcard-back">
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: '1.25rem', color: '#1d4ed8' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <strong style={{ fontSize: '1.15rem', color: '#1d4ed8' }}>
                       {current.meaning_ko}
                     </strong>
                     <button
                       className="btn btn-soft btn-sm"
                       onClick={(e) => {
                         e.stopPropagation();
-                        playAudio(current.example_en, settings.ttsRate);
+                        playVocabAudio(exampleAudioUrl, current.example_en, settings.ttsRate);
                       }}
                     >
-                      <Volume2 size={15} /> 예문 듣기
+                      <Volume2 size={14} /> 예문 듣기
                     </button>
                   </div>
 
-                  <div className="example-box" style={{ marginTop: 10 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{current.example_en}</div>
-                    <div className="muted" style={{ marginTop: 4 }}>
+                  <div className="example-box" style={{ marginTop: 8 }}>
+                    <div style={{ fontWeight: 700 }}>{current.example_en}</div>
+                    <div className="muted" style={{ marginTop: 3, fontSize: '0.82rem' }}>
                       {current.example_ko}
                     </div>
                   </div>
 
                   {current.memory_tip && (
-                    <div className="tip-box" style={{ marginTop: 10 }}>
-                      <strong>연상 이미지:</strong> {current.memory_tip}
+                    <div className="tip-box" style={{ marginTop: 8 }}>
+                      <strong>연상:</strong> {current.memory_tip}
                     </div>
                   )}
 
                   {current.nuance_note && (
-                    <div style={{ marginTop: 10, fontSize: '0.84rem', color: '#334155' }}>
-                      <strong>회화 팁:</strong> {current.nuance_note}
+                    <div style={{ marginTop: 8, fontSize: '0.8rem', color: '#334155' }}>
+                      <strong>팁:</strong> {current.nuance_note}
                     </div>
                   )}
 
                   {current.synonyms && (
-                    <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                       {current.synonyms.split('|').map((syn) => (
                         <span key={syn} className="tag">
                           ≈ {syn.trim()}
@@ -305,7 +315,7 @@ export function VocabView({
                   )}
                 </div>
 
-                <div className="muted" style={{ textAlign: 'center', fontSize: '0.78rem', marginTop: 10 }}>
+                <div className="muted" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
                   다시 탭하면 앞면으로 돌아갑니다
                 </div>
               </div>
@@ -313,39 +323,36 @@ export function VocabView({
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-            <button className="btn btn-danger" onClick={() => handleRate('again')}>
-              <RotateCcw size={15} /> 모름
+            <button className="btn btn-danger btn-sm" style={{ padding: '10px 8px' }} onClick={() => handleRate('again')}>
+              <RotateCcw size={14} /> 모름
             </button>
-            <button className="btn btn-warning" onClick={() => handleRate('hard')}>
+            <button className="btn btn-warning btn-sm" style={{ padding: '10px 8px' }} onClick={() => handleRate('hard')}>
               헷갈림
             </button>
-            <button className="btn btn-success" onClick={() => handleRate('good')}>
-              <CheckCircle2 size={15} /> 암기 완료
+            <button className="btn btn-success btn-sm" style={{ padding: '10px 8px' }} onClick={() => handleRate('good')}>
+              <CheckCircle2 size={14} /> 암기 완료
             </button>
           </div>
         </>
       )}
 
       {mode === 'recall' && (
-        <section className="card">
+        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {showImage && (
             <img
               src={current.image_url}
               alt={current.image_keyword || current.word}
-              className="vocab-image"
-              style={{ marginBottom: 10 }}
+              className="vocab-image vocab-image-sm"
               onError={() => setImgError(true)}
             />
           )}
-          <div className="muted" style={{ marginBottom: 6 }}>
-            뜻과 예문 빈칸을 보고 영단어를 떠올려 보세요!
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <strong style={{ fontSize: '1.15rem', color: '#1d4ed8' }}>{current.meaning_ko}</strong>
+            <span className="tag tag-blue">{current.part_of_speech}</span>
           </div>
-          <h2 style={{ margin: '4px 0 10px', color: '#1d4ed8' }}>{current.meaning_ko}</h2>
 
           {current.memory_tip && (
-            <div className="tip-box" style={{ marginBottom: 10 }}>
-              💡 연상 힌트: {current.memory_tip}
-            </div>
+            <div className="tip-box">💡 {current.memory_tip}</div>
           )}
 
           <div className="example-box">
@@ -354,7 +361,7 @@ export function VocabView({
                 ? current.example_en
                 : maskWordInSentence(current.example_en, current.word)}
             </div>
-            <div className="muted" style={{ marginTop: 4 }}>
+            <div className="muted" style={{ marginTop: 3, fontSize: '0.82rem' }}>
               {current.example_ko}
             </div>
           </div>
@@ -362,26 +369,18 @@ export function VocabView({
           {!recallRevealed ? (
             <button
               className="btn btn-primary btn-block"
-              style={{ marginTop: 14 }}
               onClick={() => {
                 setRecallRevealed(true);
-                playAudio(current.word, settings.ttsRate);
+                playVocabAudio(wordAudioUrl, current.word, settings.ttsRate);
               }}
             >
               <Eye size={16} /> 정답 확인 & 발음 듣기
             </button>
           ) : (
-            <div style={{ marginTop: 14 }}>
-              <div
-                style={{
-                  textAlign: 'center',
-                  fontSize: '1.5rem',
-                  fontWeight: 800,
-                  marginBottom: 10
-                }}
-              >
+            <div>
+              <div style={{ textAlign: 'center', fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>
                 {current.word}{' '}
-                <span className="muted" style={{ fontSize: '0.9rem' }}>
+                <span className="muted" style={{ fontSize: '0.85rem' }}>
                   {current.phonetic}
                 </span>
               </div>
@@ -399,28 +398,34 @@ export function VocabView({
       )}
 
       {mode === 'quiz' && (
-        <section className="card">
+        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="muted">다음 단어의 뜻으로 알맞은 것은?</span>
+            <span className="muted" style={{ fontSize: '0.82rem' }}>
+              빈칸에 들어갈 알맞은 단어와 뜻을 고르세요
+            </span>
             <button
               className="btn btn-soft btn-sm"
-              onClick={() => playAudio(current.word, settings.ttsRate)}
+              onClick={() => playVocabAudio(exampleAudioUrl, current.example_en, settings.ttsRate)}
             >
-              <Volume2 size={15} /> 듣기
+              <Volume2 size={14} /> 예문 듣기
             </button>
           </div>
 
-          <div className="word-title" style={{ margin: '14px 0 6px' }}>
-            {current.word}
-          </div>
-          <div className="muted" style={{ textAlign: 'center', marginBottom: 14 }}>
-            예문: {current.example_en}
+          <div className="example-box">
+            <div style={{ fontWeight: 700 }}>
+              {selectedChoice
+                ? current.example_en
+                : maskWordInSentence(current.example_en, current.word)}
+            </div>
+            <div className="muted" style={{ marginTop: 3, fontSize: '0.8rem' }}>
+              {current.example_ko}
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {quizOptions.map((option) => {
-              const isSelected = selectedChoice === option;
-              const isCorrect = option === current.meaning_ko;
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {quizOptions.map((opt) => {
+              const isSelected = selectedChoice === opt.id;
+              const isCorrect = opt.id === current.id;
               let cls = 'quiz-option';
               if (selectedChoice) {
                 if (isCorrect) cls += ' correct';
@@ -428,33 +433,31 @@ export function VocabView({
               }
               return (
                 <button
-                  key={option}
+                  key={opt.id}
                   className={cls}
                   disabled={selectedChoice !== null}
                   onClick={() => {
-                    setSelectedChoice(option);
+                    setSelectedChoice(opt.id);
                     onRateVocab(current.id, isCorrect ? 'good' : 'again');
-                    playAudio(current.example_en, settings.ttsRate);
+                    playVocabAudio(exampleAudioUrl, current.example_en, settings.ttsRate);
                   }}
                 >
-                  {option}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <strong>{opt.word}</strong>
+                    <span className="muted" style={{ fontSize: '0.82rem', textAlign: 'right' }}>
+                      {opt.meaning_ko}
+                    </span>
+                  </div>
                 </button>
               );
             })}
           </div>
 
           {selectedChoice && (
-            <div style={{ marginTop: 14 }}>
-              <div className="tip-box" style={{ marginBottom: 10 }}>
-                {selectedChoice === current.meaning_ko
-                  ? '✅ 정답입니다! '
-                  : `❌ 오답입니다. 정답은 "${current.meaning_ko}" 입니다. `}
-                {current.example_ko}
-              </div>
-              <button className="btn btn-primary btn-block" onClick={goNext}>
-                다음 문제 →
-              </button>
-            </div>
+            <button className="btn btn-primary btn-block" onClick={goNext}>
+              {selectedChoice === current.id ? '✅ 정답! ' : `❌ 정답: ${current.word} — `}
+              다음 문제 →
+            </button>
           )}
         </section>
       )}

@@ -1,22 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 144">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ec4899" />
-      <stop offset="100%" stop-color="#be185d" />
+    <linearGradient id="bg_v070" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#0e7490" />
     </linearGradient>
   </defs>
-  <rect width="480" height="240" rx="18" fill="url(#g)" />
-  <circle cx="420" cy="40" r="70" fill="rgba(255,255,255,0.08)" />
-  <circle cx="50" cy="210" r="60" fill="rgba(255,255,255,0.08)" />
-  
-        <rect x="192" y="102" width="96" height="76" rx="10" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="3.5"/>
-        <path d="M216 102 V92 C216 78 264 78 264 92 V102" fill="none" stroke="#fff" stroke-width="3.5"/>
-        <circle cx="240" cy="140" r="14" fill="#fff" opacity="0.88"/>
-      
-  <rect x="18" y="16" width="96" height="26" rx="13" fill="rgba(15,23,42,0.28)" />
-  <text x="66" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">쇼핑/기술</text>
-  <rect x="408" y="16" width="54" height="26" rx="13" fill="rgba(255,255,255,0.24)" />
-  <text x="435" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff">IM</text>
-  <rect x="18" y="190" width="444" height="34" rx="10" fill="rgba(15,23,42,0.32)" />
-  <text x="240" y="211" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#fce7f3">delivery box doorstep quick app</text>
+  <rect width="480" height="144" rx="16" fill="url(#bg_v070)" />
+  <circle cx="413" cy="62" r="54" fill="rgba(255,255,255,0.10)" />
+  <circle cx="87" cy="124" r="42" fill="rgba(255,255,255,0.09)" />
+  <rect x="14" y="12" width="104" height="24" rx="12" fill="rgba(15,23,42,0.28)" />
+  <text x="66" y="28" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">쇼핑/기술</text>
+  <rect x="414" y="12" width="52" height="24" rx="12" fill="rgba(255,255,255,0.24)" />
+  <text x="440" y="28" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" fill="#ffffff">IM</text>
+  <text x="215" y="78" font-size="48" text-anchor="middle" dominant-baseline="central">🚚</text>
+  <text x="272" y="82" font-size="34" text-anchor="middle" dominant-baseline="central">🚪</text>
+  <rect x="14" y="110" width="452" height="24" rx="8" fill="rgba(15,23,42,0.32)" />
+  <text x="240" y="126" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#f8fafc">delivery box doorstep quick app</text>
 </svg>

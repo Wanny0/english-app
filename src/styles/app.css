@@ -56,7 +56,7 @@ textarea {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  padding: 14px 18px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,33 +64,33 @@ textarea {
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .header-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--primary);
   background: var(--primary-light);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
 .app-main {
   flex: 1;
-  padding: 16px 16px 92px;
+  padding: 10px 14px 74px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 13px 14px;
   box-shadow: var(--shadow);
 }
 
@@ -265,16 +265,15 @@ textarea {
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
-/* 3D Flashcard */
+/* 3D Flashcard — CSS Grid stacking으로 버튼 겹침 방지 */
 .flashcard-scene {
   perspective: 1100px;
   cursor: pointer;
 }
 
 .flashcard-inner {
-  position: relative;
+  display: grid;
   width: 100%;
-  min-height: 330px;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
 }
@@ -284,93 +283,82 @@ textarea {
 }
 
 .flashcard-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: 18px;
+  padding: 12px 14px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .flashcard-back {
   transform: rotateY(180deg);
-  overflow-y: auto;
 }
 
 .visual-banner {
-  border-radius: 14px;
-  padding: 14px;
+  border-radius: 12px;
+  padding: 10px 12px;
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .vocab-image {
   width: 100%;
-  aspect-ratio: 2 / 1;
+  height: 102px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 12px;
   display: block;
   border: 1px solid var(--border);
 }
 
-.visual-home {
-  background: linear-gradient(135deg, #f97316, #ea580c);
-}
-
-.visual-leisure {
-  background: linear-gradient(135deg, #10b981, #0d9488);
-}
-
-.visual-travel {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-}
-
-.visual-work {
-  background: linear-gradient(135deg, #6366f1, #7c3aed);
+.vocab-image-sm {
+  height: 82px;
 }
 
 .word-title {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  margin: 8px 0 2px;
+  margin: 4px 0 0;
   text-align: center;
 }
 
 .word-phonetic {
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .tts-row {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin: 8px 0;
+  gap: 6px;
+  margin: 6px 0 2px;
 }
 
 .tip-box {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 0.85rem;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
   color: #1e3a8a;
 }
 
 .example-box {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.88rem;
 }
 
 .compare-wrong {
@@ -392,12 +380,13 @@ textarea {
 .quiz-option {
   width: 100%;
   text-align: left;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--surface);
   cursor: pointer;
   font-weight: 600;
+  font-size: 0.88rem;
   transition: border-color 0.15s, background 0.15s;
 }
 

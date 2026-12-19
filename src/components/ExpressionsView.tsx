@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, Plus, Trash2, Volume2 } from 'lucide-react';
 import type { AppSettings, ExpressionItem, UserProgress } from '../types/models';
 import { makeProgressKey } from '../utils/storage';
-import { speakEnglish } from '../utils/tts';
+import { playAudioWithFallback } from '../utils/tts';
 
 interface ExpressionsViewProps {
   expressions: ExpressionItem[];
@@ -156,7 +156,14 @@ export function ExpressionsView({
               <div style={{ display: 'flex', gap: 6 }}>
                 <button
                   className="btn btn-soft btn-sm"
-                  onClick={() => speakEnglish(item.dialogue_a_en, settings.ttsRate, settings.ttsLang)}
+                  onClick={() =>
+                    playAudioWithFallback(
+                      item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3`,
+                      item.dialogue_a_en,
+                      settings.ttsRate,
+                      settings.ttsLang
+                    )
+                  }
                 >
                   <Volume2 size={14} /> 듣기
                 </button>
