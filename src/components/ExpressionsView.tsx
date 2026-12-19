@@ -329,8 +329,32 @@ export function ExpressionsView({
 
               <div className="example-box">
                 {item.dialogue_q && (
-                  <div className="muted" style={{ fontSize: '0.82rem', marginBottom: 4 }}>
-                    Q. {item.dialogue_q}
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 8,
+                      marginBottom: 4
+                    }}
+                  >
+                    <span className="muted" style={{ fontSize: '0.82rem' }}>
+                      Q. {item.dialogue_q}
+                    </span>
+                    <button
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: '2px 7px', fontSize: '0.72rem', flexShrink: 0 }}
+                      onClick={() =>
+                        playAudioWithFallback(
+                          item.is_custom ? undefined : `./audio/expressions/${item.id}_q.mp3`,
+                          item.dialogue_q || '',
+                          settings.ttsRate,
+                          settings.ttsLang
+                        )
+                      }
+                    >
+                      <Volume2 size={12} /> Q 듣기
+                    </button>
                   </div>
                 )}
                 {showEng ? (
