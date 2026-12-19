@@ -50,7 +50,7 @@ export default defineConfig({
             options: {
               cacheName: 'opic-audio-cache',
               expiration: {
-                maxEntries: 1000,
+                maxEntries: 2000,
                 maxAgeSeconds: 60 * 60 * 24 * 365
               },
               cacheableResponse: {
