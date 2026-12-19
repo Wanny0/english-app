@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Eye,
@@ -54,6 +54,9 @@ export function VocabView({
   const [showTip, setShowTip] = useState(false);
   const [recallRevealed, setRecallRevealed] = useState(false);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [imgError, setImgError] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [ttsNotice, setTtsNotice] = useState('');
 
   const topics = useMemo(() => {
     const unique = Array.from(new Set(vocab.map((v) => v.opic_topic)));
@@ -74,6 +77,22 @@ export function VocabView({
   const safeIndex = filtered.length > 0 ? index % filtered.length : 0;
   const current = filtered[safeIndex];
 
+  useEffect(() => {
+    setImgError(false);
+  }, [current?.id]);
+
+  const playAudio = (text: string, rate = settings.ttsRate) => {
+    setTtsNotice('');
+    speakEnglish(text, rate, settings.ttsLang, {
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+      onError: (msg) => {
+        setIsSpeaking(false);
+        setTtsNotice(msg);
+      }
+    });
+  };
+
   const quizOptions = useMemo(() => {
     if (!current || vocab.length === 0) return [];
     const others = vocab
@@ -81,7 +100,6 @@ export function VocabView({
       .sort((a, b) => a.word.localeCompare(b.word));
     const distractors = others.slice(0, 3).map((v) => v.meaning_ko);
     const all = [current.meaning_ko, ...distractors];
-    // 결정적 섞기 (현재 단어 id 기반)
     const shift = current.id.charCodeAt(current.id.length - 1) % all.length;
     return [...all.slice(shift), ...all.slice(0, shift)];
   }, [current, vocab]);
@@ -91,6 +109,7 @@ export function VocabView({
     setShowTip(false);
     setRecallRevealed(false);
     setSelectedChoice(null);
+    setTtsNotice('');
     setIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
   };
 
@@ -109,6 +128,7 @@ export function VocabView({
   }
 
   const progress = progressMap[makeProgressKey('vocab', current.id)];
+  const showImage = Boolean(current.image_url) && !imgError;
 
   return (
     <>
@@ -135,6 +155,7 @@ export function VocabView({
               setFlipped(false);
               setRecallRevealed(false);
               setSelectedChoice(null);
+              setTtsNotice('');
             }}
           >
             {topic}
@@ -155,27 +176,49 @@ export function VocabView({
         </span>
       </div>
 
+      {ttsNotice && (
+        <div className="tip-box" style={{ background: '#fef2f2', borderColor: '#fecaca', color: '#991b1b' }}>
+          ⚠️ {ttsNotice}
+        </div>
+      )}
+
       {mode === 'card' && (
         <>
           <div className="flashcard-scene" onClick={() => setFlipped((f) => !f)}>
             <div className={`flashcard-inner ${flipped ? 'flipped' : ''}`}>
               {/* 앞면 */}
               <div className="flashcard-face">
-                <div className={`visual-banner ${getTopicVisualClass(current.opic_topic)}`}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', opacity: 0.92 }}>
-                    <span>
-                      <ImageIcon size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                      연상 장면 키워드
-                    </span>
-                    <span>{current.level || 'IM'}</span>
+                {showImage ? (
+                  <img
+                    src={current.image_url}
+                    alt={current.image_keyword || current.word}
+                    className="vocab-image"
+                    onError={() => setImgError(true)}
+                  />
+                ) : (
+                  <div className={`visual-banner ${getTopicVisualClass(current.opic_topic)}`}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        fontSize: '0.76rem',
+                        opacity: 0.92
+                      }}
+                    >
+                      <span>
+                        <ImageIcon size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                        연상 장면 키워드
+                      </span>
+                      <span>{current.level || 'IM'}</span>
+                    </div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                      {current.image_keyword || current.opic_topic}
+                    </div>
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                    {current.image_keyword || current.opic_topic}
-                  </div>
-                </div>
+                )}
 
                 <div>
-                  <div style={{ textAlign: 'center' }}>
+                  <div style={{ textAlign: 'center', marginTop: 6 }}>
                     <span className="tag tag-blue">{current.part_of_speech}</span>
                   </div>
                   <div className="word-title">{current.word}</div>
@@ -184,13 +227,13 @@ export function VocabView({
                   <div className="tts-row" onClick={(e) => e.stopPropagation()}>
                     <button
                       className="btn btn-soft btn-sm"
-                      onClick={() => speakEnglish(current.word, settings.ttsRate, settings.ttsLang)}
+                      onClick={() => playAudio(current.word, settings.ttsRate)}
                     >
-                      <Volume2 size={15} /> 듣기
+                      <Volume2 size={15} /> {isSpeaking ? '재생 중...' : '듣기'}
                     </button>
                     <button
                       className="btn btn-secondary btn-sm"
-                      onClick={() => speakEnglish(current.word, 0.72, settings.ttsLang)}
+                      onClick={() => playAudio(current.word, 0.72)}
                     >
                       천천히 0.7x
                     </button>
@@ -225,7 +268,7 @@ export function VocabView({
                       className="btn btn-soft btn-sm"
                       onClick={(e) => {
                         e.stopPropagation();
-                        speakEnglish(current.example_en, settings.ttsRate, settings.ttsLang);
+                        playAudio(current.example_en, settings.ttsRate);
                       }}
                     >
                       <Volume2 size={15} /> 예문 듣기
@@ -285,6 +328,15 @@ export function VocabView({
 
       {mode === 'recall' && (
         <section className="card">
+          {showImage && (
+            <img
+              src={current.image_url}
+              alt={current.image_keyword || current.word}
+              className="vocab-image"
+              style={{ marginBottom: 10 }}
+              onError={() => setImgError(true)}
+            />
+          )}
           <div className="muted" style={{ marginBottom: 6 }}>
             뜻과 예문 빈칸을 보고 영단어를 떠올려 보세요!
           </div>
@@ -313,7 +365,7 @@ export function VocabView({
               style={{ marginTop: 14 }}
               onClick={() => {
                 setRecallRevealed(true);
-                speakEnglish(current.word, settings.ttsRate, settings.ttsLang);
+                playAudio(current.word, settings.ttsRate);
               }}
             >
               <Eye size={16} /> 정답 확인 & 발음 듣기
@@ -352,7 +404,7 @@ export function VocabView({
             <span className="muted">다음 단어의 뜻으로 알맞은 것은?</span>
             <button
               className="btn btn-soft btn-sm"
-              onClick={() => speakEnglish(current.word, settings.ttsRate, settings.ttsLang)}
+              onClick={() => playAudio(current.word, settings.ttsRate)}
             >
               <Volume2 size={15} /> 듣기
             </button>
@@ -382,7 +434,7 @@ export function VocabView({
                   onClick={() => {
                     setSelectedChoice(option);
                     onRateVocab(current.id, isCorrect ? 'good' : 'again');
-                    speakEnglish(current.example_en, settings.ttsRate, settings.ttsLang);
+                    playAudio(current.example_en, settings.ttsRate);
                   }}
                 >
                   {option}

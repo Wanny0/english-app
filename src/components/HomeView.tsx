@@ -1,4 +1,4 @@
-import { Flame, Layers, MessageCircle, Play, Sparkles } from 'lucide-react';
+import { Flame, Layers, MessageCircle, Play, Sparkles, Target } from 'lucide-react';
 import type {
   ExpressionItem,
   GrammarItem,
@@ -45,6 +45,19 @@ export function HomeView({
     (e) => progressMap[makeProgressKey('expression', e.id)]?.status === 'mastered'
   ).length;
 
+  const now = Date.now();
+  const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const weeklyStudiedVocab = Object.values(progressMap).filter(
+    (p) => p.item_type === 'vocab' && new Date(p.last_studied_at).getTime() >= sevenDaysAgo
+  ).length;
+
+  const todayStudiedVocab = Object.values(progressMap).filter(
+    (p) => p.item_type === 'vocab' && p.last_studied_at?.slice(0, 10) === todayStr
+  ).length;
+
+  const weeklyPct = Math.min(100, Math.round((weeklyStudiedVocab / 100) * 100));
   const vocabPct = vocab.length ? Math.round((masteredVocabCount / vocab.length) * 100) : 0;
 
   return (
@@ -76,7 +89,7 @@ export function HomeView({
 
         <div style={{ marginTop: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
-            <span className="muted">단어 암기율</span>
+            <span className="muted">전체 단어 암기율</span>
             <strong>
               {masteredVocabCount} / {vocab.length} ({vocabPct}%)
             </strong>
@@ -99,6 +112,26 @@ export function HomeView({
           >
             <Sparkles size={16} /> 단어 퀴즈
           </button>
+        </div>
+      </section>
+
+      <section className="card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3 className="section-title" style={{ margin: 0 }}>
+            <Target size={18} color="#2563eb" /> 이번 주 100단어 목표
+          </h3>
+          <span className="tag tag-blue">오늘 {todayStudiedVocab} / 15 권장</span>
+        </div>
+        <div style={{ marginTop: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
+            <span className="muted">최근 7일 학습 단어</span>
+            <strong>
+              {weeklyStudiedVocab} / 100 ({weeklyPct}%)
+            </strong>
+          </div>
+          <div className="progress-bar-bg">
+            <div className="progress-bar-fill" style={{ width: `${weeklyPct}%` }} />
+          </div>
         </div>
       </section>
 
@@ -165,7 +198,7 @@ export function HomeView({
           <MessageCircle size={20} color="#1d4ed8" style={{ flexShrink: 0, marginTop: 2 }} />
           <div style={{ fontSize: '0.85rem', color: '#1e3a8a' }}>
             <strong>오프라인 앱 안내</strong>: 이 앱은 인터넷 없이도 기기 내부에 학습 진도와 나만의
-            표현이 저장됩니다. 하단 <strong>관리</strong> 탭에서 엑셀(CSV)로 단어를 대량 추가할 수
+            표현이 저장됩니다. 하단 <strong>관리</strong> 탭에서 엑셀(CSV)로 단어를 더 추가할 수
             있어요.
           </div>
         </div>

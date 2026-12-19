@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BookOpen,
   Database,
@@ -27,6 +27,7 @@ import type {
 } from './types/models';
 import { updateSrsProgress, type SrsRating } from './utils/srs';
 import {
+  ensureDataPackMigrated,
   loadExpressions,
   loadGrammar,
   loadProgressMap,
@@ -43,6 +44,9 @@ import {
   saveSettings,
   saveVocab
 } from './utils/storage';
+import { initTtsVoices } from './utils/tts';
+
+ensureDataPackMigrated();
 
 function mergeById<T extends { id: string }>(existing: T[], incoming: T[]): T[] {
   const map = new Map<string, T>();
@@ -64,6 +68,10 @@ export function App() {
   );
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [stats, setStats] = useState<StudyStats>(() => loadStats());
+
+  useEffect(() => {
+    initTtsVoices();
+  }, []);
 
   const markStudiedToday = () => {
     setStats((prev) => recordStudyToday(prev));

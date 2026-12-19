@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="240" rx="18" fill="url(#g)" />
+  <circle cx="420" cy="40" r="70" fill="rgba(255,255,255,0.08)" />
+  <circle cx="50" cy="210" r="60" fill="rgba(255,255,255,0.08)" />
+  
+        <path d="M240 168 C240 168 184 134 184 104 C184 88 198 78 212 78 C224 78 234 86 240 96 C246 86 256 78 268 78 C282 78 296 88 296 104 C296 134 240 168 240 168 Z" fill="rgba(255,255,255,0.24)" stroke="#fff" stroke-width="3.5"/>
+        <polyline points="204,122 224,122 232,106 244,136 254,116 276,116" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      
+  <rect x="18" y="16" width="96" height="26" rx="13" fill="rgba(15,23,42,0.28)" />
+  <text x="66" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">운동/건강</text>
+  <rect x="408" y="16" width="54" height="26" rx="13" fill="rgba(255,255,255,0.24)" />
+  <text x="435" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff">IM</text>
+  <rect x="18" y="190" width="444" height="34" rx="10" fill="rgba(15,23,42,0.32)" />
+  <text x="240" y="211" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#dcfce7">deep breath park sunset peaceful</text>
+</svg>

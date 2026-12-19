@@ -13,13 +13,16 @@ import type {
   VocabItem
 } from '../types/models';
 
+const DATA_PACK_VERSION = 2;
+
 const KEYS = {
   vocab: 'opic_app_vocab_v1',
   grammar: 'opic_app_grammar_v1',
   expressions: 'opic_app_expressions_v1',
   progress: 'opic_app_progress_v1',
   settings: 'opic_app_settings_v1',
-  stats: 'opic_app_stats_v1'
+  stats: 'opic_app_stats_v1',
+  packVersion: 'opic_app_pack_version'
 } as const;
 
 export function makeProgressKey(itemType: ItemType, itemId: string): string {
@@ -38,6 +41,49 @@ function readJson<T>(key: string, fallback: T): T {
 
 function writeJson<T>(key: string, value: T): void {
   localStorage.setItem(key, JSON.stringify(value));
+}
+
+function mergeSampleDefaults<T extends { id: string }>(
+  stored: T[] | null,
+  defaults: T[]
+): T[] {
+  if (!stored || stored.length === 0) return defaults;
+  const defaultMap = new Map(defaults.map((d) => [d.id, d]));
+  const result = new Map<string, T>();
+
+  // 기본 샘플을 먼저 깔고(신규 단어 + image_url 반영), 사용자 커스텀 항목은 보존
+  defaults.forEach((d) => result.set(d.id, d));
+  stored.forEach((item) => {
+    if (!defaultMap.has(item.id)) {
+      result.set(item.id, item);
+    }
+  });
+  return Array.from(result.values());
+}
+
+/**
+ * 기존 사용자(v1: 20단어)가 접속해도 학습 진도와 커스텀 표현을 유지하면서
+ * 100단어·15문법·30표현 및 image_url을 자동 병합한다.
+ */
+export function ensureDataPackMigrated(): void {
+  const currentVersion = Number(localStorage.getItem(KEYS.packVersion) || '1');
+  if (currentVersion >= DATA_PACK_VERSION) return;
+
+  const storedVocab = readJson<VocabItem[] | null>(KEYS.vocab, null);
+  const storedGrammar = readJson<GrammarItem[] | null>(KEYS.grammar, null);
+  const storedExpressions = readJson<ExpressionItem[] | null>(KEYS.expressions, null);
+
+  if (storedVocab) {
+    writeJson(KEYS.vocab, mergeSampleDefaults(storedVocab, DEFAULT_VOCAB));
+  }
+  if (storedGrammar) {
+    writeJson(KEYS.grammar, mergeSampleDefaults(storedGrammar, DEFAULT_GRAMMAR));
+  }
+  if (storedExpressions) {
+    writeJson(KEYS.expressions, mergeSampleDefaults(storedExpressions, DEFAULT_EXPRESSIONS));
+  }
+
+  localStorage.setItem(KEYS.packVersion, String(DATA_PACK_VERSION));
 }
 
 export function loadVocab(): VocabItem[] {
@@ -113,4 +159,5 @@ export function resetAllToSamples(): void {
   localStorage.removeItem(KEYS.expressions);
   localStorage.removeItem(KEYS.progress);
   localStorage.removeItem(KEYS.stats);
+  localStorage.setItem(KEYS.packVersion, String(DATA_PACK_VERSION));
 }

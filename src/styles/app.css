@@ -311,6 +311,15 @@ textarea {
   gap: 4px;
 }
 
+.vocab-image {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  border: 1px solid var(--border);
+}
+
 .visual-home {
   background: linear-gradient(135deg, #f97316, #ea580c);
 }
