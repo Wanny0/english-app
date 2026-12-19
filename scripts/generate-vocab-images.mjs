@@ -17,108 +17,56 @@ function escapeXml(str = '') {
     .replace(/'/g, '&apos;');
 }
 
-// 100개 단어 각각에 고유한 시각 심볼 조합을 매핑
-const WORD_VISUALS = {
-  v001: ['🛋️', '🕯️'],
-  v002: ['🪟', '🏡'],
-  v003: ['🏘️', '🌳'],
-  v004: ['🔨', '✨'],
-  v005: ['🚇', 'Briefcase'.replace('Briefcase', '💼')],
-  v006: ['🍵', '🎧'],
-  v007: ['📺', '🍿'],
-  v008: ['🏋️', '💦'],
-  v009: ['☕', '💬'],
-  v010: ['🧑‍🤝‍🧑', '🌆'],
-  v011: ['🗺️', '📝'],
-  v012: ['🏔️', '🌅'],
-  v013: ['📸', '🎞️'],
-  v014: ['🍜', '🥢'],
-  v015: ['🏕️', '🚗'],
-  v016: ['⏰', '📑'],
-  v017: ['📅', '🚨'],
-  v018: ['✅', '🚀'],
-  v019: ['🌅', '📓'],
-  v020: ['🪫', '😮‍💨'],
-  v021: ['🛏️', '🪑'],
-  v022: ['🏊', '🏢'],
-  v023: ['🌿', '🌊'],
-  v024: ['🏙️', '🛍️'],
-  v025: ['🏠', '📮'],
-  v026: ['📚', '🔍'],
-  v027: ['🌬️', '🥤'],
-  v028: ['🎲', '🎸'],
-  v029: ['🎬', '✨'],
-  v030: ['🎤', '🎶'],
-  v031: ['📍', '🏝️'],
-  v032: ['🧲', '🎁'],
-  v033: ['🏨', '🔑'],
-  v034: ['🛫', '⏳'],
-  v035: ['🛣️', '🎒'],
-  v036: ['📚', '😵'],
-  v037: ['1️⃣', '📌'],
-  v038: ['🤝', '💻'],
-  v039: ['🕰️', '🏡'],
-  v040: ['💻', '📱'],
-  v041: ['🍝', '😋'],
-  v042: ['🧀', '🥨'],
-  v043: ['🌶️', '🍲'],
-  v044: ['🪴', '💡'],
-  v045: ['🥡', '🛍️'],
-  v046: ['🏷️', '🪙'],
-  v047: ['👨‍🍳', '🍽️'],
-  v048: ['🥗', '🥣'],
-  v049: ['🧊', '☕'],
-  v050: ['🥐', '🤤'],
-  v051: ['🏃', '⚡'],
-  v052: ['🧘', '💪'],
-  v053: ['🌿', '😌'],
-  v054: ['🥑', '🐟'],
-  v055: ['💧', '🥤'],
-  v056: ['🤸', '🙆'],
-  v057: ['📈', '🔋'],
-  v058: ['📆', '🔥'],
-  v059: ['🥵', '🪑'],
-  v060: ['😴', '🩹'],
-  v061: ['🏷️', '🎉'],
-  v062: ['🧾', '💳'],
-  v063: ['📱', '👍'],
-  v064: ['⚠️', '💻'],
-  v065: ['📦', '📲'],
-  v066: ['🔑', '📱'],
-  v067: ['⭐', '💬'],
-  v068: ['🛒', '💸'],
-  v069: ['🚫', '👟'],
-  v070: ['🚚', '🚪'],
-  v071: ['🙌', '😄'],
-  v072: ['😊', '☁️'],
-  v073: ['🛡️', '🤝'],
-  v074: ['🎵', '🔗'],
-  v075: ['📣', '💛'],
-  v076: ['😂', '🎭'],
-  v077: ['💬', '📲'],
-  v078: ['🌟', '🧭'],
-  v079: ['🎁', '🍰'],
-  v080: ['🚪', '🫖'],
-  v081: ['🌧️', '☔'],
-  v082: ['💡', '🧩'],
-  v083: ['🙇', '💐'],
-  v084: ['📅', '🔄'],
-  v085: ['🔀', '🛤️'],
-  v086: ['🚧', '🙏'],
-  v087: ['🪫', '⛽'],
-  v088: ['🔎', '👛'],
-  v089: ['🗣️', '⚖️'],
-  v090: ['🌈', '🎉'],
-  v091: ['🎊', '🤩'],
-  v092: ['😞', '🌧️'],
-  v093: ['📻', '🎞️'],
-  v094: ['🌄', '😲'],
-  v095: ['🚗', '😤'],
-  v096: ['😮‍💨', '🍀'],
-  v097: ['🎨', '🖼️'],
-  v098: ['🏛️', '👏'],
-  v099: ['😳', '🙈'],
-  v100: ['💌', '🫶']
+const KEYWORD_RULES = [
+  [/balcony|patio|terrace|yard/, ['🪴', '☀️']],
+  [/kitchen|cook|pot|spoon|recipe/, ['🍳', '🥄']],
+  [/sofa|living room|blanket|curtain|closet/, ['🛋️', '🪟']],
+  [/subway|train|commute|station/, ['🚇', '🏙️']],
+  [/traffic|car|road|parking|tire/, ['🚗', '🛣️']],
+  [/park|trees|greenery|forest|leaf/, ['🌳', '🌿']],
+  [/elevator|building|apartment|complex|downtown/, ['🏢', '🔑']],
+  [/coffee|cafe|espresso|roast|decaf|caffeine/, ['☕', '🫘']],
+  [/bread|croissant|pastry|bakery|cake|dessert/, ['🥐', '🍰']],
+  [/spicy|chili|soup|ramen|noodles|broth/, ['🍜', '🌶️']],
+  [/salad|avocado|vegetable|vegan|fruit/, ['🥗', '🥑']],
+  [/chicken|fries|pizza|steak|burger/, ['🍕', '🍗']],
+  [/movie|cinema|film|theater|screen|subtitle|sequel/, ['🎬', '🍿']],
+  [/music|guitar|song|playlist|concert|encore|karaoke/, ['🎵', '🎤']],
+  [/book|read|novel|diary|notebook|sketch/, ['📚', '✏️']],
+  [/podcast|radio|headphones|speaker/, ['🎧', '🎙️']],
+  [/game|dice|board/, ['🎲', '🃏']],
+  [/airplane|flight|airport|boarding|passport|customs|turbulence/, ['✈️', '🛂']],
+  [/beach|ocean|sea|cruise|sunbathe/, ['🏖️', '🌊']],
+  [/mountain|hike|camping|tent|stargazing/, ['🏔️', '⛺']],
+  [/luggage|suitcase|backpack|map|itinerary|souvenir/, ['🧳', '🗺️']],
+  [/hotel|bed|pillow|sleep|insomnia/, ['🏨', '🛏️']],
+  [/clock|alarm|schedule|deadline|overtime|punctual/, ['⏰', '📅']],
+  [/laptop|computer|desk|office|work|meeting|presentation/, ['💻', '📊']],
+  [/phone|app|touchscreen|scroll|notification|wireless|battery/, ['📱', '⚡']],
+  [/cloud|sync|backup|algorithm|wifi/, ['☁️', '🔗']],
+  [/shopping|bag|sale|discount|receipt|price|coin|wallet/, ['🛍️', '💳']],
+  [/gym|workout|treadmill|runner|cardio|muscle|sweat/, ['🏋️', '🏃']],
+  [/yoga|stretch|pilates|meditation|mindfulness/, ['🧘', '🪷']],
+  [/doctor|clinic|vitamin|supplement|bandage|injury/, ['🩺', '💊']],
+  [/water|bottle|drink|lemonade|tea/, ['🥤', '💧']],
+  [/rain|storm|umbrella|gloomy/, ['🌧️', '☔']],
+  [/friend|family|sibling|handshake|team|crowd|party/, ['🤝', '👥']],
+  [/heart|hug|thank|gift|smile|cheerful/, ['💛', '🎁']],
+  [/repair|wrench|tool|fix|lock|key/, ['🔧', '🔑']],
+  [/fireworks|confetti|trophy|medal|star/, ['🏆', '🎉']]
+];
+
+const TOPIC_POOLS = {
+  '집/동네': [['🏡', '🪴'], ['🛋️', '🕯️'], ['🏘️', '🌳'], ['🪟', '☀️'], ['🧹', '✨']],
+  '여가': [['🎬', '🍿'], ['🎧', '🎶'], ['🎨', '🖌️'], ['📷', '🌆'], ['🎮', '🎲']],
+  '여행': [['✈️', '🌍'], ['🏔️', '🌅'], ['🧳', '🗺️'], ['🏖️', '🍹'], ['🚂', '📸']],
+  '직장/일상': [['💻', '☕'], ['📅', '✅'], ['📊', '🚀'], ['📝', '💡'], ['⏰', '💼']],
+  '음식/카페': [['☕', '🥐'], ['🍝', '🍽️'], ['🍲', '🥢'], ['🍰', '🍓'], ['🥗', '🍋']],
+  '운동/건강': [['🏃', '💪'], ['🧘', '🌿'], ['🚴', '⚡'], ['💧', '🥗'], ['❤️', '🩺']],
+  '쇼핑/기술': [['📱', '✨'], ['🛍️', '🏷️'], ['💳', '📦'], ['💻', '🔒'], ['🎧', '🔋']],
+  '사람/관계': [['🤝', '😊'], ['💬', '☕'], ['🎉', '👥'], ['💛', '🌟'], ['📣', '🫶']],
+  '돌발/문제해결': [['⚠️', '🔧'], ['🧩', '💡'], ['🚧', '🔄'], ['📞', '🙏'], ['🔑', '✅']],
+  '감정/묘사': [['✨', '🌈'], ['🤩', '🎊'], ['😌', '🌊'], ['💭', '🎞️'], ['🫶', '🌟']]
 };
 
 const PALETTES = [
@@ -131,19 +79,30 @@ const PALETTES = [
   ['#8b5cf6', '#6d28d9'],
   ['#14b8a6', '#0e7490'],
   ['#ef4444', '#b91c1c'],
-  ['#3b82f6', '#1e40af']
+  ['#3b82f6', '#1e40af'],
+  ['#84cc16', '#4d7c0f'],
+  ['#06b6d4', '#0369a1']
 ];
 
+function pickEmojis(item, idx) {
+  const hay = `${item.word} ${item.image_keyword || ''}`.toLowerCase();
+  for (const [regex, pair] of KEYWORD_RULES) {
+    if (regex.test(hay)) return pair;
+  }
+  const pool = TOPIC_POOLS[item.opic_topic] || [['✨', '📘']];
+  return pool[idx % pool.length];
+}
+
 vocab.forEach((item, idx) => {
-  const [c1, c2] = PALETTES[(idx * 3 + item.word.length) % PALETTES.length];
-  const [emojiMain, emojiSub] = WORD_VISUALS[item.id] || ['✨', '📘'];
+  const [c1, c2] = PALETTES[(idx * 5 + item.word.length) % PALETTES.length];
+  const [emojiMain, emojiSub] = pickEmojis(item, idx);
   const keyword = escapeXml(item.image_keyword || item.opic_topic);
   const topic = escapeXml(item.opic_topic);
   const level = escapeXml(item.level || 'IM');
-  const cx1 = 360 + ((idx * 17) % 80);
-  const cy1 = 20 + ((idx * 13) % 45);
-  const cx2 = 40 + ((idx * 23) % 70);
-  const cy2 = 100 + ((idx * 11) % 35);
+  const cx1 = 340 + ((idx * 19) % 100);
+  const cy1 = 18 + ((idx * 13) % 50);
+  const cx2 = 35 + ((idx * 23) % 85);
+  const cy2 = 95 + ((idx * 11) % 38);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 144">
   <defs>
@@ -169,4 +128,4 @@ vocab.forEach((item, idx) => {
   fs.writeFileSync(path.join(outDir, `${item.id}.svg`), svg, 'utf8');
 });
 
-console.log(`Regenerated ${vocab.length} unique SVG images in ${outDir}`);
+console.log(`Generated ${vocab.length} SVG images in ${outDir}`);

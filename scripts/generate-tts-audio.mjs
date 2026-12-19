@@ -91,7 +91,7 @@ async function processJob(job) {
 }
 
 async function main() {
-  const concurrency = 4;
+  const concurrency = 6;
   let index = 0;
   let created = 0;
   let skipped = 0;

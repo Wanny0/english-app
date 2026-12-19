@@ -71,7 +71,7 @@ export function VocabView({
 
   const topics = useMemo(() => {
     const unique = Array.from(new Set(vocab.map((v) => v.opic_topic)));
-    return ['전체', '복습 필요', ...unique];
+    return ['전체', '복습 필요', '1주차', '2주차', '3주차', '4주차', ...unique];
   }, [vocab]);
 
   const baseFiltered = useMemo(() => {
@@ -82,6 +82,10 @@ export function VocabView({
       );
       return due.length > 0 ? due : vocab;
     }
+    if (topicFilter === '1주차') return vocab.slice(0, 100);
+    if (topicFilter === '2주차') return vocab.slice(100, 200);
+    if (topicFilter === '3주차') return vocab.slice(200, 300);
+    if (topicFilter === '4주차') return vocab.slice(300, 400);
     return vocab.filter((v) => v.opic_topic === topicFilter);
   }, [vocab, topicFilter, progressMap]);
 
