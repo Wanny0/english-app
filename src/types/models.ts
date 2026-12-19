@@ -1,4 +1,11 @@
-export type TabKey = 'home' | 'vocab' | 'grammar' | 'expressions' | 'data';
+export type TabKey =
+  | 'home'
+  | 'vocab'
+  | 'grammar'
+  | 'expressions'
+  | 'quiz'
+  | 'speaking'
+  | 'data';
 
 export interface VocabItem {
   id: string;

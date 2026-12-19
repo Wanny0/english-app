@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
   BookOpen,
-  Database,
   GraduationCap,
   Home,
-  MessageSquareQuote
+  MessageSquareQuote,
+  Settings,
+  Sparkles
 } from 'lucide-react';
 import { DataManagerView } from './components/DataManagerView';
 import { ExpressionsView } from './components/ExpressionsView';
 import { GrammarView } from './components/GrammarView';
 import { HomeView } from './components/HomeView';
+import { QuizCenterView } from './components/QuizCenterView';
 import { VocabView } from './components/VocabView';
 import {
   DEFAULT_EXPRESSIONS,
@@ -122,6 +124,23 @@ export function App() {
     markStudiedToday();
   };
 
+  const handleRecordQuizResult = (
+    itemType: 'vocab' | 'grammar' | 'expression',
+    itemId: string,
+    isCorrect: boolean
+  ) => {
+    const key = makeProgressKey(itemType, itemId);
+    setProgressMap((prev) => {
+      const next = {
+        ...prev,
+        [key]: updateSrsProgress(prev[key], itemType, itemId, isCorrect ? 'good' : 'again')
+      };
+      saveProgressMap(next);
+      return next;
+    });
+    markStudiedToday();
+  };
+
   const handleAddExpression = (item: ExpressionItem) => {
     setExpressions((prev) => {
       const next = [item, ...prev];
@@ -147,7 +166,17 @@ export function App() {
     <div className="app-shell">
       <header className="app-header">
         <h1>오픽 회화 마스터</h1>
-        <span className="header-badge">Offline PWA</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span className="header-badge">Offline PWA</span>
+          <button
+            className={`btn btn-sm ${tab === 'data' ? 'btn-primary' : 'btn-secondary'}`}
+            style={{ padding: '4px 8px' }}
+            onClick={() => setTab(tab === 'data' ? 'home' : 'data')}
+            aria-label="데이터 관리"
+          >
+            <Settings size={15} />
+          </button>
+        </div>
       </header>
 
       <main className="app-main">
@@ -197,6 +226,17 @@ export function App() {
             onToggleMastered={handleToggleExpression}
             onAddExpression={handleAddExpression}
             onDeleteExpression={handleDeleteExpression}
+          />
+        )}
+
+        {tab === 'quiz' && (
+          <QuizCenterView
+            vocab={vocab}
+            grammar={grammar}
+            expressions={expressions}
+            progressMap={progressMap}
+            settings={settings}
+            onRecordResult={handleRecordQuizResult}
           />
         )}
 
@@ -275,11 +315,11 @@ export function App() {
           <span>표현</span>
         </button>
         <button
-          className={`nav-item ${tab === 'data' ? 'active' : ''}`}
-          onClick={() => setTab('data')}
+          className={`nav-item ${tab === 'quiz' ? 'active' : ''}`}
+          onClick={() => setTab('quiz')}
         >
-          <Database size={20} />
-          <span>관리</span>
+          <Sparkles size={20} />
+          <span>퀴즈</span>
         </button>
       </nav>
     </div>
