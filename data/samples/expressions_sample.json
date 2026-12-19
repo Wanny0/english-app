@@ -1,0 +1,122 @@
+[
+  {
+    "id": "e001",
+    "opic_topic": "필러/말문트기",
+    "pattern_en": "To be honest, ...",
+    "meaning_ko": "솔직히 말하면, ...",
+    "literal_vs_natural": "I say honestly (X) → To be honest (O)",
+    "dialogue_q": "What do you usually do on weekends?",
+    "dialogue_a_en": "To be honest, I usually just stay home and recharge.",
+    "dialogue_a_ko": "솔직히 말하면, 저는 보통 그냥 집에 있으면서 재충전해요.",
+    "usage_tip": "생각할 시간을 벌면서 자연스럽게 답변을 시작할 때 쓰기 좋습니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e002",
+    "opic_topic": "필러/말문트기",
+    "pattern_en": "You know what, ...",
+    "meaning_ko": "있잖아요, 사실은...",
+    "literal_vs_natural": "Do you know? (X) → You know what, ... (O)",
+    "dialogue_q": "Tell me about a memorable experience at a cafe.",
+    "dialogue_a_en": "You know what, I actually ran into my elementary school friend there!",
+    "dialogue_a_ko": "있잖아요, 거기서 진짜로 초등학교 동창을 우연히 마주쳤어요!",
+    "usage_tip": "오픽은 채점관에게 친구처럼 이야기하는 시험이므로 구어체 느낌을 살릴 때 최고입니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e003",
+    "opic_topic": "필러/말문트기",
+    "pattern_en": "Come to think of it, ...",
+    "meaning_ko": "생각해 보니, 그러고 보니...",
+    "literal_vs_natural": "When I think about it (어색) → Come to think of it (O)",
+    "dialogue_q": "Has your neighborhood changed a lot recently?",
+    "dialogue_a_en": "Come to think of it, a couple of new bakeries opened down the street.",
+    "dialogue_a_ko": "생각해 보니, 길 아래쪽에 새 빵집이 두어 개 생겼네요.",
+    "usage_tip": "말을 이어가다 갑자기 새로운 예시나 기억이 떠오른 듯 자연스럽게 연결할 때 씁니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e004",
+    "opic_topic": "여가",
+    "pattern_en": "I'm really into ...",
+    "meaning_ko": "...에 푹 빠져 있다 / 정말 좋아한다",
+    "literal_vs_natural": "I am very like ... (X) → I'm really into ... (O)",
+    "dialogue_q": "Tell me about your favorite hobby.",
+    "dialogue_a_en": "I'm really into hiking these days because it helps me clear my mind.",
+    "dialogue_a_ko": "요즘 등산에 푹 빠져 있어요. 머리를 식히는 데 도움이 되거든요.",
+    "usage_tip": "like 대신 쓰면 회화 실력이 훨씬 자연스럽게 들리는 필수 패턴입니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e005",
+    "opic_topic": "여가",
+    "pattern_en": "It helps me clear my mind.",
+    "meaning_ko": "머리를 식히는 데 도움이 돼요.",
+    "literal_vs_natural": "It cools my head (X) → It helps me clear my mind (O)",
+    "dialogue_q": "Why do you like listening to music?",
+    "dialogue_a_en": "It really helps me clear my mind after a stressful day.",
+    "dialogue_a_ko": "스트레스 받는 하루를 보낸 뒤에 머리를 식히는 데 정말 도움이 돼요.",
+    "usage_tip": "산책, 운동, 음악, 카페 가기 등 거의 모든 취미 이유 설명에 만능으로 쓸 수 있습니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e006",
+    "opic_topic": "여가",
+    "pattern_en": "I usually just chill at home.",
+    "meaning_ko": "보통 집에서 그냥 편하게 쉬어요.",
+    "literal_vs_natural": "I just play at home (X) → I usually just chill at home (O)",
+    "dialogue_q": "What do you do when you have free time?",
+    "dialogue_a_en": "When I'm tired, I usually just chill at home and watch YouTube.",
+    "dialogue_a_ko": "피곤할 때는 보통 집에서 그냥 편하게 쉬면서 유튜브를 봐요.",
+    "usage_tip": "한국어의 '집에서 논다/쉰다'를 원어민 구어체로 가장 자연스럽게 옮긴 표현입니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e007",
+    "opic_topic": "집/동네",
+    "pattern_en": "It's within walking distance.",
+    "meaning_ko": "걸어갈 수 있는 거리에 있어요.",
+    "literal_vs_natural": "I can go by walk (X) → It's within walking distance (O)",
+    "dialogue_q": "What facilities are near your house?",
+    "dialogue_a_en": "There's a huge supermarket right around the corner, within walking distance.",
+    "dialogue_a_ko": "집 바로 모퉁이에 큰 마트가 있어서 걸어갈 수 있는 거리예요.",
+    "usage_tip": "지하철역, 공원, 헬스장, 마트 위치를 설명할 때 한 번에 점수를 올려주는 패턴입니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e008",
+    "opic_topic": "집/동네",
+    "pattern_en": "It's a pretty laid-back neighborhood.",
+    "meaning_ko": "꽤 한적하고 여유로운 동네예요.",
+    "literal_vs_natural": "It is a comfortable town (단순) → It's a pretty laid-back neighborhood (O)",
+    "dialogue_q": "How would you describe the atmosphere of your neighborhood?",
+    "dialogue_a_en": "Overall, it's a pretty laid-back neighborhood with lots of trees.",
+    "dialogue_a_ko": "전반적으로 나무가 많고 꽤 한적하고 여유로운 동네예요.",
+    "usage_tip": "laid-back은 사람 성격('느긋한')이나 장소 분위기('여유로운') 모두에 자주 쓰입니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e009",
+    "opic_topic": "여행/경험",
+    "pattern_en": "It was totally worth it.",
+    "meaning_ko": "그럴 만한 가치가 충분히 있었어요.",
+    "literal_vs_natural": "It was good for the money/time (어색) → It was totally worth it (O)",
+    "dialogue_q": "Did you enjoy the long hike up the mountain?",
+    "dialogue_a_en": "I was exhausted, but the view at the top was amazing. It was totally worth it!",
+    "dialogue_a_ko": "너무 힘들었지만 정상에서의 풍경이 끝내줬어요. 고생할 가치가 충분했죠!",
+    "usage_tip": "줄을 오래 섰거나 비싸거나 힘들었던 경험의 긍정적 마무리로 아주 좋습니다.",
+    "is_custom": false
+  },
+  {
+    "id": "e010",
+    "opic_topic": "여행/경험",
+    "pattern_en": "Long story short, ...",
+    "meaning_ko": "긴 말 줄이고 요약하자면, ...",
+    "literal_vs_natural": "To make a summary (어색) → Long story short, ... (O)",
+    "dialogue_q": "Tell me about an unexpected problem you had while traveling.",
+    "dialogue_a_en": "Long story short, we missed the last train and had to take a taxi.",
+    "dialogue_a_ko": "요약하자면, 막차를 놓쳐서 결국 택시를 타야 했어요.",
+    "usage_tip": "과거 에피소드나 돌발 상황 답변에서 이야기가 길어질 때 깔끔하게 결론으로 넘어가는 표현입니다.",
+    "is_custom": false
+  }
+]
