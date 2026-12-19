@@ -1,0 +1,3 @@
+﻿id,word,part_of_speech,phonetic,meaning_ko,opic_topic,level,image_keyword,image_url,memory_tip,example_en,example_ko,nuance_note,synonyms
+v001,cozy,adj,/ˈkoʊzi/,"아늑한, 포근한",집/동네,IM,warm living room sofa blanket,,따뜻한 담요를 덮고 소파에 앉아 있는 코지한 거실,"My living room is small, but it feels really cozy.",우리 집 거실은 작지만 정말 아늑한 느낌이 들어요.,"집, 카페, 방 분위기를 묘사할 때 warm이나 comfortable보다 훨씬 자연스러운 표현",comfortable|warm|snug
+v002,unwind,verb,/ˌʌnˈwaɪnd/,"긴장을 풀다, 휴식을 취하다",여가,IH,person relaxing tea sofa evening,,퇴근 후 감겨 있던 태엽(wind)을 풀며(un) 쉬는 모습,"After a long day at work, I like to unwind by listening to music.",긴 하루 일과를 마치고 음악을 들으며 휴식을 취하는 걸 좋아해요.,relax보다 '쌓인 피로나 긴장을 푼다'는 느낌이 살아있어 오픽 여가 주제에 자주 쓰임,relax|chill|decompress

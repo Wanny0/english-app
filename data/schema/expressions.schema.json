@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "expressions.schema.json",
+  "title": "영어식 표현 데이터 스키마 (Expressions)",
+  "description": "오픽 주제별 만능 패턴, 필러 및 영어식 표현 정리 데이터 배열 구조입니다.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "opic_topic",
+      "pattern_en",
+      "meaning_ko",
+      "dialogue_a_en",
+      "dialogue_a_ko"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "고유 번호 (중복 불가, 예: e001)"
+      },
+      "opic_topic": {
+        "type": "string",
+        "minLength": 1,
+        "description": "오픽 주제 또는 용도 (예: 필러/말문트기, 집/동네, 여가, 돌발)"
+      },
+      "pattern_en": {
+        "type": "string",
+        "minLength": 1,
+        "description": "핵심 영어식 표현 또는 회화 패턴"
+      },
+      "meaning_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "한국어 의미"
+      },
+      "literal_vs_natural": {
+        "type": "string",
+        "description": "직역투(어색한 표현)와 자연스러운 영어식 표현 비교"
+      },
+      "dialogue_q": {
+        "type": "string",
+        "description": "오픽 예상 질문 또는 대화 맥락"
+      },
+      "dialogue_a_en": {
+        "type": "string",
+        "minLength": 1,
+        "description": "표현이 적용된 실전 영어 답변 예문"
+      },
+      "dialogue_a_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "영어 답변 예문의 한국어 해석"
+      },
+      "usage_tip": {
+        "type": "string",
+        "description": "활용 상황, 억양 및 주의사항 팁"
+      },
+      "is_custom": {
+        "type": "boolean",
+        "description": "사용자가 앱 내에서 직접 추가한 표현 여부 (기본값 false)"
+      }
+    },
+    "additionalProperties": false
+  }
+}

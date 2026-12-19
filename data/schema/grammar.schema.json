@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grammar.schema.json",
+  "title": "기본 문법 데이터 스키마 (Grammar)",
+  "description": "회화 및 오픽 실전 문법 카드 레슨과 미니 드릴 퀴즈 데이터 배열 구조입니다.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "category",
+      "title",
+      "opic_use_case",
+      "summary_ko",
+      "right_example",
+      "right_example_ko",
+      "quiz_type",
+      "quiz_question",
+      "quiz_answer",
+      "quiz_explanation"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "고유 번호 (중복 불가, 예: g001)"
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1,
+        "description": "문법 영역 (예: 시제/과거습관, 전치사, 조동사, 연결어)"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "문법 레슨 제목"
+      },
+      "opic_use_case": {
+        "type": "string",
+        "minLength": 1,
+        "description": "오픽 및 회화에서 활용되는 상황"
+      },
+      "summary_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "핵심 문법 개념 요약 (한국어)"
+      },
+      "wrong_example": {
+        "type": "string",
+        "description": "한국인이 자주 틀리는 어색한 영어 문장 (콩글리시 예시)"
+      },
+      "right_example": {
+        "type": "string",
+        "minLength": 1,
+        "description": "자연스러운 올바른 영어 문장"
+      },
+      "right_example_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "올바른 영어 문장의 한국어 해석"
+      },
+      "quiz_type": {
+        "type": "string",
+        "enum": ["choice", "blank", "order"],
+        "description": "퀴즈 유형 (choice: 객관식, blank: 빈칸, order: 어순배열)"
+      },
+      "quiz_question": {
+        "type": "string",
+        "minLength": 1,
+        "description": "미니 드릴 퀴즈 문제"
+      },
+      "quiz_options": {
+        "type": "string",
+        "description": "객관식 보기 또는 어순 배열 조각 (세로 막대 | 로 구분)"
+      },
+      "quiz_answer": {
+        "type": "string",
+        "minLength": 1,
+        "description": "퀴즈 정답"
+      },
+      "quiz_explanation": {
+        "type": "string",
+        "minLength": 1,
+        "description": "정답 해설 (한국어)"
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vocab.schema.json",
+  "title": "단어 학습 데이터 스키마 (Vocab)",
+  "description": "오픽 및 영어 회화 앱의 클래스카드형 단어·예문·연상 이미지 데이터 배열 구조입니다.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "word",
+      "part_of_speech",
+      "meaning_ko",
+      "opic_topic",
+      "example_en",
+      "example_ko"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "고유 번호 (중복 불가, 예: v001)"
+      },
+      "word": {
+        "type": "string",
+        "minLength": 1,
+        "description": "영단어 또는 핵심 어구"
+      },
+      "part_of_speech": {
+        "type": "string",
+        "minLength": 1,
+        "description": "품사 (noun, verb, adj, adv, phrase 등)"
+      },
+      "phonetic": {
+        "type": "string",
+        "description": "발음기호 (예: /ˈkoʊzi/)"
+      },
+      "meaning_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "핵심 한국어 뜻"
+      },
+      "opic_topic": {
+        "type": "string",
+        "minLength": 1,
+        "description": "오픽 주제 태그 (예: 집/동네, 여가, 여행 등)"
+      },
+      "level": {
+        "type": "string",
+        "description": "목표 난이도 (예: IM, IH, AL)"
+      },
+      "image_keyword": {
+        "type": "string",
+        "description": "연상 이미지 검색 또는 생성용 영어 키워드"
+      },
+      "image_url": {
+        "type": "string",
+        "description": "연상 이미지 파일 경로 또는 URL"
+      },
+      "memory_tip": {
+        "type": "string",
+        "description": "이미지·상황·어원 연상 암기 팁"
+      },
+      "example_en": {
+        "type": "string",
+        "minLength": 1,
+        "description": "오픽 및 회화 실전 영어 예문"
+      },
+      "example_ko": {
+        "type": "string",
+        "minLength": 1,
+        "description": "영어 예문의 한국어 해석"
+      },
+      "nuance_note": {
+        "type": "string",
+        "description": "회화 뉘앙스 및 실전 활용 팁"
+      },
+      "synonyms": {
+        "type": "string",
+        "description": "유의어 목록 (세로 막대 | 로 구분, 예: comfortable|warm|snug)"
+      }
+    },
+    "additionalProperties": false
+  }
+}
