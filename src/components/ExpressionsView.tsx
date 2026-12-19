@@ -1,5 +1,14 @@
-import { useMemo, useState } from 'react';
-import { Check, Plus, Trash2, Volume2 } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Plus,
+  Trash2,
+  Volume2
+} from 'lucide-react';
 import type { AppSettings, ExpressionItem, UserProgress } from '../types/models';
 import { makeProgressKey } from '../utils/storage';
 import { playAudioWithFallback } from '../utils/tts';
@@ -22,7 +31,12 @@ export function ExpressionsView({
   onDeleteExpression
 }: ExpressionsViewProps) {
   const [topicFilter, setTopicFilter] = useState('전체');
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [hideEnglish, setHideEnglish] = useState(false);
+  const [hideKorean, setHideKorean] = useState(false);
+  const [tempRevealIds, setTempRevealIds] = useState<Record<string, boolean>>({});
   const [showForm, setShowForm] = useState(false);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const [topic, setTopic] = useState('나만의 표현');
   const [patternEn, setPatternEn] = useState('');
@@ -33,14 +47,46 @@ export function ExpressionsView({
   const [usageTip, setUsageTip] = useState('');
 
   const topics = useMemo(() => {
-    const unique = Array.from(new Set(expressions.map((e) => e.opic_topic)));
-    return ['전체', ...unique];
+    const counts = new Map<string, number>();
+    expressions.forEach((e) => {
+      counts.set(e.opic_topic, (counts.get(e.opic_topic) ?? 0) + 1);
+    });
+    return [
+      { name: '전체', count: expressions.length },
+      ...Array.from(counts.entries()).map(([name, count]) => ({ name, count }))
+    ];
   }, [expressions]);
 
   const filtered = useMemo(() => {
     if (topicFilter === '전체') return expressions;
     return expressions.filter((e) => e.opic_topic === topicFilter);
   }, [expressions, topicFilter]);
+
+  const scrollToSlide = (idx: number) => {
+    const clamped = Math.max(0, Math.min(idx, filtered.length - 1));
+    setCurrentIdx(clamped);
+    const el = carouselRef.current;
+    if (el) {
+      el.scrollTo({ left: clamped * (el.clientWidth + 12), behavior: 'smooth' });
+    }
+  };
+
+  const handleTopicChange = (t: string) => {
+    setTopicFilter(t);
+    setCurrentIdx(0);
+    if (carouselRef.current) {
+      carouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleScroll = () => {
+    const el = carouselRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const idx = Math.round(el.scrollLeft / (el.clientWidth + 12));
+    if (idx !== currentIdx && idx >= 0 && idx < filtered.length) {
+      setCurrentIdx(idx);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,26 +112,30 @@ export function ExpressionsView({
     setDialogueAKo('');
     setUsageTip('');
     setShowForm(false);
-    setTopicFilter('전체');
+    handleTopicChange('전체');
   };
 
   return (
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span className="muted">총 {filtered.length}개 표현</span>
+        <span className="muted">분류별 총 {filtered.length}개 표현</span>
         <button className="btn btn-primary btn-sm" onClick={() => setShowForm((s) => !s)}>
           <Plus size={15} /> {showForm ? '닫기' : '나만의 표현 추가'}
         </button>
       </div>
 
       {showForm && (
-        <form className="card" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <form
+          className="card"
+          onSubmit={handleSubmit}
+          style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+        >
           <h3 className="section-title" style={{ margin: 0 }}>
             새 영어식 표현 추가
           </h3>
           <input
             className="input-field"
-            placeholder="주제 (예: 필러/말문트기, 여가, 직장)"
+            placeholder="주제 (예: 필러/말문트기, 여가/취미)"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
           />
@@ -138,84 +188,178 @@ export function ExpressionsView({
       <div className="chip-row">
         {topics.map((t) => (
           <button
-            key={t}
-            className={`chip ${topicFilter === t ? 'active' : ''}`}
-            onClick={() => setTopicFilter(t)}
+            key={t.name}
+            className={`chip ${topicFilter === t.name ? 'active' : ''}`}
+            onClick={() => handleTopicChange(t.name)}
           >
-            {t}
+            {t.name} ({t.count})
           </button>
         ))}
       </div>
 
-      {filtered.map((item) => {
-        const mastered = progressMap[makeProgressKey('expression', item.id)]?.status === 'mastered';
-        return (
-          <article key={item.id} className="card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span className="tag tag-blue">{item.opic_topic}</span>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <button
-                  className="btn btn-soft btn-sm"
-                  onClick={() =>
-                    playAudioWithFallback(
-                      item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3`,
-                      item.dialogue_a_en,
-                      settings.ttsRate,
-                      settings.ttsLang
-                    )
-                  }
-                >
-                  <Volume2 size={14} /> 듣기
-                </button>
-                <button
-                  className={`btn btn-sm ${mastered ? 'btn-success' : 'btn-secondary'}`}
-                  onClick={() => onToggleMastered(item.id)}
-                >
-                  <Check size={14} /> {mastered ? '암기됨' : '체크'}
-                </button>
-                {item.is_custom && (
+      <div className="swipe-toolbar">
+        <div className="swipe-nav-group">
+          <button
+            className="btn btn-secondary btn-sm"
+            disabled={currentIdx <= 0}
+            onClick={() => scrollToSlide(currentIdx - 1)}
+            aria-label="이전 표현"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <span className="muted" style={{ fontWeight: 700 }}>
+            {filtered.length ? `${currentIdx + 1} / ${filtered.length}` : '0 / 0'}
+          </span>
+          <button
+            className="btn btn-secondary btn-sm"
+            disabled={currentIdx >= filtered.length - 1}
+            onClick={() => scrollToSlide(currentIdx + 1)}
+            aria-label="다음 표현"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+
+        <div style={{ display: 'flex', gap: 6 }}>
+          <button
+            className={`btn btn-sm ${hideEnglish ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => {
+              setHideEnglish((v) => !v);
+              setTempRevealIds({});
+            }}
+          >
+            {hideEnglish ? <Eye size={14} /> : <EyeOff size={14} />}
+            {hideEnglish ? '영어 보이기' : '영어 숨기기'}
+          </button>
+          <button
+            className={`btn btn-sm ${hideKorean ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => {
+              setHideKorean((v) => !v);
+              setTempRevealIds({});
+            }}
+          >
+            {hideKorean ? <Eye size={14} /> : <EyeOff size={14} />}
+            {hideKorean ? '해석 보이기' : '해석 숨기기'}
+          </button>
+        </div>
+      </div>
+
+      <div ref={carouselRef} className="swipe-carousel" onScroll={handleScroll}>
+        {filtered.map((item) => {
+          const mastered =
+            progressMap[makeProgressKey('expression', item.id)]?.status === 'mastered';
+          const revealed = Boolean(tempRevealIds[item.id]);
+          const showEng = !hideEnglish || revealed;
+          const showKor = !hideKorean || revealed;
+
+          return (
+            <article key={item.id} className="card swipe-slide">
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 8
+                }}
+              >
+                <span className="tag tag-blue">{item.opic_topic}</span>
+                <div style={{ display: 'flex', gap: 6 }}>
                   <button
-                    className="btn btn-danger btn-sm"
-                    aria-label="삭제"
-                    onClick={() => onDeleteExpression(item.id)}
+                    className="btn btn-soft btn-sm"
+                    onClick={() =>
+                      playAudioWithFallback(
+                        item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3`,
+                        item.dialogue_a_en,
+                        settings.ttsRate,
+                        settings.ttsLang
+                      )
+                    }
                   >
-                    <Trash2 size={14} />
+                    <Volume2 size={14} /> 듣기
                   </button>
-                )}
+                  <button
+                    className={`btn btn-sm ${mastered ? 'btn-success' : 'btn-secondary'}`}
+                    onClick={() => onToggleMastered(item.id)}
+                  >
+                    <Check size={14} /> {mastered ? '암기됨' : '체크'}
+                  </button>
+                  {item.is_custom && (
+                    <button
+                      className="btn btn-danger btn-sm"
+                      aria-label="삭제"
+                      onClick={() => onDeleteExpression(item.id)}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
 
-            <h3 style={{ margin: '10px 0 4px', fontSize: '1.1rem', color: '#1d4ed8' }}>
-              {item.pattern_en}
-            </h3>
-            <div style={{ fontWeight: 700, marginBottom: 8 }}>{item.meaning_ko}</div>
-
-            {item.literal_vs_natural && (
-              <div className="tip-box" style={{ marginBottom: 8 }}>
-                🔄 {item.literal_vs_natural}
-              </div>
-            )}
-
-            <div className="example-box">
-              {item.dialogue_q && (
-                <div className="muted" style={{ fontSize: '0.82rem', marginBottom: 4 }}>
-                  Q. {item.dialogue_q}
+              {showEng ? (
+                <h3 style={{ margin: '10px 0 4px', fontSize: '1.12rem', color: '#1d4ed8' }}>
+                  {item.pattern_en}
+                </h3>
+              ) : (
+                <div
+                  className="masked-box"
+                  style={{ margin: '10px 0 6px' }}
+                  onClick={() => setTempRevealIds((prev) => ({ ...prev, [item.id]: true }))}
+                >
+                  🙈 영어 패턴 숨김 (탭해서 확인)
                 </div>
               )}
-              <div style={{ fontWeight: 700 }}>A. {item.dialogue_a_en}</div>
-              <div className="muted" style={{ marginTop: 3 }}>
-                {item.dialogue_a_ko}
-              </div>
-            </div>
 
-            {item.usage_tip && (
-              <div className="muted" style={{ marginTop: 8, fontSize: '0.82rem' }}>
-                💡 {item.usage_tip}
+              {showKor ? (
+                <div style={{ fontWeight: 700, marginBottom: 8 }}>{item.meaning_ko}</div>
+              ) : (
+                <div
+                  className="masked-box"
+                  style={{ marginBottom: 8, padding: 8 }}
+                  onClick={() => setTempRevealIds((prev) => ({ ...prev, [item.id]: true }))}
+                >
+                  🙈 한국어 뜻 숨김 (탭해서 확인)
+                </div>
+              )}
+
+              {item.literal_vs_natural && (
+                <div className="tip-box" style={{ marginBottom: 8 }}>
+                  🔄 {item.literal_vs_natural}
+                </div>
+              )}
+
+              <div className="example-box">
+                {item.dialogue_q && (
+                  <div className="muted" style={{ fontSize: '0.82rem', marginBottom: 4 }}>
+                    Q. {item.dialogue_q}
+                  </div>
+                )}
+                {showEng ? (
+                  <div style={{ fontWeight: 700 }}>A. {item.dialogue_a_en}</div>
+                ) : (
+                  <div className="muted" style={{ fontSize: '0.82rem' }}>
+                    A. (영어 예문 숨김 — 위 박스를 탭하면 보입니다)
+                  </div>
+                )}
+                {showKor && (
+                  <div className="muted" style={{ marginTop: 3 }}>
+                    {item.dialogue_a_ko}
+                  </div>
+                )}
               </div>
-            )}
-          </article>
-        );
-      })}
+
+              {item.usage_tip && (
+                <div className="muted" style={{ marginTop: 8, fontSize: '0.82rem' }}>
+                  💡 {item.usage_tip}
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="muted" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
+        👈 좌우로 스와이프하거나 화살표로 표현 카드를 넘기며 말하기 연습을 해보세요
+      </div>
     </>
   );
 }

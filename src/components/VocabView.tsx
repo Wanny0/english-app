@@ -5,6 +5,7 @@ import {
   HelpCircle,
   Image as ImageIcon,
   RotateCcw,
+  Shuffle,
   Volume2
 } from 'lucide-react';
 import type { AppSettings, UserProgress, VocabItem } from '../types/models';
@@ -39,6 +40,15 @@ function maskWordInSentence(sentence: string, word: string): string {
   return `${sentence} (핵심 단어: _______)`;
 }
 
+function shuffleArray<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function VocabView({
   vocab,
   progressMap,
@@ -57,13 +67,14 @@ export function VocabView({
   const [imgError, setImgError] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [ttsNotice, setTtsNotice] = useState('');
+  const [shuffleSeed, setShuffleSeed] = useState(0);
 
   const topics = useMemo(() => {
     const unique = Array.from(new Set(vocab.map((v) => v.opic_topic)));
     return ['전체', '복습 필요', ...unique];
   }, [vocab]);
 
-  const filtered = useMemo(() => {
+  const baseFiltered = useMemo(() => {
     if (topicFilter === '전체') return vocab;
     if (topicFilter === '복습 필요') {
       const due = vocab.filter((v) =>
@@ -73,6 +84,15 @@ export function VocabView({
     }
     return vocab.filter((v) => v.opic_topic === topicFilter);
   }, [vocab, topicFilter, progressMap]);
+
+  // 리콜·퀴즈 모드에서는 무작위 순서로 출제
+  const filtered = useMemo(() => {
+    if (mode === 'recall' || mode === 'quiz') {
+      return shuffleArray(baseFiltered);
+    }
+    return baseFiltered;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseFiltered, mode, shuffleSeed]);
 
   const safeIndex = filtered.length > 0 ? index % filtered.length : 0;
   const current = filtered[safeIndex];
@@ -97,16 +117,12 @@ export function VocabView({
     });
   };
 
-  // 실전 퀴즈: 영어 + 한글 뜻이 함께 나오는 4지선다 보기 생성
+  // 실전 퀴즈: 영어 + 한글 뜻이 함께 나오는 4지선다 보기 무작위 생성
   const quizOptions = useMemo(() => {
     if (!current || vocab.length === 0) return [];
-    const others = vocab
-      .filter((v) => v.id !== current.id)
-      .sort((a, b) => a.word.localeCompare(b.word));
+    const others = shuffleArray(vocab.filter((v) => v.id !== current.id));
     const distractors = others.slice(0, 3);
-    const all = [current, ...distractors];
-    const shift = current.id.charCodeAt(current.id.length - 1) % all.length;
-    return [...all.slice(shift), ...all.slice(0, shift)];
+    return shuffleArray([current, ...distractors]);
   }, [current, vocab]);
 
   const goNext = () => {
@@ -174,13 +190,29 @@ export function VocabView({
         <span className="muted">
           {safeIndex + 1} / {filtered.length} ({current.opic_topic})
         </span>
-        <span className="tag">
-          {progress?.status === 'mastered'
-            ? '암기 완료'
-            : progress?.status === 'learning'
-              ? '복습중'
-              : '새 단어'}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {(mode === 'recall' || mode === 'quiz') && (
+            <button
+              className="btn btn-secondary btn-sm"
+              style={{ padding: '3px 8px', fontSize: '0.75rem' }}
+              onClick={() => {
+                setShuffleSeed((s) => s + 1);
+                setIndex(0);
+                setRecallRevealed(false);
+                setSelectedChoice(null);
+              }}
+            >
+              <Shuffle size={12} /> 순서 섞기
+            </button>
+          )}
+          <span className="tag">
+            {progress?.status === 'mastered'
+              ? '암기 완료'
+              : progress?.status === 'learning'
+                ? '복습중'
+                : '새 단어'}
+          </span>
+        </div>
       </div>
 
       {ttsNotice && (
