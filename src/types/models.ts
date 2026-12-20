@@ -72,6 +72,7 @@ export interface UserProgress {
 export interface AppSettings {
   ttsLang: 'en-US' | 'en-GB';
   ttsRate: number;
+  openaiApiKey?: string;
 }
 
 export interface StudyStats {

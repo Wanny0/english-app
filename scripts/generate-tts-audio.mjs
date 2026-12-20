@@ -5,6 +5,7 @@ import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 const root = process.cwd();
 const forceOverwrite = process.argv.includes('--upgrade-voices');
 const onlyExpressions = process.argv.includes('--only-expressions');
+const onlyExpressionsAndOpic = process.argv.includes('--only-expressions-and-opic');
 
 const VOICE_FEMALE = 'en-US-AvaMultilingualNeural';
 const VOICE_MALE = 'en-US-AndrewMultilingualNeural';
@@ -24,9 +25,14 @@ const dialogues = fs.existsSync(dialoguesPath)
   ? JSON.parse(fs.readFileSync(dialoguesPath, 'utf8'))
   : [];
 
+const opicSpeakingPath = path.join(root, 'data', 'samples', 'opic_speaking_sample.json');
+const opicSpeaking = fs.existsSync(opicSpeakingPath)
+  ? JSON.parse(fs.readFileSync(opicSpeakingPath, 'utf8'))
+  : [];
+
 const jobs = [];
 
-if (!onlyExpressions) {
+if (!onlyExpressions && !onlyExpressionsAndOpic) {
   for (const item of vocab) {
     jobs.push({
       text: item.word,
@@ -53,6 +59,18 @@ if (!onlyExpressions) {
 }
 
 for (const item of expressions) {
+  const patternClean = String(item.pattern_en || '')
+    .replace(/\.{3}/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (patternClean) {
+    jobs.push({
+      text: patternClean,
+      voice: VOICE_FEMALE,
+      format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+      outPath: path.join(root, 'public', 'audio', 'expressions', `${item.id}_p.mp3`)
+    });
+  }
   if (item.dialogue_q) {
     jobs.push({
       text: item.dialogue_q,
@@ -69,15 +87,34 @@ for (const item of expressions) {
   });
 }
 
-for (const dlg of dialogues) {
-  dlg.turns.forEach((turn, idx) => {
-    jobs.push({
-      text: turn.en,
-      voice: turn.speaker === 'A' ? VOICE_MALE : VOICE_FEMALE,
-      format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
-      outPath: path.join(root, 'public', 'audio', 'dialogues', `${dlg.id}_${idx}.mp3`)
+if (!onlyExpressions && !onlyExpressionsAndOpic) {
+  for (const dlg of dialogues) {
+    dlg.turns.forEach((turn, idx) => {
+      jobs.push({
+        text: turn.en,
+        voice: turn.speaker === 'A' ? VOICE_MALE : VOICE_FEMALE,
+        format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+        outPath: path.join(root, 'public', 'audio', 'dialogues', `${dlg.id}_${idx}.mp3`)
+      });
     });
-  });
+  }
+}
+
+if (!onlyExpressions) {
+  for (const item of opicSpeaking) {
+    jobs.push({
+      text: item.question_en,
+      voice: VOICE_MALE,
+      format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+      outPath: path.join(root, 'public', 'audio', 'opic', `${item.id}_q.mp3`)
+    });
+    jobs.push({
+      text: item.model_answer_en,
+      voice: VOICE_FEMALE,
+      format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+      outPath: path.join(root, 'public', 'audio', 'opic', `${item.id}_a.mp3`)
+    });
+  }
 }
 
 function sanitizeTtsText(text) {

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "s001",
+    "topic": "자기소개",
+    "question_en": "Let's start the interview now. Please tell me a little bit about yourself and what you usually do.",
+    "question_ko": "지금 인터뷰를 시작하겠습니다. 본인에 대해 간단히 소개해 주시고 평소 무엇을 하는지 말씀해 주세요.",
+    "model_answer_en": "Hi! Thanks for having me today. Well, I'm currently working at an IT company in Seoul, where I mostly handle project planning and team coordination. On weekdays, my schedule is pretty tight, so I try to stay organized and finish my tasks on time. Whenever I get some free time on weekends, I love going for a walk at a nearby park or grabbing a cup of iced Americano at a cozy cafe. Talking with friends and listening to music really helps me recharge.",
+    "model_answer_ko": "안녕하세요! 오늘 인터뷰에 참여하게 되어 반갑습니다. 저는 현재 서울의 한 IT 회사에서 근무하고 있으며, 주로 프로젝트 기획과 팀 조율 업무를 맡고 있습니다. 평일에는 일정이 꽤 빡빡해서, 체계적으로 시간을 관리하며 제시간에 일을 마치려고 노력합니다. 주말에 여유 시간이 생기면 근처 공원을 산책하거나 아늑한 카페에서 아이스 아메리카노를 마시는 걸 좋아합니다. 친구들과 이야기하고 음악을 듣는 게 재충전에 정말 큰 도움이 됩니다.",
+    "key_expressions": ["handle project planning", "pretty tight", "stay organized", "recharge"]
+  },
+  {
+    "id": "s002",
+    "topic": "집/방",
+    "question_en": "Tell me about the house or apartment you live in. What is your favorite room, and why do you like it?",
+    "question_ko": "현재 살고 있는 집이나 아파트에 대해 말씀해 주세요. 가장 좋아하는 방은 어디이고, 왜 그 공간을 좋아하나요?",
+    "model_answer_en": "I live in a two-bedroom apartment not too far from a subway station. It's not huge, but it's bright, clean, and very comfortable for me. My favorite spot is definitely my living room. I set up a small desk by the window, and there's plenty of natural sunlight coming in during the morning. After work, I usually sit on my sofa there, watch YouTube videos, and unwind. Honestly, it's the coziest place in my home.",
+    "model_answer_ko": "저는 지하철역에서 그리 멀지 않은 투룸 아파트에 살고 있습니다. 아주 넓지는 않지만 밝고 깨끗하며 저에게 매우 편안한 공간입니다. 제가 가장 좋아하는 곳은 단연 거실입니다. 창가 옆에 작은 책상을 두었는데, 아침마다 자연광이 넉넉하게 들어옵니다. 퇴근 후에는 보통 그곳 소파에 앉아 유튜브 영상을 보며 긴장을 풉니다. 솔직히 집에서 가장 아늑한 공간이에요.",
+    "key_expressions": ["not too far from", "plenty of natural sunlight", "unwind", "coziest place"]
+  },
+  {
+    "id": "s003",
+    "topic": "여가/취미",
+    "question_en": "What do you usually like to do in your free time? Tell me about one hobby you enjoy the most.",
+    "question_ko": "여가 시간에 주로 무엇을 하며 보내시나요? 가장 즐기는 취미 한 가지에 대해 말씀해 주세요.",
+    "model_answer_en": "In my free time, I really enjoy taking photos and editing short videos on my phone. It started as a casual way to record my weekend trips, but now it's my favorite hobby. Whenever I visit a new neighborhood or a nice cafe, I look for good lighting and interesting angles. Editing the clips with background music at home feels super relaxing. Plus, it's great to look back on those memories later.",
+    "model_answer_ko": "여가 시간에는 휴대폰으로 사진을 찍고 짧은 영상을 편집하는 것을 정말 즐깁니다. 처음에는 주말 여행을 기록하는 가벼운 방법으로 시작했는데, 지금은 제가 가장 좋아하는 취미가 되었습니다. 새로운 동네나 멋진 카페에 갈 때마다 좋은 조명과 재미있는 각도를 찾아봅니다. 집에서 배경음악을 넣어 영상을 편집하면 마음이 아주 편안해집니다. 게다가 나중에 그 추억들을 다시 돌아볼 수 있어서 좋습니다.",
+    "key_expressions": ["started as a casual way", "look for good lighting", "super relaxing", "look back on"]
+  },
+  {
+    "id": "s004",
+    "topic": "음악",
+    "question_en": "What kind of music do you like to listen to, and when do you usually listen to it?",
+    "question_ko": "어떤 종류의 음악을 듣는 것을 좋아하시나요? 그리고 주로 언제 음악을 들으시나요?",
+    "model_answer_en": "I listen to a wide variety of music, but my go-to genre is definitely acoustic pop and R&B. I love songs with smooth melodies and relaxing rhythms. Usually, I put on my earbuds during my morning commute on the subway. Listening to upbeat tracks helps me wake up and get into a good mood for work. At night, I switch to calmer songs to help me fall asleep easily.",
+    "model_answer_ko": "저는 다양한 음악을 듣지만, 가장 즐겨 찾는 장르는 단연 어쿠스틱 팝과 R&B입니다. 부드러운 멜로디와 편안한 리듬의 곡들을 좋아합니다. 보통 아침에 지하철로 출근할 때 이어폰을 끼고 듣습니다. 경쾌한 곡을 들으면 잠도 깨고 일할 기분이 좋아집니다. 밤에는 쉽게 잠들 수 있도록 좀 더 차분한 노래로 바꿔서 듣습니다.",
+    "key_expressions": ["a wide variety of", "my go-to genre", "morning commute", "get into a good mood"]
+  },
+  {
+    "id": "s005",
+    "topic": "영화",
+    "question_en": "Do you enjoy watching movies? Tell me about a memorable movie you saw recently and what you liked about it.",
+    "question_ko": "영화 보는 것을 즐기시나요? 최근에 본 기억에 남는 영화와 그 영화의 좋았던 점을 말씀해 주세요.",
+    "model_answer_en": "Yes, I'm a big fan of movies, especially sci-fi and comedy films. Last weekend, I watched an inspiring movie about a young chef chasing his dream in a busy city. What I liked most was the realistic acting and the uplifting soundtrack. Even though the plot was pretty simple, the characters felt very relatable. Watching it with some popcorn really made my weekend.",
+    "model_answer_ko": "네, 저는 영화의 열렬한 팬입니다. 특히 SF와 코미디 영화를 좋아해요. 지난 주말에는 바쁜 도시에서 꿈을 쫓는 젊은 셰프에 관한 감동적인 영화를 봤습니다. 가장 좋았던 점은 현실감 있는 연기와 기분을 북돋아 주는 사운드트랙이었습니다. 줄거리는 꽤 단순했지만 등장인물들이 매우 공감 갔습니다. 팝콘과 함께 그 영화를 보면서 정말 즐거운 주말을 보냈습니다.",
+    "key_expressions": ["a big fan of", "chasing his dream", "very relatable", "made my weekend"]
+  },
+  {
+    "id": "s006",
+    "topic": "카페/음식",
+    "question_en": "Tell me about your favorite cafe or restaurant. What does it look like, and why do you go there often?",
+    "question_ko": "가장 좋아하는 카페나 식당에 대해 말씀해 주세요. 어떤 분위기이고 왜 자주 가시나요?",
+    "model_answer_en": "There's a cozy little bakery cafe just five minutes from my house. It has warm wooden tables, soft lighting, and the amazing smell of fresh bread everywhere. I go there almost every Saturday morning because their iced latte and croissants are incredible. Also, the staff are always friendly, and the background music isn't too loud. It's the perfect spot to read a book or catch up on emails.",
+    "model_answer_ko": "집에서 걸어서 5분 거리에 아늑하고 작은 베이커리 카페가 있습니다. 따뜻한 원목 테이블과 부드러운 조명이 있고, 어디서나 갓 구운 빵의 멋진 냄새가 납니다. 거기 아이스 라떼와 크루아상이 정말 훌륭해서 거의 매주 토요일 아침마다 갑니다. 또 직원분들이 항상 친절하고 배경음악도 너무 크지 않아요. 책을 읽거나 밀린 이메일을 확인하기에 완벽한 장소입니다.",
+    "key_expressions": ["soft lighting", "incredible", "background music", "catch up on"]
+  },
+  {
+    "id": "s007",
+    "topic": "산책/운동",
+    "question_en": "What kind of exercise or outdoor activity do you do to stay healthy? How often do you do it?",
+    "question_ko": "건강을 유지하기 위해 어떤 운동이나 야외 활동을 하시나요? 얼마나 자주 하시나요?",
+    "model_answer_en": "To stay in shape, I try to go for a brisk walk along the river trail at least three times a week. I used to force myself to go to the gym, but I found walking outdoors much more enjoyable. Usually, I walk for about forty minutes right after dinner. The fresh air clears my head, and I sleep much better afterward. On rainy days, I just do some light stretching at home.",
+    "model_answer_ko": "건강을 유지하기 위해 일주일에 최소 세 번은 강변 산책로를 따라 빠르게 걷기를 하려고 합니다. 예전에는 헬스장에 억지로 가곤 했는데, 야외에서 걷는 게 훨씬 더 즐겁다는 걸 알게 되었습니다. 보통 저녁 식사 직후에 40분 정도 걷습니다. 신선한 공기를 마시면 머리가 맑아지고 그 후에 잠도 훨씬 잘 옵니다. 비 오는 날에는 그냥 집에서 가볍게 스트레칭을 합니다.",
+    "key_expressions": ["stay in shape", "go for a brisk walk", "clears my head", "light stretching"]
+  },
+  {
+    "id": "s008",
+    "topic": "국내여행",
+    "question_en": "Tell me about a memorable domestic trip you took. Where did you go, and what did you do there?",
+    "question_ko": "기억에 남는 국내 여행에 대해 말씀해 주세요. 어디로 갔고 그곳에서 무엇을 했나요?",
+    "model_answer_en": "Last autumn, I took a weekend trip to Busan with two of my close friends. We took the early morning KTX train, so we arrived just in time for lunch. We visited a famous seafood market, walked along Haeundae Beach, and took tons of pictures at a colorful hillside village. Watching the sunset over the ocean was definitely the highlight of the trip. It was short, but we had a blast.",
+    "model_answer_ko": "작년 가을에 친한 친구 두 명과 부산으로 주말 여행을 다녀왔습니다. 이른 아침 KTX를 타서 딱 점심시간에 맞춰 도착했습니다. 유명한 수산시장을 방문하고, 해운대 해변을 따라 걷고, 알록달록한 언덕 마을에서 사진도 엄청나게 많이 찍었습니다. 바다 위로 지는 일몰을 본 것이 단연 여행의 하이라이트였습니다. 짧은 여행이었지만 정말 즐거운 시간을 보냈습니다.",
+    "key_expressions": ["took a weekend trip", "just in time for", "the highlight of the trip", "had a blast"]
+  },
+  {
+    "id": "s009",
+    "topic": "해외여행",
+    "question_en": "Have you ever traveled abroad, or is there a country you would really like to visit? Tell me about it.",
+    "question_ko": "해외여행을 가본 적이 있나요, 아니면 꼭 가보고 싶은 나라가 있나요? 그에 대해 말씀해 주세요.",
+    "model_answer_en": "A couple of years ago, I traveled to Tokyo for four days, and it was an unforgettable experience. Everything was so clean, well-organized, and convenient to get around by subway. I loved exploring local neighborhoods, trying authentic ramen, and browsing through unique stationery shops. The only challenge was that some small places only accepted cash. Still, I'd love to go back there someday.",
+    "model_answer_ko": "몇 년 전에 도쿄로 4일간 여행을 갔는데, 정말 잊지 못할 경험이었습니다. 모든 것이 아주 깨끗하고 잘 정돈되어 있었으며 지하철로 이동하기가 편리했습니다. 현지 동네를 탐방하고, 정통 라멘을 맛보고, 독특한 문구점들을 구경하는 것이 정말 좋았습니다. 유일한 어려움은 일부 작은 가게들이 현금만 받는다는 점이었습니다. 그래도 언젠가 다시 그곳에 가보고 싶습니다.",
+    "key_expressions": ["an unforgettable experience", "get around by subway", "authentic", "the only challenge"]
+  },
+  {
+    "id": "s010",
+    "topic": "직장/일상",
+    "question_en": "Describe a typical day at your workplace or school. What do you do from morning until evening?",
+    "question_ko": "직장이나 학교에서의 전형적인 하루 일과를 설명해 주세요. 아침부터 저녁까지 무엇을 하시나요?",
+    "model_answer_en": "My typical weekday starts around seven-thirty in the morning. After getting ready and grabbing a quick coffee, I commute to the office by subway. The first thing I do at my desk is check my emails and organize my to-do list for the day. We usually have a short team meeting before lunch to share updates. In the afternoon, I focus on my main projects, and I try to wrap up by six so I can enjoy my evening.",
+    "model_answer_ko": "저의 평범한 평일은 아침 7시 반쯤 시작됩니다. 준비를 마치고 간단히 커피를 산 뒤 지하철로 회사에 출근합니다. 자리에 앉아 가장 먼저 하는 일은 이메일을 확인하고 그날의 할 일 목록을 정리하는 것입니다. 보통 점심 전에 진행 상황을 공유하는 짧은 팀 회의를 합니다. 오후에는 주요 프로젝트에 집중하고, 저녁 시간을 즐길 수 있도록 6시까지는 일을 마무리하려고 노력합니다.",
+    "key_expressions": ["typical weekday", "check my emails", "share updates", "wrap up by six"]
+  },
+  {
+    "id": "s011",
+    "topic": "기술/스마트폰",
+    "question_en": "How has technology or your smartphone changed your daily life? Give me a few specific examples.",
+    "question_ko": "기술이나 스마트폰이 당신의 일상생활을 어떻게 바꾸었나요? 구체적인 예를 몇 가지 들어주세요.",
+    "model_answer_en": "Honestly, I can't imagine my daily life without my smartphone anymore. For one thing, mobile banking and map apps save me so much time every single day. I don't even carry a physical wallet these days because I can pay for almost everything with my phone. Also, I use language learning apps during my commute to practice English. Of course, I try not to stare at the screen too much before bed.",
+    "model_answer_ko": "솔직히 이제는 스마트폰 없는 일상생활을 상상할 수 없습니다. 우선 모바일 뱅킹과 지도 앱 덕분에 매일 엄청난 시간을 절약합니다. 요즘은 거의 모든 결제를 휴대폰으로 할 수 있어서 실물 지갑을 들고 다니지도 않습니다. 또한 출퇴근길에 영어 연습을 하려고 언어 학습 앱도 사용합니다. 물론 잠자기 전에는 화면을 너무 오래 보지 않으려고 노력합니다.",
+    "key_expressions": ["can't imagine my daily life without", "for one thing", "physical wallet", "stare at the screen"]
+  },
+  {
+    "id": "s012",
+    "topic": "날씨/계절",
+    "question_en": "What is your favorite season of the year, and what kind of activities do you enjoy during that season?",
+    "question_ko": "일 년 중 가장 좋아하는 계절은 무엇이며, 그 계절에 어떤 활동을 즐기시나요?",
+    "model_answer_en": "My absolute favorite season is autumn. After the hot and humid summer, the cool breeze in September and October feels amazing. The sky is always crystal clear, and the colorful leaves make the streets look like a painting. During autumn, I love going on picnics at the park or hiking up a small mountain on weekends. Plus, it's the best time to wear cozy sweaters and trench coats.",
+    "model_answer_ko": "제가 가장 좋아하는 계절은 단연 가을입니다. 덥고 습한 여름이 지난 뒤 9월과 10월에 부는 시원한 바람은 정말 기분이 좋습니다. 하늘은 항상 수정처럼 맑고, 알록달록한 단풍잎 덕분에 거리가 한 폭의 그림처럼 보입니다. 가을에는 주말에 공원으로 피크닉을 가거나 낮은 산에 등산하는 걸 좋아합니다. 게다가 포근한 스웨터와 트렌치코트를 입기에 가장 좋은 때이기도 하죠.",
+    "key_expressions": ["hot and humid", "cool breeze", "crystal clear", "look like a painting"]
+  },
+  {
+    "id": "s013",
+    "topic": "과거 경험",
+    "question_en": "Tell me about an unexpected problem you experienced recently and how you solved it.",
+    "question_ko": "최근에 겪었던 예상치 못한 문제와 그것을 어떻게 해결했는지 말씀해 주세요.",
+    "model_answer_en": "A few weeks ago, I accidentally left my wireless earbuds on the subway on my way home. When I realized it, I panicked for a second, because I use them every single day. Right away, I went back to the station office and reported the lost item with the exact train time and car number. Thankfully, someone had turned them in at the final stop! I picked them up the next morning and felt so relieved.",
+    "model_answer_ko": "몇 주 전에 집으로 가는 길에 실수로 지하철에 무선 이어폰을 두고 내렸습니다. 깨달았을 때는 매일 쓰는 물건이라 순간 당황했습니다. 곧바로 역무실로 돌아가 정확한 열차 시간과 칸 번호를 알려주며 분실물 신고를 했습니다. 다행히 누군가 종착역에 맡겨주셨더라고요! 다음 날 아침에 찾아왔는데 정말 안도감이 들었습니다.",
+    "key_expressions": ["accidentally left", "panicked for a second", "turned them in", "felt so relieved"]
+  },
+  {
+    "id": "s014",
+    "topic": "롤플레이 (질문)",
+    "question_en": "Imagine you want to join a new fitness center near your home. Call the staff and ask three or four questions about membership.",
+    "question_ko": "집 근처 새 피트니스 센터에 등록하고 싶다고 가정해 봅시다. 직원에게 전화를 걸어 회원권에 대해 3~4가지 질문을 해보세요.",
+    "model_answer_en": "Hi there! I'm calling to ask about your gym membership options. First, could you tell me how much a three-month membership costs, and whether there's any discount right now? Second, what are your operating hours on weekends? Also, do you provide workout clothes and towels, or should I bring my own? Finally, I'd like to know if a one-day trial session is available before signing up. Thanks!",
+    "model_answer_ko": "안녕하세요! 헬스장 회원권 옵션에 대해 문의하려고 전화드렸습니다. 먼저 3개월 회원권 가격이 얼마인지, 그리고 현재 진행 중인 할인이 있는지 알려주시겠어요? 둘째로 주말 운영 시간이 어떻게 되나요? 또한 운동복과 수건을 제공하나요, 아니면 제가 챙겨가야 하나요? 마지막으로 등록하기 전에 일일 체험이 가능한지 알고 싶습니다. 감사합니다!",
+    "key_expressions": ["calling to ask about", "operating hours", "bring my own", "trial session"]
+  },
+  {
+    "id": "s015",
+    "topic": "롤플레이 (문제해결)",
+    "question_en": "You promised to meet your friend for dinner tonight, but something urgent came up at work. Call your friend, explain the situation, and suggest an alternative plan.",
+    "question_ko": "오늘 저녁 친구와 만나기로 약속했지만 직장에 갑자기 급한 일이 생겼습니다. 친구에게 전화를 걸어 상황을 설명하고 대안을 제시해 보세요.",
+    "model_answer_en": "Hey Minji, it's me. I'm really sorry, but something urgent just came up at work, and I have to stay late to finish a report. I know we were supposed to have dinner at seven, so I feel terrible about canceling last minute. How about we meet this Friday evening instead? Dinner is definitely on me to make it up to you. Let me know if Friday works for you!",
+    "model_answer_ko": "안녕 민지야, 나야. 정말 미안한데 회사에 갑자기 급한 일이 생겨서 보고서를 끝내려고 야근해야 해. 우리 7시에 저녁 먹기로 한 거 아는데, 직전에 취소하게 돼서 정말 미안한 마음이야. 대신 이번 주 금요일 저녁에 만나는 게 어때? 내가 꼭 만회하려고 이번 저녁은 내가 살게. 금요일 괜찮은지 알려줘!",
+    "key_expressions": ["something urgent came up", "canceling last minute", "how about we ... instead", "make it up to you"]
+  }
+]

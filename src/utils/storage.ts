@@ -13,7 +13,7 @@ import type {
   VocabItem
 } from '../types/models';
 
-const DATA_PACK_VERSION = 5;
+const DATA_PACK_VERSION = 6;
 
 const KEYS = {
   vocab: 'opic_app_vocab_v1',
@@ -22,6 +22,7 @@ const KEYS = {
   progress: 'opic_app_progress_v1',
   settings: 'opic_app_settings_v1',
   stats: 'opic_app_stats_v1',
+  opicAnswers: 'opic_app_user_opic_answers_v1',
   packVersion: 'opic_app_pack_version'
 } as const;
 
@@ -146,6 +147,17 @@ export function recordStudyToday(prev: StudyStats): StudyStats {
   };
   writeJson(KEYS.stats, updated);
   return updated;
+}
+
+export function loadUserOpicAnswers(): Record<string, string> {
+  return readJson<Record<string, string>>(KEYS.opicAnswers, {});
+}
+
+export function saveUserOpicAnswer(questionId: string, text: string): Record<string, string> {
+  const prev = loadUserOpicAnswers();
+  const next = { ...prev, [questionId]: text };
+  writeJson(KEYS.opicAnswers, next);
+  return next;
 }
 
 export function resetProgressOnly(): void {

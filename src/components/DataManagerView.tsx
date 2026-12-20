@@ -186,6 +186,27 @@ export function DataManagerView({
           >
             음성 테스트 듣기
           </button>
+
+          <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 10 }}>
+            <div className="muted" style={{ marginBottom: 4 }}>
+              내 답변 AI 음성용 OpenAI API 키 (선택 사항)
+            </div>
+            <input
+              type="password"
+              className="input-field"
+              placeholder="sk-... (미입력 시 기기 기본 영어 음성 사용)"
+              value={settings.openaiApiKey || ''}
+              onChange={(e) =>
+                onUpdateSettings({
+                  ...settings,
+                  openaiApiKey: e.target.value.trim()
+                })
+              }
+            />
+            <div className="muted" style={{ fontSize: '0.74rem', marginTop: 4 }}>
+              키를 입력하면 내가 작성한 오픽 답변도 최신 AI 음성(gpt-4o-mini-tts)으로 재생됩니다. 키는 내 기기 브라우저에만 저장됩니다.
+            </div>
+          </div>
         </div>
       </section>
 

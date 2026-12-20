@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Eye,
   EyeOff,
@@ -11,13 +11,15 @@ import {
   Volume2
 } from 'lucide-react';
 import dialoguesJson from '../../data/samples/dialogues_sample.json';
+import opicSpeakingJson from '../../data/samples/opic_speaking_sample.json';
 import type { AppSettings, ExpressionItem } from '../types/models';
 import {
   isRecordingSupported,
   startVoiceRecording,
   type VoiceRecorderSession
 } from '../utils/recorder';
-import { playAudioWithFallback } from '../utils/tts';
+import { loadUserOpicAnswers, saveUserOpicAnswer } from '../utils/storage';
+import { playAudioWithFallback, speakCustomTextWithAi } from '../utils/tts';
 
 interface DialogueTurn {
   speaker: 'A' | 'B';
@@ -33,12 +35,23 @@ interface DialogueScenario {
   turns: DialogueTurn[];
 }
 
+interface OpicSpeakingItem {
+  id: string;
+  topic: string;
+  question_en: string;
+  question_ko: string;
+  model_answer_en: string;
+  model_answer_ko: string;
+  key_expressions: string[];
+}
+
 interface SpeakingViewProps {
   expressions: ExpressionItem[];
   settings: AppSettings;
 }
 
 const DIALOGUES = dialoguesJson as DialogueScenario[];
+const OPIC_QUESTIONS = opicSpeakingJson as OpicSpeakingItem[];
 
 export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
   const [subMode, setSubMode] = useState<'dialogue' | 'shadowing' | 'opic'>('dialogue');
@@ -48,12 +61,15 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
   // 따라 말하기(섀도잉) 상태
   const [shadowIdx, setShadowIdx] = useState(0);
 
-  // 오픽 1분 말하기 타이머 상태
-  const opicQuestions = useMemo(
-    () => expressions.filter((e) => Boolean(e.dialogue_q)).slice(0, 20),
-    [expressions]
-  );
+  // 오픽 실전 말하기 상태
   const [opicIdx, setOpicIdx] = useState(0);
+  const [showOpicQuestionText, setShowOpicQuestionText] = useState(true);
+  const [opicAnswerTab, setOpicAnswerTab] = useState<'ai' | 'mine'>('ai');
+  const [showOpicAnswerKo, setShowOpicAnswerKo] = useState(false);
+  const [userOpicAnswers, setUserOpicAnswers] = useState<Record<string, string>>(() =>
+    loadUserOpicAnswers()
+  );
+  const [aiSpeakingLoading, setAiSpeakingLoading] = useState(false);
   const [timerDuration, setTimerDuration] = useState<60 | 90>(60);
   const [secondsLeft, setSecondsLeft] = useState<number>(60);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -112,7 +128,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
   const currentDialogue =
     DIALOGUES.find((d) => d.id === selectedDialogueId) ?? DIALOGUES[0];
   const currentShadow = expressions[shadowIdx % Math.max(1, expressions.length)];
-  const currentOpic = opicQuestions[opicIdx % Math.max(1, opicQuestions.length)];
+  const currentOpic = OPIC_QUESTIONS[opicIdx % Math.max(1, OPIC_QUESTIONS.length)];
 
   return (
     <>
@@ -345,9 +361,18 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
 
       {subMode === 'opic' && currentOpic && (
         <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="tag tag-blue">오픽 실전 · {currentOpic.opic_topic}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span className="tag tag-blue">
+              오픽 실전 {opicIdx + 1}/{OPIC_QUESTIONS.length} · {currentOpic.topic}
+            </span>
             <div style={{ display: 'flex', gap: 4 }}>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowOpicQuestionText((v) => !v)}
+              >
+                {showOpicQuestionText ? <EyeOff size={13} /> : <Eye size={13} />}
+                {showOpicQuestionText ? '질문 숨김' : '질문 보기'}
+              </button>
               {([60, 90] as const).map((sec) => (
                 <button
                   key={sec}
@@ -365,21 +390,46 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
           </div>
 
           <div className="example-box">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <strong>Q. {currentOpic.dialogue_q}</strong>
+            {showOpicQuestionText ? (
+              <>
+                <div style={{ fontWeight: 700, lineHeight: 1.5 }}>
+                  Q. {currentOpic.question_en}
+                </div>
+                <div className="muted" style={{ marginTop: 4, fontSize: '0.84rem' }}>
+                  {currentOpic.question_ko}
+                </div>
+              </>
+            ) : (
+              <div className="muted" style={{ fontSize: '0.85rem' }}>
+                질문 텍스트 숨김 — 먼저 원어민 질문을 귀로 듣고 바로 대답해 보세요.
+              </div>
+            )}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
               <button
                 className="btn btn-soft btn-sm"
-                style={{ flexShrink: 0 }}
                 onClick={() =>
                   playAudioWithFallback(
-                    `./audio/expressions/${currentOpic.id}_q.mp3`,
-                    currentOpic.dialogue_q || '',
+                    `./audio/opic/${currentOpic.id}_q.mp3`,
+                    currentOpic.question_en,
                     settings.ttsRate,
                     settings.ttsLang
                   )
                 }
               >
-                <Volume2 size={14} /> 질문 듣기
+                <Volume2 size={14} /> 질문 듣기 1.0x
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() =>
+                  playAudioWithFallback(
+                    `./audio/opic/${currentOpic.id}_q.mp3`,
+                    currentOpic.question_en,
+                    0.8,
+                    settings.ttsLang
+                  )
+                }
+              >
+                천천히 0.8x
               </button>
             </div>
           </div>
@@ -422,16 +472,127 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
             </div>
           </div>
 
-          <div className="tip-box">
-            <strong>3단 답변 뼈대 힌트</strong>
-            <div style={{ marginTop: 4 }}>
-              1) 말문 트기: <em>To be honest, / You know what, ...</em>
-              <br />
-              2) 핵심 패턴: <strong>{currentOpic.pattern_en}</strong> ({currentOpic.meaning_ko})
-              <br />
-              3) 마무리: <em>All in all, it was totally worth it!</em>
-            </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <button
+              className={`btn btn-sm ${opicAnswerTab === 'ai' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setOpicAnswerTab('ai')}
+            >
+              AI 모범 답변
+            </button>
+            <button
+              className={`btn btn-sm ${opicAnswerTab === 'mine' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setOpicAnswerTab('mine')}
+            >
+              내 답변 작성
+            </button>
           </div>
+
+          {opicAnswerTab === 'ai' ? (
+            <div className="tip-box" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <strong>AI 원어민 모범 답변</strong>
+                <button
+                  className="btn btn-secondary btn-sm"
+                  style={{ padding: '2px 8px', fontSize: '0.75rem' }}
+                  onClick={() => setShowOpicAnswerKo((v) => !v)}
+                >
+                  {showOpicAnswerKo ? '해석 숨김' : '해석 보기'}
+                </button>
+              </div>
+              <div style={{ lineHeight: 1.55, color: '#0f172a' }}>
+                {currentOpic.model_answer_en}
+              </div>
+              {showOpicAnswerKo && (
+                <div className="muted" style={{ fontSize: '0.84rem', lineHeight: 1.5 }}>
+                  {currentOpic.model_answer_ko}
+                </div>
+              )}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                {currentOpic.key_expressions.map((expr) => (
+                  <span key={expr} className="tag tag-green">
+                    {expr}
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <button
+                  className="btn btn-soft btn-sm"
+                  onClick={() =>
+                    playAudioWithFallback(
+                      `./audio/opic/${currentOpic.id}_a.mp3`,
+                      currentOpic.model_answer_en,
+                      settings.ttsRate,
+                      settings.ttsLang
+                    )
+                  }
+                >
+                  <Volume2 size={14} /> AI 답변 듣기 1.0x
+                </button>
+                <button
+                  className="btn btn-secondary btn-sm"
+                  onClick={() =>
+                    playAudioWithFallback(
+                      `./audio/opic/${currentOpic.id}_a.mp3`,
+                      currentOpic.model_answer_en,
+                      0.8,
+                      settings.ttsLang
+                    )
+                  }
+                >
+                  천천히 0.8x
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="example-box" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                내가 작성한 영어 답변 (자동 저장)
+              </div>
+              <textarea
+                className="input-field"
+                rows={5}
+                placeholder="여기에 나만의 영어 답변을 작성해 보세요. 작성한 문장을 AI 음성으로 들으며 억양과 발음을 따라 연습할 수 있습니다."
+                value={userOpicAnswers[currentOpic.id] || ''}
+                onChange={(e) => {
+                  const updated = saveUserOpicAnswer(currentOpic.id, e.target.value);
+                  setUserOpicAnswers(updated);
+                }}
+              />
+              <button
+                className="btn btn-soft btn-sm"
+                disabled={aiSpeakingLoading}
+                onClick={() => {
+                  setAiSpeakingLoading(true);
+                  void speakCustomTextWithAi(
+                    userOpicAnswers[currentOpic.id] || '',
+                    settings.ttsRate,
+                    settings.ttsLang,
+                    settings.openaiApiKey,
+                    {
+                      onStart: () => setAiSpeakingLoading(false),
+                      onEnd: () => setAiSpeakingLoading(false),
+                      onError: (msg) => {
+                        setAiSpeakingLoading(false);
+                        setRecError(msg);
+                      }
+                    }
+                  );
+                }}
+              >
+                <Volume2 size={14} />{' '}
+                {aiSpeakingLoading
+                  ? 'AI 음성 생성 중...'
+                  : settings.openaiApiKey
+                    ? '내 답변 최신 AI 음성으로 듣기'
+                    : '내 답변 영어로 듣기'}
+              </button>
+              <div className="muted" style={{ fontSize: '0.75rem' }}>
+                {settings.openaiApiKey
+                  ? 'OpenAI 최신 AI 음성(gpt-4o-mini-tts)이 활성화되어 있습니다.'
+                  : '설정/관리 탭에서 OpenAI API 키를 입력하면 내가 쓴 답변도 최신 AI 발음으로 들을 수 있습니다. (미입력 시 기기 기본 영어 음성 사용)'}
+              </div>
+            </div>
+          )}
 
           {isRecordingSupported() && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -462,7 +623,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
           <button
             className="btn btn-secondary btn-block"
             onClick={() => {
-              setOpicIdx((i) => (i + 1) % opicQuestions.length);
+              setOpicIdx((i) => (i + 1) % OPIC_QUESTIONS.length);
               setTimerRunning(false);
               setSecondsLeft(timerDuration);
             }}

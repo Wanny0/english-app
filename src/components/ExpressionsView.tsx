@@ -268,14 +268,14 @@ export function ExpressionsView({
                     className="btn btn-soft btn-sm"
                     onClick={() =>
                       playAudioWithFallback(
-                        item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3`,
-                        item.dialogue_a_en,
+                        item.is_custom ? undefined : `./audio/expressions/${item.id}_p.mp3?v=2`,
+                        item.pattern_en.replace(/\.{3}/g, '').replace(/\s+/g, ' ').trim(),
                         settings.ttsRate,
                         settings.ttsLang
                       )
                     }
                   >
-                    <Volume2 size={14} /> 듣기
+                    <Volume2 size={14} /> 패턴 듣기
                   </button>
                   <button
                     className={`btn btn-sm ${mastered ? 'btn-success' : 'btn-secondary'}`}
@@ -346,7 +346,7 @@ export function ExpressionsView({
                       style={{ padding: '2px 7px', fontSize: '0.72rem', flexShrink: 0 }}
                       onClick={() =>
                         playAudioWithFallback(
-                          item.is_custom ? undefined : `./audio/expressions/${item.id}_q.mp3`,
+                          item.is_custom ? undefined : `./audio/expressions/${item.id}_q.mp3?v=2`,
                           item.dialogue_q || '',
                           settings.ttsRate,
                           settings.ttsLang
@@ -357,13 +357,39 @@ export function ExpressionsView({
                     </button>
                   </div>
                 )}
-                {showEng ? (
-                  <div style={{ fontWeight: 700 }}>A. {item.dialogue_a_en}</div>
-                ) : (
-                  <div className="muted" style={{ fontSize: '0.82rem' }}>
-                    A. (영어 예문 숨김 — 위 박스를 탭하면 보입니다)
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    gap: 6,
+                    marginTop: 4
+                  }}
+                >
+                  <div style={{ flex: 1 }}>
+                    {showEng ? (
+                      <div style={{ fontWeight: 700 }}>A. {item.dialogue_a_en}</div>
+                    ) : (
+                      <div className="muted" style={{ fontSize: '0.82rem' }}>
+                        A. (영어 예문 숨김 — 위 박스를 탭하면 보입니다)
+                      </div>
+                    )}
                   </div>
-                )}
+                  <button
+                    className="btn btn-soft btn-sm"
+                    style={{ padding: '2px 7px', fontSize: '0.72rem', flexShrink: 0 }}
+                    onClick={() =>
+                      playAudioWithFallback(
+                        item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3?v=2`,
+                        item.dialogue_a_en,
+                        settings.ttsRate,
+                        settings.ttsLang
+                      )
+                    }
+                  >
+                    <Volume2 size={12} /> A 듣기
+                  </button>
+                </div>
                 {showKor && (
                   <div className="muted" style={{ marginTop: 3 }}>
                     {item.dialogue_a_ko}

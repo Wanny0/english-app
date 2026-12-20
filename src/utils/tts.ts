@@ -7,6 +7,7 @@ export interface TtsCallbacks {
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let activeAudio: HTMLAudioElement | null = null;
+let activeBlobUrl: string | null = null;
 let speakTimer: number | null = null;
 
 export function isTtsSupported(): boolean {
@@ -37,6 +38,10 @@ export function stopSpeaking(): void {
       // ignore
     }
     activeAudio = null;
+  }
+  if (activeBlobUrl) {
+    URL.revokeObjectURL(activeBlobUrl);
+    activeBlobUrl = null;
   }
   activeUtterance = null;
   if (isTtsSupported()) {
@@ -159,4 +164,78 @@ export function playAudioWithFallback(
     }
     speakEnglish(fallbackText, rate, lang, callbacks);
   });
+}
+
+/**
+ * 사용자가 직접 작성한 영어 답변을 재생한다.
+ * OpenAI API 키가 설정된 경우 최신 AI 음성(gpt-4o-mini-tts)을 호출하고,
+ * 키가 없거나 오프라인/오류 시 브라우저 기본 영어 TTS로 폴백한다.
+ */
+export async function speakCustomTextWithAi(
+  text: string,
+  rate = 0.95,
+  lang: 'en-US' | 'en-GB' = 'en-US',
+  openaiApiKey?: string,
+  callbacks?: TtsCallbacks
+): Promise<void> {
+  const cleaned = text.trim();
+  if (!cleaned) {
+    callbacks?.onError?.('먼저 영어 답변을 입력해 주세요.');
+    return;
+  }
+
+  const key = openaiApiKey?.trim();
+  if (!key) {
+    speakEnglish(cleaned, rate, lang, callbacks);
+    return;
+  }
+
+  stopSpeaking();
+  try {
+    callbacks?.onStart?.();
+    const res = await fetch('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini-tts',
+        voice: 'alloy',
+        input: cleaned
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error(`OpenAI TTS HTTP ${res.status}`);
+    }
+
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    activeBlobUrl = url;
+    const audio = new Audio(url);
+    audio.playbackRate = rate;
+    activeAudio = audio;
+
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (activeBlobUrl === url) {
+        URL.revokeObjectURL(url);
+        activeBlobUrl = null;
+      }
+      callbacks?.onEnd?.();
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (activeBlobUrl === url) {
+        URL.revokeObjectURL(url);
+        activeBlobUrl = null;
+      }
+      speakEnglish(cleaned, rate, lang, callbacks);
+    };
+
+    await audio.play();
+  } catch {
+    speakEnglish(cleaned, rate, lang, callbacks);
+  }
 }
