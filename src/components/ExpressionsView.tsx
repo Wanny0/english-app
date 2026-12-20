@@ -268,7 +268,7 @@ export function ExpressionsView({
                     className="btn btn-soft btn-sm"
                     onClick={() =>
                       playAudioWithFallback(
-                        item.is_custom ? undefined : `./audio/expressions/${item.id}_p.mp3?v=2`,
+                        item.is_custom ? undefined : `./audio/expressions/${item.id}_p.mp3?v=3`,
                         item.pattern_en.replace(/\.{3}/g, '').replace(/\s+/g, ' ').trim(),
                         settings.ttsRate,
                         settings.ttsLang
@@ -346,7 +346,7 @@ export function ExpressionsView({
                       style={{ padding: '2px 7px', fontSize: '0.72rem', flexShrink: 0 }}
                       onClick={() =>
                         playAudioWithFallback(
-                          item.is_custom ? undefined : `./audio/expressions/${item.id}_q.mp3?v=2`,
+                          item.is_custom ? undefined : `./audio/expressions/${item.id}_q.mp3?v=3`,
                           item.dialogue_q || '',
                           settings.ttsRate,
                           settings.ttsLang
@@ -380,7 +380,7 @@ export function ExpressionsView({
                     style={{ padding: '2px 7px', fontSize: '0.72rem', flexShrink: 0 }}
                     onClick={() =>
                       playAudioWithFallback(
-                        item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3?v=2`,
+                        item.is_custom ? undefined : `./audio/expressions/${item.id}.mp3?v=3`,
                         item.dialogue_a_en,
                         settings.ttsRate,
                         settings.ttsLang

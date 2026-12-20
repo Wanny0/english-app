@@ -6,6 +6,7 @@ const root = process.cwd();
 const forceOverwrite = process.argv.includes('--upgrade-voices');
 const onlyExpressions = process.argv.includes('--only-expressions');
 const onlyExpressionsAndOpic = process.argv.includes('--only-expressions-and-opic');
+const onlyOpic = process.argv.includes('--only-opic');
 
 const VOICE_FEMALE = 'en-US-AvaMultilingualNeural';
 const VOICE_MALE = 'en-US-AndrewMultilingualNeural';
@@ -32,7 +33,7 @@ const opicSpeaking = fs.existsSync(opicSpeakingPath)
 
 const jobs = [];
 
-if (!onlyExpressions && !onlyExpressionsAndOpic) {
+if (!onlyExpressions && !onlyExpressionsAndOpic && !onlyOpic) {
   for (const item of vocab) {
     jobs.push({
       text: item.word,
@@ -58,8 +59,9 @@ if (!onlyExpressions && !onlyExpressionsAndOpic) {
   }
 }
 
-for (const item of expressions) {
-  const patternClean = String(item.pattern_en || '')
+if (!onlyOpic) {
+  for (const item of expressions) {
+    const patternClean = String(item.pattern_en || '')
     .replace(/\.{3}/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -79,15 +81,16 @@ for (const item of expressions) {
       outPath: path.join(root, 'public', 'audio', 'expressions', `${item.id}_q.mp3`)
     });
   }
-  jobs.push({
-    text: item.dialogue_a_en,
-    voice: VOICE_FEMALE,
-    format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
-    outPath: path.join(root, 'public', 'audio', 'expressions', `${item.id}.mp3`)
-  });
+    jobs.push({
+      text: item.dialogue_a_en,
+      voice: VOICE_FEMALE,
+      format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+      outPath: path.join(root, 'public', 'audio', 'expressions', `${item.id}.mp3`)
+    });
+  }
 }
 
-if (!onlyExpressions && !onlyExpressionsAndOpic) {
+if (!onlyExpressions && !onlyExpressionsAndOpic && !onlyOpic) {
   for (const dlg of dialogues) {
     dlg.turns.forEach((turn, idx) => {
       jobs.push({

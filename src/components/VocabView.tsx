@@ -70,8 +70,19 @@ export function VocabView({
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
   const topics = useMemo(() => {
-    const unique = Array.from(new Set(vocab.map((v) => v.opic_topic)));
-    return ['전체', '복습 필요', '1주차', '2주차', '3주차', '4주차', '5주차', '6주차', ...unique];
+    const unique = Array.from(new Set(vocab.map((v) => v.opic_topic))).filter(
+      (t) => t !== '내 오픽 맞춤'
+    );
+    const weekCount = Math.max(1, Math.ceil(vocab.length / 100));
+    const weekLabels = Array.from({ length: weekCount }, (_, idx) => `${idx + 1}주차`);
+    const hasCustomTopic = vocab.some((v) => v.opic_topic === '내 오픽 맞춤');
+    return [
+      '전체',
+      '복습 필요',
+      ...(hasCustomTopic ? ['내 오픽 맞춤'] : []),
+      ...weekLabels,
+      ...unique
+    ];
   }, [vocab]);
 
   const baseFiltered = useMemo(() => {
@@ -82,12 +93,11 @@ export function VocabView({
       );
       return due.length > 0 ? due : vocab;
     }
-    if (topicFilter === '1주차') return vocab.slice(0, 100);
-    if (topicFilter === '2주차') return vocab.slice(100, 200);
-    if (topicFilter === '3주차') return vocab.slice(200, 300);
-    if (topicFilter === '4주차') return vocab.slice(300, 400);
-    if (topicFilter === '5주차') return vocab.slice(400, 500);
-    if (topicFilter === '6주차') return vocab.slice(500, 600);
+    const weekMatch = topicFilter.match(/^(\d+)주차$/);
+    if (weekMatch) {
+      const weekNum = Number(weekMatch[1]);
+      return vocab.slice((weekNum - 1) * 100, weekNum * 100);
+    }
     return vocab.filter((v) => v.opic_topic === topicFilter);
   }, [vocab, topicFilter, progressMap]);
 

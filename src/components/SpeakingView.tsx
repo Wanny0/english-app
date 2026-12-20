@@ -409,7 +409,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                 className="btn btn-soft btn-sm"
                 onClick={() =>
                   playAudioWithFallback(
-                    `./audio/opic/${currentOpic.id}_q.mp3`,
+                    `./audio/opic/${currentOpic.id}_q.mp3?v=3`,
                     currentOpic.question_en,
                     settings.ttsRate,
                     settings.ttsLang
@@ -422,7 +422,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                 className="btn btn-secondary btn-sm"
                 onClick={() =>
                   playAudioWithFallback(
-                    `./audio/opic/${currentOpic.id}_q.mp3`,
+                    `./audio/opic/${currentOpic.id}_q.mp3?v=3`,
                     currentOpic.question_en,
                     0.8,
                     settings.ttsLang
@@ -519,7 +519,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                   className="btn btn-soft btn-sm"
                   onClick={() =>
                     playAudioWithFallback(
-                      `./audio/opic/${currentOpic.id}_a.mp3`,
+                      `./audio/opic/${currentOpic.id}_a.mp3?v=3`,
                       currentOpic.model_answer_en,
                       settings.ttsRate,
                       settings.ttsLang
@@ -532,7 +532,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                   className="btn btn-secondary btn-sm"
                   onClick={() =>
                     playAudioWithFallback(
-                      `./audio/opic/${currentOpic.id}_a.mp3`,
+                      `./audio/opic/${currentOpic.id}_a.mp3?v=3`,
                       currentOpic.model_answer_en,
                       0.8,
                       settings.ttsLang

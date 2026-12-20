@@ -1,4 +1,5 @@
-import { Flame, Layers, MessageCircle, Play, Sparkles, Target } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, Flame, Layers, MessageCircle, Play, Sparkles, Target } from 'lucide-react';
 import type {
   ExpressionItem,
   GrammarItem,
@@ -29,6 +30,7 @@ export function HomeView({
   onNavigate,
   onStartVocabMode
 }: HomeViewProps) {
+  const [showSurveyGuide, setShowSurveyGuide] = useState(false);
   const dueVocabCount = vocab.filter((v) =>
     isDueForReview(progressMap[makeProgressKey('vocab', v.id)])
   ).length;
@@ -133,6 +135,64 @@ export function HomeView({
             <div className="progress-bar-fill" style={{ width: `${weeklyPct}%` }} />
           </div>
         </div>
+      </section>
+
+      <section className="card">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            cursor: 'pointer'
+          }}
+          onClick={() => setShowSurveyGuide((v) => !v)}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span className="tag tag-green">IM3 ~ IH (4-4)</span>
+            <strong style={{ fontSize: '0.96rem' }}>내 오픽 맞춤 서베이 & 전략</strong>
+          </div>
+          {showSurveyGuide ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginTop: 10 }}>
+          <button
+            className="btn btn-soft btn-sm"
+            onClick={() => onStartVocabMode('card', '내 오픽 맞춤')}
+          >
+            맞춤 단어·발음 36개
+          </button>
+          <button className="btn btn-soft btn-sm" onClick={() => onNavigate('grammar')}>
+            내 약점 문법 교정
+          </button>
+          <button className="btn btn-soft btn-sm" onClick={() => onNavigate('expressions')}>
+            맞춤 스토리·롤플레이
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={() => onNavigate('speaking')}>
+            실전 15문항 연습
+          </button>
+        </div>
+
+        {showSurveyGuide && (
+          <div
+            className="tip-box"
+            style={{ marginTop: 10, fontSize: '0.82rem', lineHeight: 1.55 }}
+          >
+            <strong>내가 선택할 서베이 주제 (12개)</strong>
+            <br />
+            • 야외/운동(5): 공원 가기, 걷기, 조깅, 헬스, 운동 안 함
+            <br />
+            • 휴식/취미(3): 집에서 보내는 휴가(Staycation), 게임하기, 음악 감상
+            <br />
+            • 외출/여가(4): 카페 가기, 술집/바 가기, 스포츠 관람, 국내여행
+            <br />
+            <strong>자주 나오는 돌발 주제</strong>: 날씨/사계절, 명절/휴일, 재활용/환경,
+            은행/병원/약속, 기술/AI 변화
+            <br />
+            <strong>4-4 출제 구조</strong>: 1(자기소개) → 2~4(서베이①) → 5~7(서베이②) →
+            8~10(돌발) → 11~13(롤플레이 질문·해결·경험) → 14(과거vs현재 비교) →
+            15(AI·업계 이슈)
+          </div>
+        )}
       </section>
 
       <section className="stats-grid">

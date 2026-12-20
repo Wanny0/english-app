@@ -13,7 +13,7 @@ import type {
   VocabItem
 } from '../types/models';
 
-const DATA_PACK_VERSION = 6;
+const DATA_PACK_VERSION = 7;
 
 const KEYS = {
   vocab: 'opic_app_vocab_v1',

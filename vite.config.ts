@@ -48,9 +48,9 @@ export default defineConfig({
             urlPattern: /\.mp3$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'opic-audio-cache-v2',
+              cacheName: 'opic-audio-cache-v3',
               expiration: {
-                maxEntries: 2000,
+                maxEntries: 3000,
                 maxAgeSeconds: 60 * 60 * 24 * 365
               },
               cacheableResponse: {
