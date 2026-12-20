@@ -22,6 +22,9 @@ export interface VocabItem {
   example_ko: string;
   nuance_note?: string;
   synonyms?: string;
+  collocations?: string;
+  word_forms?: string;
+  konglish_alert?: string;
 }
 
 export type GrammarQuizType = 'choice' | 'blank' | 'order';

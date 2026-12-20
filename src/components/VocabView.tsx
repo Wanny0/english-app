@@ -466,6 +466,37 @@ export function VocabView({
                     </div>
                   )}
 
+                  {(current.collocations || current.word_forms || current.konglish_alert) && (
+                    <div
+                      style={{
+                        marginTop: 8,
+                        padding: '8px 10px',
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: 10,
+                        fontSize: '0.78rem',
+                        lineHeight: 1.5,
+                        color: '#1e293b'
+                      }}
+                    >
+                      {current.collocations && (
+                        <div>
+                          <strong>🔗 짝꿍·덩어리:</strong> {current.collocations}
+                        </div>
+                      )}
+                      {current.word_forms && (
+                        <div>
+                          <strong>🔄 형태·품사:</strong> {current.word_forms}
+                        </div>
+                      )}
+                      {current.konglish_alert && (
+                        <div style={{ color: '#b45309' }}>
+                          <strong>⚠️ 콩글리시 주의:</strong> {current.konglish_alert}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {current.synonyms && (
                     <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                       {current.synonyms.split('|').map((syn) => (
@@ -546,6 +577,36 @@ export function VocabView({
                   {current.phonetic}
                 </span>
               </div>
+              {(current.collocations || current.word_forms || current.konglish_alert) && (
+                <div
+                  style={{
+                    marginBottom: 8,
+                    padding: '8px 10px',
+                    background: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: 10,
+                    fontSize: '0.78rem',
+                    lineHeight: 1.5,
+                    color: '#1e293b'
+                  }}
+                >
+                  {current.collocations && (
+                    <div>
+                      <strong>🔗 짝꿍·덩어리:</strong> {current.collocations}
+                    </div>
+                  )}
+                  {current.word_forms && (
+                    <div>
+                      <strong>🔄 형태·품사:</strong> {current.word_forms}
+                    </div>
+                  )}
+                  {current.konglish_alert && (
+                    <div style={{ color: '#b45309' }}>
+                      <strong>⚠️ 콩글리시 주의:</strong> {current.konglish_alert}
+                    </div>
+                  )}
+                </div>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 <button className="btn btn-danger" onClick={() => handleRate('again')}>
                   틀렸어요 (복습)

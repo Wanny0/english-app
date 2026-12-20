@@ -13,7 +13,9 @@
     "example_en": "My living room is small, but it feels really cozy.",
     "example_ko": "우리 집 거실은 작지만 정말 아늑한 느낌이 들어요.",
     "nuance_note": "집, 카페, 방 분위기를 묘사할 때 warm/comfortable보다 훨씬 자연스러운 표현",
-    "synonyms": "comfortable|warm|snug"
+    "synonyms": "comfortable|warm|snug",
+    "collocations": "cozy atmosphere | cozy little cafe",
+    "konglish_alert": "warm mood(어색) → cozy atmosphere(O)"
   },
   {
     "id": "v002",
@@ -29,7 +31,9 @@
     "example_en": "The kitchen is quite spacious, so my family often cooks together.",
     "example_ko": "주방이 꽤 널찍해서 우리 가족은 자주 함께 요리를 해요.",
     "nuance_note": "단순히 big/large보다 주거 공간이 쾌적하고 넓다는 긍정적 뉘앙스",
-    "synonyms": "roomy|airy|broad"
+    "synonyms": "roomy|airy|broad",
+    "collocations": "spacious interior | clean and spacious",
+    "konglish_alert": "wide room(콩글리시) → spacious room(O)"
   },
   {
     "id": "v003",
@@ -45,7 +49,9 @@
     "example_en": "I love my neighborhood because there are lots of parks and cafes nearby.",
     "example_ko": "근처에 공원과 카페가 많아서 우리 동네가 정말 좋아요.",
     "nuance_note": "오픽 단골 주제인 '집/동네 묘사'에서 town보다 훨씬 자연스럽게 쓰이는 단어",
-    "synonyms": "area|district|community"
+    "synonyms": "area|district|community",
+    "collocations": "in my neighborhood | quiet neighborhood",
+    "konglish_alert": "my town(어색) → my neighborhood(O)"
   },
   {
     "id": "v004",
@@ -77,7 +83,9 @@
     "example_en": "It takes me about thirty minutes to commute to work by subway.",
     "example_ko": "지하철로 출근하는 데 약 30분 정도 걸려요.",
     "nuance_note": "명사로도 쓰임 (My morning commute is pretty short.)",
-    "synonyms": "travel to work|go to work"
+    "synonyms": "travel to work|go to work",
+    "collocations": "morning commute | commute by subway | commute to work",
+    "word_forms": "동사: 통근하다 | 명사: 통근길 (during my commute)"
   },
   {
     "id": "v006",
@@ -93,7 +101,9 @@
     "example_en": "After a long day at work, I like to unwind by listening to music.",
     "example_ko": "긴 하루 일과를 마치고 음악을 들으며 휴식을 취하는 걸 좋아해요.",
     "nuance_note": "relax보다 '쌓인 피로나 긴장을 푼다'는 느낌이 살아있어 오픽 여가 주제에 자주 쓰임",
-    "synonyms": "relax|chill|decompress"
+    "synonyms": "relax|chill|decompress",
+    "collocations": "unwind after work | great way to unwind",
+    "konglish_alert": "rest my stress(X) → unwind and relieve stress(O)"
   },
   {
     "id": "v007",
@@ -1117,7 +1127,9 @@
     "example_en": "Online shopping is super convenient because items arrive the next morning.",
     "example_ko": "온라인 쇼핑은 다음 날 아침에 물건이 도착해서 정말 편리해요.",
     "nuance_note": "사람 주어로 I am convenient (X) → It is convenient for me (O)",
-    "synonyms": "handy|practical|easy"
+    "synonyms": "handy|practical|easy",
+    "collocations": "convenient to get around | super convenient",
+    "konglish_alert": "I am convenient(X) → It is convenient for me(O)"
   },
   {
     "id": "v071",
@@ -1917,7 +1929,9 @@
     "example_en": "I need some quiet alone time on Sundays to recharge my batteries.",
     "example_ko": "일요일에는 에너지를 재충전할 수 있는 조용한 혼자만의 시간이 필요해요.",
     "nuance_note": "recharge my batteries라는 숙어로 자주 활용됨",
-    "synonyms": "refresh|rest|restore energy"
+    "synonyms": "refresh|rest|restore energy",
+    "collocations": "recharge my batteries | help me recharge",
+    "konglish_alert": "charge my energy(X) → recharge(O)"
   },
   {
     "id": "v121",
@@ -4493,7 +4507,9 @@
     "example_en": "The outdoor concert was canceled at the last minute due to heavy rain.",
     "example_ko": "폭우 때문에 야외 콘서트가 막판에 취소되었어요.",
     "nuance_note": "cancel a reservation(예약을 취소하다)",
-    "synonyms": "call off|scrap|abort"
+    "synonyms": "call off|scrap|abort",
+    "collocations": "cancel last minute | cancel a reservation",
+    "word_forms": "cancel - canceled - canceled"
   },
   {
     "id": "v282",
@@ -5389,7 +5405,9 @@
     "example_en": "Listening to instrumental music helps me focus better on my work.",
     "example_ko": "가사 없는 연주곡을 들으면 일에 더 잘 집중하는 데 도움이 돼요.",
     "nuance_note": "focus on + 명사/-ing(무엇에 집중하다)",
-    "synonyms": "concentrate|zero in on"
+    "synonyms": "concentrate|zero in on",
+    "collocations": "focus on + 명사/-ing",
+    "konglish_alert": "focus my diet(전치사 누락 X) → focus on managing my diet(O)"
   },
   {
     "id": "v338",
@@ -9613,7 +9631,9 @@
     "example_en": "I took a tiny sip of espresso, and it was way too bitter for me.",
     "example_ko": "에스프레소를 한 모금 마셨는데 저한테는 너무 썼어요.",
     "nuance_note": "카페 에피소드에서 자주 쓰는 단어. 강세를 둘째 음절에 두세요.",
-    "synonyms": "strong coffee|shot"
+    "synonyms": "strong coffee|shot",
+    "collocations": "take a tiny sip of espresso | order an iced espresso",
+    "konglish_alert": "에스프레소(X) → eh-SPRES-oh (둘째 음절 강세)"
   },
   {
     "id": "v602",
@@ -9629,7 +9649,9 @@
     "example_en": "We often share some pastries or dessert at a spacious cafe.",
     "example_ko": "우리는 넓고 트인 카페에서 종종 페이스트리나 디저트를 나눠 먹어요.",
     "nuance_note": "desert(사막, DEH-zert)와 발음 강세를 확실히 구분해야 합니다.",
-    "synonyms": "sweet|treat|pastry"
+    "synonyms": "sweet|treat|pastry",
+    "collocations": "share some pastries or dessert | order dessert after lunch",
+    "konglish_alert": "DEH-zert(사막 desert) X → dih-ZURT(디저트) O"
   },
   {
     "id": "v603",
@@ -9645,7 +9667,9 @@
     "example_en": "That is pretty much my typical routine at the gym.",
     "example_ko": "그게 대체로 헬스장에서의 제 전형적인 루틴입니다.",
     "nuance_note": "OPIc 2번(묘사)~3번(루틴) 마무리 문장 'my typical routine'의 핵심 단어",
-    "synonyms": "habit|schedule|pattern"
+    "synonyms": "habit|schedule|pattern",
+    "collocations": "my typical routine | stick to a daily routine",
+    "konglish_alert": "루틴(짧게 X) → roo-TEEN (뒤에 강세)"
   },
   {
     "id": "v604",
@@ -9661,7 +9685,9 @@
     "example_en": "During lunch breaks, I take a quick break and catch up with my coworkers.",
     "example_ko": "점심시간에는 잠깐 쉬면서 직장 동료들과 수다를 떨어요.",
     "nuance_note": "colleagues보다 회화에서 훨씬 자연스럽고 자주 쓰입니다.",
-    "synonyms": "colleagues|teammates"
+    "synonyms": "colleagues|teammates",
+    "collocations": "catch up with my coworkers | grab lunch with coworkers",
+    "konglish_alert": "company friends(X) → coworkers(O)"
   },
   {
     "id": "v605",
@@ -9677,7 +9703,9 @@
     "example_en": "My favorite music genre is upbeat rock that always pumps me up.",
     "example_ko": "제가 가장 좋아하는 음악 장르는 항상 저를 신나게 해주는 경쾌한 록입니다.",
     "nuance_note": "음악·영화·게임 주제에서 빠지지 않는 필수 단어",
-    "synonyms": "style|category|type"
+    "synonyms": "style|category|type",
+    "collocations": "my go-to music genre | a wide variety of genres",
+    "konglish_alert": "장르(한국어식 X) → ZHAHN-ruh"
   },
   {
     "id": "v606",
@@ -9693,7 +9721,10 @@
     "example_en": "I have loved energetic rock bands that have been around for over 20 years.",
     "example_ko": "저는 20년 넘게 활동해 온 에너지 넘치는 록 밴드를 좋아해 왔어요.",
     "nuance_note": "lock(잠그다)과 헷갈리지 않도록 r 발음에 주의하세요.",
-    "synonyms": "rock music|band music"
+    "synonyms": "rock music|band music",
+    "collocations": "upbeat rock bands | listen to rock music",
+    "word_forms": "명사: 록 음악, 바위 | 동사: 흔들다",
+    "konglish_alert": "락(lock처럼 X) → rahk (입 크게 벌리기)"
   },
   {
     "id": "v607",
@@ -9709,7 +9740,10 @@
     "example_en": "People do not even have to write lyrics because AI can generate the entire song.",
     "example_ko": "AI가 곡 전체를 생성할 수 있어서 사람들은 가사를 쓸 필요조차 없어요.",
     "nuance_note": "보통 복수형 lyrics로 사용합니다. (15번 음악·AI 이슈 필수 단어)",
-    "synonyms": "words|verses"
+    "synonyms": "words|verses",
+    "collocations": "write lyrics | read the lyrics booklet",
+    "word_forms": "항상 복수형 lyrics로 주로 사용",
+    "konglish_alert": "lyric(단수 X) → lyrics(O)"
   },
   {
     "id": "v608",
@@ -9725,7 +9759,9 @@
     "example_en": "The music industry really needs to adapt to these AI changes.",
     "example_ko": "음악 업계는 이러한 AI 변화에 정말로 적응할 필요가 있어요.",
     "nuance_note": "15번 심화 이슈(음악/IT 업계 변화) 답변의 핵심 키워드",
-    "synonyms": "sector|field|business"
+    "synonyms": "sector|field|business",
+    "collocations": "the music industry | the IT industry",
+    "konglish_alert": "인더스트리(앞 음절 IN- 강세)"
   },
   {
     "id": "v609",
@@ -9741,7 +9777,9 @@
     "example_en": "Many musicians are worried about how AI will change their jobs.",
     "example_ko": "많은 음악가들이 AI가 자신들의 직업을 어떻게 바꿀지 걱정하고 있어요.",
     "nuance_note": "music(MYOO-zik)과 달리 musicians는 둘째 음절에 강세가 옵니다.",
-    "synonyms": "artists|performers|singers"
+    "synonyms": "artists|performers|singers",
+    "collocations": "talented musicians | live musicians",
+    "konglish_alert": "music(MYOO-zik) vs musicians(myoo-ZISH-unz)"
   },
   {
     "id": "v610",
@@ -9757,7 +9795,9 @@
     "example_en": "When traveling with young kids, choosing the right accommodation is the most important thing.",
     "example_ko": "어린 아이들과 여행할 때는 알맞은 숙소를 고르는 게 가장 중요해요.",
     "nuance_note": "hotel/resort를 포괄하는 고급 어휘로 IH 레벨에 아주 좋습니다.",
-    "synonyms": "lodging|hotel|place to stay"
+    "synonyms": "lodging|hotel|place to stay",
+    "collocations": "choose the right accommodation | kid-friendly accommodation",
+    "konglish_alert": "숙소는 hotel만 쓰지 말고 accommodation(uh-kom-uh-DAY-shun) 활용"
   },
   {
     "id": "v611",
@@ -9773,7 +9813,9 @@
     "example_en": "My favorite game is OOTP, which is a sports simulation game.",
     "example_ko": "제가 가장 좋아하는 게임은 스포츠 시뮬레이션 게임인 OOTP입니다.",
     "nuance_note": "-tion으로 끝나는 단어는 바로 앞 음절에 강세가 옵니다.",
-    "synonyms": "virtual model|strategy game"
+    "synonyms": "virtual model|strategy game",
+    "collocations": "a sports simulation game | run a simulation",
+    "konglish_alert": "시뮬레이션(sim-yoo-LAY-shun, LAY 강세)"
   },
   {
     "id": "v612",
@@ -9789,7 +9831,9 @@
     "example_en": "Ever since that day, we always make sure to use the restroom before going.",
     "example_ko": "그날 이후로, 우리는 가기 전에 항상 꼭 화장실부터 이용해요.",
     "nuance_note": "미국 영어 회화에서 toilet은 변기 자체 느낌이라 restroom이 훨씬 자연스럽습니다.",
-    "synonyms": "bathroom|washroom"
+    "synonyms": "bathroom|washroom",
+    "collocations": "use the restroom before going | stop by the restroom",
+    "konglish_alert": "go to toilet(X) → use the restroom(O)"
   },
   {
     "id": "v613",
@@ -9805,7 +9849,9 @@
     "example_en": "We often prefer having a staycation at home rather than going somewhere crowded.",
     "example_ko": "우리는 붐비는 어딘가에 가는 것보다 집에서 휴가를 보내는 걸 더 선호해요.",
     "nuance_note": "OPIc 서베이 '집에서 보내는 휴가' 주제의 핵심 키워드",
-    "synonyms": "home vacation|staying home"
+    "synonyms": "home vacation|staying home",
+    "collocations": "have a staycation at home | prefer having a staycation",
+    "konglish_alert": "home vacation(어색) → staycation(O)"
   },
   {
     "id": "v614",
@@ -9821,7 +9867,9 @@
     "example_en": "I love walking along the well-maintained paths at the park near my place.",
     "example_ko": "집 근처 공원의 잘 정비된 산책로를 따라 걷는 걸 좋아해요.",
     "nuance_note": "clean/nice 대신 공원·시설 묘사 점수를 높여주는 고급 형용사",
-    "synonyms": "well-kept|neat|clean"
+    "synonyms": "well-kept|neat|clean",
+    "collocations": "well-maintained paths | well-maintained facilities",
+    "konglish_alert": "clean road(단순) → well-maintained paths(O)"
   },
   {
     "id": "v615",
@@ -9837,7 +9885,9 @@
     "example_en": "Working out at the apartment gym helps me stay in shape and build up my stamina.",
     "example_ko": "아파트 헬스장에서 운동하면 몸매를 유지하고 체력을 기르는 데 도움이 돼요.",
     "nuance_note": "build up my stamina(체력을 기르다) 덩어리로 외우면 좋습니다.",
-    "synonyms": "endurance|energy|strength"
+    "synonyms": "endurance|energy|strength",
+    "collocations": "build up my stamina | improve my stamina",
+    "konglish_alert": "make stamina(X) → build up my stamina(O)"
   },
   {
     "id": "v616",
@@ -9853,7 +9903,10 @@
     "example_en": "Going to the park is a great way to bond with my 5-year-old daughter.",
     "example_ko": "공원에 가는 것은 다섯 살 딸과 유대감을 쌓는 정말 좋은 방법이에요.",
     "nuance_note": "bond with + 사람 (~와 유대감을 쌓다)",
-    "synonyms": "connect|grow closer"
+    "synonyms": "connect|grow closer",
+    "collocations": "bond with my daughter | bond with my family",
+    "word_forms": "동사: 유대감을 쌓다 | 명사: 유대감 (a strong bond)",
+    "konglish_alert": "bond to(X) → bond with(O)"
   },
   {
     "id": "v617",
@@ -9869,7 +9922,10 @@
     "example_en": "With a 5-year-old daughter and a 6-month-old baby, going out far is pretty exhausting.",
     "example_ko": "5살 딸과 6개월 아기가 있어서 멀리 나가는 건 꽤 진이 빠지는 일이에요.",
     "nuance_note": "상황/일이 힘들 때는 -ing(exhausting), 내가 지쳤을 때는 -ed(exhausted)",
-    "synonyms": "tiring|draining|wearing"
+    "synonyms": "tiring|draining|wearing",
+    "collocations": "pretty exhausting | an exhausting trip",
+    "word_forms": "사물/상황: exhausting | 사람 감정: exhausted (I felt exhausted)",
+    "konglish_alert": "I am exhausting(X) → I am exhausted / It is exhausting(O)"
   },
   {
     "id": "v618",
@@ -9885,7 +9941,9 @@
     "example_en": "Our accommodation needs to be clean, spacious, and kid-friendly.",
     "example_ko": "우리 숙소는 깨끗하고 넓으며 아이와 지내기 좋아야 해요.",
     "nuance_note": "가족 여행/숙소/식당 묘사에서 매우 실용적인 표현",
-    "synonyms": "family-friendly|child-safe"
+    "synonyms": "family-friendly|child-safe",
+    "collocations": "kid-friendly accommodation | kid-friendly restaurant",
+    "konglish_alert": "good for kids(단순) → kid-friendly(O)"
   },
   {
     "id": "v619",
@@ -9901,7 +9959,10 @@
     "example_en": "My favorite cafe is open and airy, not cramped at all.",
     "example_ko": "제가 가장 좋아하는 카페는 탁 트이고 쾌적해서 전혀 비좁지 않아요.",
     "nuance_note": "small 대신 공간이 답답하게 좁다는 느낌을 생생하게 줍니다.",
-    "synonyms": "crowded|tight|narrow"
+    "synonyms": "crowded|tight|narrow",
+    "collocations": "not cramped at all | feel a bit cramped",
+    "word_forms": "원형: cramp | 형용사: cramped",
+    "konglish_alert": "narrow cafe(어색) → cramped(O)"
   },
   {
     "id": "v620",
@@ -9917,7 +9978,9 @@
     "example_en": "I like that cafe because it has a spacious interior with high ceilings, so it feels open and airy.",
     "example_ko": "그 카페는 천장이 높고 실내가 넓어서 탁 트이고 쾌적한 느낌이 들어서 좋아요.",
     "nuance_note": "high floor(고층)라는 콩글리시 대신 high ceilings + open and airy를 쓰세요!",
-    "synonyms": "breezy|spacious|open"
+    "synonyms": "breezy|spacious|open",
+    "collocations": "open and airy | bright and airy interior",
+    "konglish_alert": "high floor(고층 X) → high ceilings + open and airy(O)"
   },
   {
     "id": "v621",
@@ -9933,7 +9996,10 @@
     "example_en": "Sometimes I grab a pastry and fresh fruit juice at the cafe.",
     "example_ko": "가끔 카페에서 빵 하나랑 생과일주스를 사 먹어요.",
     "nuance_note": "bread는 식빵 덩어리 느낌이라 카페 빵은 pastry(복수 pastries)가 자연스럽습니다.",
-    "synonyms": "baked goods|croissant"
+    "synonyms": "baked goods|croissant",
+    "collocations": "grab a pastry | share some pastries",
+    "word_forms": "단수: a pastry | 복수: pastries",
+    "konglish_alert": "eat bread at cafe(어색) → grab a pastry(O)"
   },
   {
     "id": "v622",
@@ -9949,7 +10015,10 @@
     "example_en": "I took a tiny sip of the coffee, and it was much stronger than I expected.",
     "example_ko": "커피를 아주 조금 한 모금 마셨는데 생각보다 훨씬 진했어요.",
     "nuance_note": "take a tiny sip (아주 작은 한 모금을 마시다) 통째로 외워두세요.",
-    "synonyms": "taste|small drink"
+    "synonyms": "taste|small drink",
+    "collocations": "take a tiny sip | sip on iced coffee",
+    "word_forms": "동사: sip - sipped - sipped | 명사: a sip",
+    "konglish_alert": "drink a little(단순) → take a tiny sip(O)"
   },
   {
     "id": "v623",
@@ -9965,7 +10034,9 @@
     "example_en": "Korea has four very distinct seasons throughout the year.",
     "example_ko": "한국은 일 년 내내 사계절이 매우 뚜렷해요.",
     "nuance_note": "날씨·사계절 돌발 주제 첫 문장으로 가장 점수 잘 나오는 표현",
-    "synonyms": "clear|different|definite"
+    "synonyms": "clear|different|definite",
+    "collocations": "four very distinct seasons | a distinct style",
+    "konglish_alert": "clear four seasons(직역) → four very distinct seasons(O)"
   },
   {
     "id": "v624",
@@ -9981,7 +10052,9 @@
     "example_en": "In autumn, the weather is pleasant and the air is crisp.",
     "example_ko": "가을에는 날씨가 쾌적하고 공기가 선선해요.",
     "nuance_note": "cool/fresh보다 가을·봄 날씨를 훨씬 원어민스럽게 표현합니다.",
-    "synonyms": "fresh|brisk|refreshing"
+    "synonyms": "fresh|brisk|refreshing",
+    "collocations": "the air is crisp | crisp autumn weather",
+    "konglish_alert": "cold air(단순) → crisp air(선선하고 상쾌한 공기)"
   },
   {
     "id": "v625",
@@ -9997,7 +10070,9 @@
     "example_en": "Summers in Korea are super hot and humid.",
     "example_ko": "한국의 여름은 엄청 덥고 습해요.",
     "nuance_note": "hot and humid / freezing and snowy를 세트로 기억하세요.",
-    "synonyms": "muggy|damp|sticky"
+    "synonyms": "muggy|damp|sticky",
+    "collocations": "super hot and humid | humid weather",
+    "konglish_alert": "wet weather(X) → humid weather(O)"
   },
   {
     "id": "v626",
@@ -10013,7 +10088,9 @@
     "example_en": "Are you having any sales or special promotions right now?",
     "example_ko": "지금 진행 중인 세일이나 특별 할인 행사가 있나요?",
     "nuance_note": "11번 신발 매장 전화 롤플레이 질문 1순위로 활용하세요.",
-    "synonyms": "special offer|deal|discount"
+    "synonyms": "special offer|deal|discount",
+    "collocations": "have special promotions | run a promotion",
+    "konglish_alert": "discount event(콩글리시) → special promotions / sales(O)"
   },
   {
     "id": "v627",
@@ -10029,7 +10106,9 @@
     "example_en": "Do you currently have size 270 in stock?",
     "example_ko": "현재 270 사이즈 재고가 있나요?",
     "nuance_note": "반대말은 out of stock (품절된)입니다.",
-    "synonyms": "available|on hand"
+    "synonyms": "available|on hand",
+    "collocations": "have size 270 in stock | out of stock (품절)",
+    "konglish_alert": "have size left?(단순) → have size 270 in stock?(O)"
   },
   {
     "id": "v628",
@@ -10045,7 +10124,10 @@
     "example_en": "They are a bit too big for me. Could I exchange them for a smaller size?",
     "example_ko": "신발이 저한테 좀 커서요. 더 작은 사이즈로 교환할 수 있을까요?",
     "nuance_note": "exchange A for B (A를 B로 교환하다)",
-    "synonyms": "swap|trade|replace"
+    "synonyms": "swap|trade|replace",
+    "collocations": "exchange them for a smaller size | exchange A for B",
+    "word_forms": "동사/명사 동일 (exchange - exchanged)",
+    "konglish_alert": "change shoes to small(X) → exchange them for a smaller size(O)"
   },
   {
     "id": "v629",
@@ -10061,7 +10143,10 @@
     "example_en": "In that case, I would like to return them for a full refund instead.",
     "example_ko": "그렇다면 대신 반품하고 전액 환불을 받고 싶습니다.",
     "nuance_note": "12번 대안 제시(교환 → 안 되면 전액 환불)와 13번 딸기 경험의 핵심 단어",
-    "synonyms": "money back|reimbursement"
+    "synonyms": "money back|reimbursement",
+    "collocations": "get a full refund | return them for a full refund",
+    "word_forms": "명사: a refund (RE-fund) | 동사: refund (re-FUND)",
+    "konglish_alert": "refund money(중복) → get a full refund(O)"
   },
   {
     "id": "v630",
@@ -10077,7 +10162,10 @@
     "example_en": "When I opened the strawberry box, half of them were crushed and had gone bad.",
     "example_ko": "딸기 상자를 열었을 때 반 정도가 짓눌리고 상해 있었어요.",
     "nuance_note": "had gone bad(상해 있었다)와 함께 쓰면 13번 과거 경험 묘사가 완벽해집니다.",
-    "synonyms": "squashed|mashed|damaged"
+    "synonyms": "squashed|mashed|damaged",
+    "collocations": "half of them were crushed | crushed strawberries",
+    "word_forms": "동사: crush - crushed | 형용사: crushed",
+    "konglish_alert": "broken strawberries(X) → crushed strawberries(O)"
   },
   {
     "id": "v631",
@@ -10093,7 +10181,9 @@
     "example_en": "I love this band because their music is really upbeat and energetic.",
     "example_ko": "저는 이 밴드 음악이 정말 경쾌하고 에너지가 넘쳐서 좋아해요.",
     "nuance_note": "exciting만 반복하지 말고 upbeat and energetic를 세트로 쓰세요.",
-    "synonyms": "cheerful|lively|peppy"
+    "synonyms": "cheerful|lively|peppy",
+    "collocations": "upbeat and energetic | upbeat tempo",
+    "konglish_alert": "exciting music(단순) → upbeat music(O)"
   },
   {
     "id": "v632",
@@ -10109,7 +10199,10 @@
     "example_en": "Listening to energetic songs always pumps me up on my commute.",
     "example_ko": "출퇴근길에 에너지 넘치는 노래를 들으면 항상 기운이 나요.",
     "nuance_note": "pump me up (기운을 북돋아 주다)과 궁합이 아주 좋습니다.",
-    "synonyms": "lively|dynamic|active"
+    "synonyms": "lively|dynamic|active",
+    "collocations": "energetic performance | feel energetic",
+    "word_forms": "명사: energy | 형용사: energetic",
+    "konglish_alert": "energy full(X) → energetic(O)"
   },
   {
     "id": "v633",
@@ -10125,7 +10218,9 @@
     "example_en": "The only downside of music streaming is that we miss owning a physical album.",
     "example_ko": "음악 스트리밍의 유일한 단점은 실물 앨범을 소유하는 기분을 못 느낀다는 거예요.",
     "nuance_note": "disadvantage보다 회화체에서 훨씬 자연스럽습니다.",
-    "synonyms": "drawback|disadvantage|con"
+    "synonyms": "drawback|disadvantage|con",
+    "collocations": "the only downside is that... | upside vs downside",
+    "konglish_alert": "bad point(콩글리시) → the only downside(O)"
   },
   {
     "id": "v634",
@@ -10141,7 +10236,9 @@
     "example_en": "Back in the day, people used to buy a physical album at a record store.",
     "example_ko": "예전에는 사람들이 음반 가게에서 실물 앨범을 사곤 했어요.",
     "nuance_note": "14번 음악 감상 방식 변화 비교 답변의 핵심 대비 표현",
-    "synonyms": "CD|hard copy|record"
+    "synonyms": "CD|hard copy|record",
+    "collocations": "own a physical album | buy a physical copy",
+    "konglish_alert": "real CD(어색) → physical album(O)"
   },
   {
     "id": "v635",
@@ -10157,7 +10254,10 @@
     "example_en": "Nowadays, AI can generate an entire song in just a few seconds.",
     "example_ko": "요즘에는 AI가 단 몇 초 만에 곡 전체를 생성할 수 있어요.",
     "nuance_note": "AI 기술 이슈 답변에서 make 대신 쓰면 어휘 점수가 확 올라갑니다.",
-    "synonyms": "create|produce|compose"
+    "synonyms": "create|produce|compose",
+    "collocations": "generate an entire song | generate ideas",
+    "word_forms": "동사: generate - generated | 명사: generation",
+    "konglish_alert": "AI makes a song(단순) → AI can generate the entire song(O)"
   },
   {
     "id": "v636",
@@ -10173,6 +10273,9 @@
     "example_en": "The music industry really needs to adapt to these rapid changes.",
     "example_ko": "음악 업계는 이러한 빠른 변화에 정말로 적응할 필요가 있습니다.",
     "nuance_note": "adapt to + 변화 (~에 적응하다). adopt(채택하다)와 구분하세요.",
-    "synonyms": "adjust|acclimate|evolve"
+    "synonyms": "adjust|acclimate|evolve",
+    "collocations": "adapt to these changes | adapt quickly to...",
+    "word_forms": "동사: adapt - adapted (adopt 채택하다와 구분)",
+    "konglish_alert": "adapt the change(전치사 누락 X) → adapt to these changes(O)"
   }
 ]

@@ -26,7 +26,7 @@ interface QuizCenterViewProps {
   onRecordResult: (itemType: ItemType, itemId: string, isCorrect: boolean) => void;
 }
 
-type QuizArea = 'vocab' | 'grammar' | 'expressions' | 'mixed';
+type QuizArea = 'vocab' | 'grammar' | 'expressions' | 'konglish' | 'mixed';
 type QuizScope =
   | 'all'
   | 'mastered'
@@ -37,6 +37,7 @@ type QuizScope =
   | 'week4'
   | 'week5'
   | 'week6'
+  | 'week7'
   | 'topic';
 
 interface QuizQuestion {
@@ -60,6 +61,12 @@ function shuffle<T>(arr: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function cleanTrapLabel(raw: string): string {
+  return raw
+    .replace(/\s*\((어색|단순|콩글리시|X|직역|길어짐|직설적|공격적|딱딱함|막막함|일반적|한국어 추임새)\)\s*/g, '')
+    .trim();
 }
 
 function maskWord(sentence: string, word: string): string {
@@ -92,8 +99,12 @@ export function QuizCenterView({
   const availableTopics = useMemo(() => {
     const set = new Set<string>();
     if (area === 'vocab' || area === 'mixed') vocab.forEach((v) => set.add(v.opic_topic));
-    if (area === 'grammar' || area === 'mixed') grammar.forEach((g) => set.add(g.category));
-    if (area === 'expressions' || area === 'mixed') expressions.forEach((e) => set.add(e.opic_topic));
+    if (area === 'grammar' || area === 'mixed' || area === 'konglish') {
+      grammar.forEach((g) => set.add(g.category));
+    }
+    if (area === 'expressions' || area === 'mixed' || area === 'konglish') {
+      expressions.forEach((e) => set.add(e.opic_topic));
+    }
     return ['전체', ...Array.from(set)];
   }, [area, vocab, grammar, expressions]);
 
@@ -128,7 +139,8 @@ export function QuizCenterView({
       week3: [200, 300],
       week4: [300, 400],
       week5: [400, 500],
-      week6: [500, 600]
+      week6: [500, 600],
+      week7: [600, 700]
     };
     const slice = weekMap[scope];
 
@@ -198,11 +210,100 @@ export function QuizCenterView({
           badge: `표현 · ${e.opic_topic}`,
           prompt: e.dialogue_q ? `Q. ${e.dialogue_q}` : '다음 뜻에 맞는 영어식 표현은?',
           subPrompt: `의도: ${e.meaning_ko}`,
-          audioUrl: e.is_custom ? undefined : `./audio/expressions/${e.id}.mp3`,
+          audioUrl: e.is_custom ? undefined : `./audio/expressions/${e.id}.mp3?v=3`,
           audioFallback: e.dialogue_a_en,
           options: opts,
           correctKey: e.id,
           explanation: `${e.dialogue_a_en} (${e.dialogue_a_ko})`
+        });
+      });
+    }
+
+    if (area === 'konglish' && !slice) {
+      const gList = filterByScope(grammar, 'grammar', (g) => g.category).filter((g) =>
+        Boolean(g.wrong_example)
+      );
+      gList.forEach((g) => {
+        const otherRight = shuffle(
+          grammar.filter((x) => x.id !== g.id).map((x) => x.right_example)
+        ).slice(0, 2);
+        const uniqueLabels = Array.from(
+          new Set([g.right_example, g.wrong_example!, ...otherRight])
+        );
+        if (uniqueLabels.length < 2) return;
+        const opts = shuffle(uniqueLabels).map((label) => ({ key: label, label }));
+        pool.push({
+          uid: `k_g:${g.id}`,
+          itemType: 'grammar',
+          itemId: g.id,
+          badge: `콩글리시 탈출 · ${g.category}`,
+          prompt: '콩글리시 없이 가장 자연스러운 영어 문장은?',
+          subPrompt: g.right_example_ko,
+          audioUrl: `./audio/grammar/${g.id}.mp3`,
+          audioFallback: g.right_example,
+          options: opts,
+          correctKey: g.right_example,
+          explanation: `${g.summary_ko} (X: ${g.wrong_example})`
+        });
+      });
+
+      const eList = filterByScope(expressions, 'expression', (e) => e.opic_topic).filter((e) =>
+        Boolean(e.literal_vs_natural && e.literal_vs_natural.includes('→'))
+      );
+      eList.forEach((e) => {
+        const [leftPart] = (e.literal_vs_natural || '').split('→');
+        const trap = cleanTrapLabel(leftPart || '');
+        const otherPatterns = shuffle(
+          expressions.filter((x) => x.id !== e.id).map((x) => x.pattern_en)
+        ).slice(0, 2);
+        const uniqueLabels = Array.from(
+          new Set([e.pattern_en, ...(trap ? [trap] : []), ...otherPatterns])
+        );
+        if (uniqueLabels.length < 2) return;
+        const opts = shuffle(uniqueLabels).map((label) => ({ key: label, label }));
+        pool.push({
+          uid: `k_e:${e.id}`,
+          itemType: 'expression',
+          itemId: e.id,
+          badge: `콩글리시 탈출 · ${e.opic_topic}`,
+          prompt: '다음 한국어 의도를 콩글리시 없이 자연스럽게 말하면?',
+          subPrompt: e.meaning_ko,
+          audioUrl: e.is_custom ? undefined : `./audio/expressions/${e.id}.mp3?v=3`,
+          audioFallback: e.dialogue_a_en,
+          options: opts,
+          correctKey: e.pattern_en,
+          explanation: `${e.literal_vs_natural} | 예문: ${e.dialogue_a_en}`
+        });
+      });
+
+      const vList = filterByScope(vocab, 'vocab', (v) => v.opic_topic).filter((v) =>
+        Boolean(v.konglish_alert && v.konglish_alert.includes('→'))
+      );
+      vList.forEach((v) => {
+        const [leftPart, rightPart] = (v.konglish_alert || '').split('→');
+        const trap = cleanTrapLabel(leftPart || '');
+        const natural = cleanTrapLabel(rightPart || '');
+        if (!trap || !natural || trap === natural) return;
+        const otherChunks = shuffle(
+          vocab
+            .filter((x) => x.id !== v.id && x.collocations)
+            .map((x) => x.collocations!.split('|')[0].trim())
+        ).slice(0, 2);
+        const uniqueLabels = Array.from(new Set([natural, trap, ...otherChunks]));
+        if (uniqueLabels.length < 2) return;
+        const opts = shuffle(uniqueLabels).map((label) => ({ key: label, label }));
+        pool.push({
+          uid: `k_v:${v.id}`,
+          itemType: 'vocab',
+          itemId: v.id,
+          badge: `콩글리시 탈출 · ${v.opic_topic}`,
+          prompt: '콩글리시 함정을 피해 자연스러운 영어 표현을 고르세요',
+          subPrompt: `${v.meaning_ko} (${v.word})`,
+          audioUrl: `./audio/vocab/${v.id}_ex.mp3`,
+          audioFallback: v.example_en,
+          options: opts,
+          correctKey: natural,
+          explanation: `${v.konglish_alert} | 예문: ${v.example_en}`
         });
       });
     }
@@ -237,10 +338,11 @@ export function QuizCenterView({
             <div className="muted" style={{ marginBottom: 6, fontWeight: 700 }}>
               1. 출제 영역
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {(
                 [
                   ['mixed', '전체 혼합'],
+                  ['konglish', '콩글리시 탈출'],
                   ['vocab', '단어'],
                   ['grammar', '문법'],
                   ['expressions', '표현']
@@ -252,7 +354,7 @@ export function QuizCenterView({
                   onClick={() => {
                     setArea(k);
                     setSelectedTopic('전체');
-                    if ((k === 'grammar' || k === 'expressions') && scope.startsWith('week')) {
+                    if ((k === 'grammar' || k === 'expressions' || k === 'konglish') && scope.startsWith('week')) {
                       setScope('all');
                     }
                   }}
@@ -281,7 +383,8 @@ export function QuizCenterView({
                         ['week3', '3주차'],
                         ['week4', '4주차'],
                         ['week5', '5주차'],
-                        ['week6', '6주차']
+                        ['week6', '6주차'],
+                        ['week7', '7주차']
                       ]
                     : [])
                 ] as [QuizScope, string][]
