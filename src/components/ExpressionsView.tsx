@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronLeft,
@@ -22,6 +22,27 @@ interface ExpressionsViewProps {
   onDeleteExpression: (id: string) => void;
 }
 
+const EXPR_CURSOR_KEY = 'opic_app_expr_cursor_v1';
+
+function readExprCursorMap(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(EXPR_CURSOR_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeExprCursor(topic: string, id: string): void {
+  try {
+    const map = readExprCursorMap();
+    map[topic] = id;
+    localStorage.setItem(EXPR_CURSOR_KEY, JSON.stringify(map));
+  } catch {
+    // ignore
+  }
+}
+
 export function ExpressionsView({
   expressions,
   progressMap,
@@ -32,11 +53,13 @@ export function ExpressionsView({
 }: ExpressionsViewProps) {
   const [topicFilter, setTopicFilter] = useState('전체');
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [hideMastered, setHideMastered] = useState(true);
   const [hideEnglish, setHideEnglish] = useState(false);
   const [hideKorean, setHideKorean] = useState(false);
   const [tempRevealIds, setTempRevealIds] = useState<Record<string, boolean>>({});
   const [showForm, setShowForm] = useState(false);
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const restoredScopeRef = useRef('');
 
   const [topic, setTopic] = useState('나만의 표현');
   const [patternEn, setPatternEn] = useState('');
@@ -58,9 +81,40 @@ export function ExpressionsView({
   }, [expressions]);
 
   const filtered = useMemo(() => {
-    if (topicFilter === '전체') return expressions;
-    return expressions.filter((e) => e.opic_topic === topicFilter);
-  }, [expressions, topicFilter]);
+    const byTopic =
+      topicFilter === '전체'
+        ? expressions
+        : expressions.filter((e) => e.opic_topic === topicFilter);
+    if (!hideMastered) return byTopic;
+    return byTopic.filter(
+      (e) => progressMap[makeProgressKey('expression', e.id)]?.status !== 'mastered'
+    );
+  }, [expressions, topicFilter, hideMastered, progressMap]);
+
+  useEffect(() => {
+    const scopeKey = `${topicFilter}|${hideMastered}`;
+    if (restoredScopeRef.current === scopeKey) return;
+    restoredScopeRef.current = scopeKey;
+    const savedId = readExprCursorMap()[topicFilter];
+    const foundIdx = savedId ? filtered.findIndex((e) => e.id === savedId) : -1;
+    const targetIdx = foundIdx >= 0 ? foundIdx : 0;
+    setCurrentIdx(targetIdx);
+    requestAnimationFrame(() => {
+      const el = carouselRef.current;
+      if (el && el.clientWidth > 0) {
+        el.scrollTo({ left: targetIdx * (el.clientWidth + 12), behavior: 'auto' });
+      }
+    });
+  }, [topicFilter, hideMastered, filtered]);
+
+  const safeIdx = filtered.length > 0 ? Math.min(currentIdx, filtered.length - 1) : 0;
+  const activeItemId = filtered[safeIdx]?.id;
+
+  useEffect(() => {
+    if (activeItemId && restoredScopeRef.current === `${topicFilter}|${hideMastered}`) {
+      writeExprCursor(topicFilter, activeItemId);
+    }
+  }, [activeItemId, topicFilter, hideMastered]);
 
   const scrollToSlide = (idx: number) => {
     const clamped = Math.max(0, Math.min(idx, filtered.length - 1));
@@ -201,26 +255,32 @@ export function ExpressionsView({
         <div className="swipe-nav-group">
           <button
             className="btn btn-secondary btn-sm"
-            disabled={currentIdx <= 0}
-            onClick={() => scrollToSlide(currentIdx - 1)}
+            disabled={safeIdx <= 0}
+            onClick={() => scrollToSlide(safeIdx - 1)}
             aria-label="이전 표현"
           >
             <ChevronLeft size={16} />
           </button>
           <span className="muted" style={{ fontWeight: 700 }}>
-            {filtered.length ? `${currentIdx + 1} / ${filtered.length}` : '0 / 0'}
+            {filtered.length ? `${safeIdx + 1} / ${filtered.length}` : '0 / 0'}
           </span>
           <button
             className="btn btn-secondary btn-sm"
-            disabled={currentIdx >= filtered.length - 1}
-            onClick={() => scrollToSlide(currentIdx + 1)}
+            disabled={safeIdx >= filtered.length - 1}
+            onClick={() => scrollToSlide(safeIdx + 1)}
             aria-label="다음 표현"
           >
             <ChevronRight size={16} />
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+          <button
+            className={`btn btn-sm ${hideMastered ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setHideMastered((v) => !v)}
+          >
+            {hideMastered ? '완료 제외' : '완료 포함'}
+          </button>
           <button
             className={`btn btn-sm ${hideEnglish ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => {
@@ -244,7 +304,20 @@ export function ExpressionsView({
         </div>
       </div>
 
-      <div ref={carouselRef} className="swipe-carousel" onScroll={handleScroll}>
+      {filtered.length === 0 && expressions.length > 0 ? (
+        <div className="card" style={{ textAlign: 'center', padding: '24px 16px' }}>
+          <div style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 6 }}>
+            🎉 이 주제의 표현을 모두 암기 완료했습니다!
+          </div>
+          <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+            암기 완료한 표현도 다시 보려면 아래 버튼을 눌러 주세요.
+          </p>
+          <button className="btn btn-primary btn-sm" onClick={() => setHideMastered(false)}>
+            완료 포함해서 다시 보기
+          </button>
+        </div>
+      ) : (
+        <div ref={carouselRef} className="swipe-carousel" onScroll={handleScroll}>
         {filtered.map((item) => {
           const mastered =
             progressMap[makeProgressKey('expression', item.id)]?.status === 'mastered';
@@ -405,7 +478,8 @@ export function ExpressionsView({
             </article>
           );
         })}
-      </div>
+        </div>
+      )}
 
       <div className="muted" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
         👈 좌우로 스와이프하거나 화살표로 표현 카드를 넘기며 말하기 연습을 해보세요

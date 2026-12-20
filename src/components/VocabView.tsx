@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Eye,
@@ -22,6 +22,27 @@ interface VocabViewProps {
   onModeChange: (mode: 'card' | 'recall' | 'quiz') => void;
   onTopicFilterChange: (topic: string) => void;
   onRateVocab: (itemId: string, rating: SrsRating) => void;
+}
+
+const VOCAB_CURSOR_KEY = 'opic_app_vocab_cursor_v1';
+
+function readCursorMap(key: string): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeCursorValue(key: string, scope: string, id: string): void {
+  try {
+    const map = readCursorMap(key);
+    map[scope] = id;
+    localStorage.setItem(key, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 function getTopicVisualClass(topic: string): string {
@@ -68,6 +89,8 @@ export function VocabView({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [ttsNotice, setTtsNotice] = useState('');
   const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [hideMastered, setHideMastered] = useState(true);
+  const restoredScopeRef = useRef('');
 
   const topics = useMemo(() => {
     const unique = Array.from(new Set(vocab.map((v) => v.opic_topic))).filter(
@@ -85,7 +108,7 @@ export function VocabView({
     ];
   }, [vocab]);
 
-  const baseFiltered = useMemo(() => {
+  const topicBase = useMemo(() => {
     if (topicFilter === '전체') return vocab;
     if (topicFilter === '복습 필요') {
       const due = vocab.filter((v) =>
@@ -101,6 +124,13 @@ export function VocabView({
     return vocab.filter((v) => v.opic_topic === topicFilter);
   }, [vocab, topicFilter, progressMap]);
 
+  const baseFiltered = useMemo(() => {
+    if (!hideMastered) return topicBase;
+    return topicBase.filter(
+      (v) => progressMap[makeProgressKey('vocab', v.id)]?.status !== 'mastered'
+    );
+  }, [topicBase, hideMastered, progressMap]);
+
   // 리콜·퀴즈 모드에서는 무작위 순서로 출제
   const filtered = useMemo(() => {
     if (mode === 'recall' || mode === 'quiz') {
@@ -110,12 +140,28 @@ export function VocabView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [baseFiltered, mode, shuffleSeed]);
 
-  const safeIndex = filtered.length > 0 ? index % filtered.length : 0;
+  useEffect(() => {
+    const scopeKey = `${topicFilter}|${hideMastered}`;
+    if (restoredScopeRef.current === scopeKey) return;
+    restoredScopeRef.current = scopeKey;
+    const savedId = readCursorMap(VOCAB_CURSOR_KEY)[topicFilter];
+    if (savedId) {
+      const foundIdx = filtered.findIndex((item) => item.id === savedId);
+      setIndex(foundIdx >= 0 ? foundIdx : 0);
+    } else {
+      setIndex(0);
+    }
+  }, [topicFilter, hideMastered, filtered]);
+
+  const safeIndex = filtered.length > 0 ? Math.min(index, filtered.length - 1) : 0;
   const current = filtered[safeIndex];
 
   useEffect(() => {
     setImgError(false);
-  }, [current?.id]);
+    if (current?.id) {
+      writeCursorValue(VOCAB_CURSOR_KEY, topicFilter, current.id);
+    }
+  }, [current?.id, topicFilter]);
 
   const playVocabAudio = (
     audioPath: string | undefined,
@@ -153,14 +199,70 @@ export function VocabView({
   const handleRate = (rating: SrsRating) => {
     if (!current) return;
     onRateVocab(current.id, rating);
+    if (rating === 'good' && hideMastered) {
+      setFlipped(false);
+      setShowTip(false);
+      setRecallRevealed(false);
+      setSelectedChoice(null);
+      setTtsNotice('');
+      return;
+    }
     goNext();
   };
 
-  if (!current) {
+  if (vocab.length === 0) {
     return (
       <div className="card">
         <p className="muted">표시할 단어가 없습니다. 관리 탭에서 단어를 추가해 주세요.</p>
       </div>
+    );
+  }
+
+  if (!current) {
+    return (
+      <>
+        <div className="segmented">
+          <button className={mode === 'card' ? 'active' : ''} onClick={() => onModeChange('card')}>
+            암기 카드
+          </button>
+          <button className={mode === 'recall' ? 'active' : ''} onClick={() => onModeChange('recall')}>
+            연상 리콜
+          </button>
+          <button className={mode === 'quiz' ? 'active' : ''} onClick={() => onModeChange('quiz')}>
+            실전 퀴즈
+          </button>
+        </div>
+
+        <div className="chip-row">
+          {topics.map((topic) => (
+            <button
+              key={topic}
+              className={`chip ${topicFilter === topic ? 'active' : ''}`}
+              onClick={() => {
+                onTopicFilterChange(topic);
+                setFlipped(false);
+                setRecallRevealed(false);
+                setSelectedChoice(null);
+                setTtsNotice('');
+              }}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+
+        <div className="card" style={{ textAlign: 'center', padding: '24px 16px' }}>
+          <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 6 }}>
+            🎉 이 범위의 단어를 모두 암기 완료했습니다!
+          </div>
+          <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+            완료된 단어도 다시 복습하려면 아래 버튼을 눌러 주세요.
+          </p>
+          <button className="btn btn-primary btn-sm" onClick={() => setHideMastered(false)}>
+            암기 완료 포함해서 다시 보기
+          </button>
+        </div>
+      </>
     );
   }
 
@@ -207,6 +309,18 @@ export function VocabView({
           {safeIndex + 1} / {filtered.length} ({current.opic_topic})
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button
+            className={`btn btn-sm ${hideMastered ? 'btn-primary' : 'btn-secondary'}`}
+            style={{ padding: '3px 8px', fontSize: '0.75rem' }}
+            onClick={() => {
+              setHideMastered((v) => !v);
+              setFlipped(false);
+              setRecallRevealed(false);
+              setSelectedChoice(null);
+            }}
+          >
+            {hideMastered ? '완료 제외' : '완료 포함'}
+          </button>
           {(mode === 'recall' || mode === 'quiz') && (
             <button
               className="btn btn-secondary btn-sm"

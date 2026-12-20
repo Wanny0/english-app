@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
@@ -19,6 +19,27 @@ interface GrammarViewProps {
   onCompleteGrammar: (id: string, isCorrect: boolean) => void;
 }
 
+const GRAMMAR_CURSOR_KEY = 'opic_app_grammar_cursor_v1';
+
+function readGrammarCursorMap(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(GRAMMAR_CURSOR_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeGrammarCursor(category: string, id: string): void {
+  try {
+    const map = readGrammarCursorMap();
+    map[category] = id;
+    localStorage.setItem(GRAMMAR_CURSOR_KEY, JSON.stringify(map));
+  } catch {
+    // ignore
+  }
+}
+
 export function GrammarView({
   grammar,
   progressMap,
@@ -27,12 +48,14 @@ export function GrammarView({
 }: GrammarViewProps) {
   const [selectedCategory, setSelectedCategory] = useState('전체');
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [hideMastered, setHideMastered] = useState(true);
   const [hideExamples, setHideExamples] = useState(false);
   const [hideQuiz, setHideQuiz] = useState(false);
   const [tempRevealIds, setTempRevealIds] = useState<Record<string, boolean>>({});
   const [answersById, setAnswersById] = useState<Record<string, string>>({});
   const [submittedById, setSubmittedById] = useState<Record<string, string>>({});
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const restoredScopeRef = useRef('');
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -46,9 +69,40 @@ export function GrammarView({
   }, [grammar]);
 
   const filtered = useMemo(() => {
-    if (selectedCategory === '전체') return grammar;
-    return grammar.filter((g) => g.category === selectedCategory);
-  }, [grammar, selectedCategory]);
+    const byCat =
+      selectedCategory === '전체'
+        ? grammar
+        : grammar.filter((g) => g.category === selectedCategory);
+    if (!hideMastered) return byCat;
+    return byCat.filter(
+      (g) => progressMap[makeProgressKey('grammar', g.id)]?.status !== 'mastered'
+    );
+  }, [grammar, selectedCategory, hideMastered, progressMap]);
+
+  useEffect(() => {
+    const scopeKey = `${selectedCategory}|${hideMastered}`;
+    if (restoredScopeRef.current === scopeKey) return;
+    restoredScopeRef.current = scopeKey;
+    const savedId = readGrammarCursorMap()[selectedCategory];
+    const foundIdx = savedId ? filtered.findIndex((g) => g.id === savedId) : -1;
+    const targetIdx = foundIdx >= 0 ? foundIdx : 0;
+    setCurrentIdx(targetIdx);
+    requestAnimationFrame(() => {
+      const el = carouselRef.current;
+      if (el && el.clientWidth > 0) {
+        el.scrollTo({ left: targetIdx * (el.clientWidth + 12), behavior: 'auto' });
+      }
+    });
+  }, [selectedCategory, hideMastered, filtered]);
+
+  const safeIdx = filtered.length > 0 ? Math.min(currentIdx, filtered.length - 1) : 0;
+  const activeItemId = filtered[safeIdx]?.id;
+
+  useEffect(() => {
+    if (activeItemId && restoredScopeRef.current === `${selectedCategory}|${hideMastered}`) {
+      writeGrammarCursor(selectedCategory, activeItemId);
+    }
+  }, [activeItemId, selectedCategory, hideMastered]);
 
   const scrollToSlide = (idx: number) => {
     const clamped = Math.max(0, Math.min(idx, filtered.length - 1));
@@ -102,26 +156,32 @@ export function GrammarView({
         <div className="swipe-nav-group">
           <button
             className="btn btn-secondary btn-sm"
-            disabled={currentIdx <= 0}
-            onClick={() => scrollToSlide(currentIdx - 1)}
+            disabled={safeIdx <= 0}
+            onClick={() => scrollToSlide(safeIdx - 1)}
             aria-label="이전 문법"
           >
             <ChevronLeft size={16} />
           </button>
           <span className="muted" style={{ fontWeight: 700 }}>
-            {filtered.length ? `${currentIdx + 1} / ${filtered.length}` : '0 / 0'}
+            {filtered.length ? `${safeIdx + 1} / ${filtered.length}` : '0 / 0'}
           </span>
           <button
             className="btn btn-secondary btn-sm"
-            disabled={currentIdx >= filtered.length - 1}
-            onClick={() => scrollToSlide(currentIdx + 1)}
+            disabled={safeIdx >= filtered.length - 1}
+            onClick={() => scrollToSlide(safeIdx + 1)}
             aria-label="다음 문법"
           >
             <ChevronRight size={16} />
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+          <button
+            className={`btn btn-sm ${hideMastered ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setHideMastered((v) => !v)}
+          >
+            {hideMastered ? '완료 제외' : '완료 포함'}
+          </button>
           <button
             className={`btn btn-sm ${hideExamples ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => {
@@ -142,11 +202,24 @@ export function GrammarView({
         </div>
       </div>
 
-      <div
-        ref={carouselRef}
-        className="swipe-carousel"
-        onScroll={handleScroll}
-      >
+      {filtered.length === 0 ? (
+        <div className="card" style={{ textAlign: 'center', padding: '24px 16px' }}>
+          <div style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 6 }}>
+            🎉 이 분류의 문법을 모두 학습 완료했습니다!
+          </div>
+          <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+            완료한 문법도 다시 보려면 아래 버튼을 눌러 주세요.
+          </p>
+          <button className="btn btn-primary btn-sm" onClick={() => setHideMastered(false)}>
+            완료 포함해서 다시 보기
+          </button>
+        </div>
+      ) : (
+        <div
+          ref={carouselRef}
+          className="swipe-carousel"
+          onScroll={handleScroll}
+        >
         {filtered.map((current) => {
           const done = progressMap[makeProgressKey('grammar', current.id)]?.status === 'mastered';
           const options = current.quiz_options
@@ -307,7 +380,8 @@ export function GrammarView({
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
 
       <div className="muted" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
         👈 좌우로 스와이프하거나 화살표로 다음 문법 카드를 넘기세요

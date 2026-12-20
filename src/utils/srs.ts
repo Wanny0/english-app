@@ -43,14 +43,14 @@ export function updateSrsProgress(
     status = 'learning';
   } else {
     if (interval === 0) {
-      interval = 1;
+      interval = 3;
     } else if (interval === 1) {
       interval = 3;
     } else {
       interval = Math.round(interval * ease);
     }
     ease = Math.min(3.0, ease + 0.05);
-    status = interval >= 3 ? 'mastered' : 'learning';
+    status = 'mastered';
   }
 
   const nextReview = new Date(now.getTime() + interval * 24 * 60 * 60 * 1000);
