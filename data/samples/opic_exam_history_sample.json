@@ -1,0 +1,148 @@
+[
+  {
+    "id": "exam_20261220",
+    "date": "2026-12-20",
+    "level": "4-4",
+    "title": "2026-12-20 실전 기출 (4-4)",
+    "summary_ko": "산업(2~4) · 은행(5~7) · 집 휴가(8~10) · 새 집 구하기/창문 파손(11~13) · 음악(14) · 바이올린 질문(15)",
+    "notes": "난이도 4-4 실전 응시 기출 복원 세트 (Gemini 만능 스크립트 반영)",
+    "is_custom": false,
+    "questions": [
+      {
+        "id": "h261220_01",
+        "topic": "1번 자기소개",
+        "question_en": "Let's start the interview now. Please tell me a little bit about yourself and what you usually do.",
+        "question_ko": "지금 인터뷰를 시작하겠습니다. 본인에 대해 간단히 소개해 주시고 평소 무엇을 하는지 말씀해 주세요.",
+        "model_answer_en": "Hi! Thanks for having me today. I'm an office worker living in Korea with my wife, my 5-year-old daughter, and our 6-month-old baby. On weekdays, my schedule is pretty tight, so I try to stay organized. In my free time, I enjoy taking my daughter to the park, working out at my apartment gym, and listening to music.",
+        "model_answer_ko": "안녕하세요! 오늘 인터뷰에 참여하게 되어 반갑습니다. 저는 아내와 5살 딸, 6개월 아기와 함께 한국에 살고 있는 직장인입니다. 평일에는 일정이 꽤 빡빡해서 체계적으로 지내려고 노력해요. 여가 시간에는 딸과 공원에 가고, 아파트 헬스장에서 운동하고, 음악을 듣는 걸 즐깁니다.",
+        "key_expressions": ["office worker", "stay organized", "apartment gym", "listening to music"]
+      },
+      {
+        "id": "h261220_02",
+        "topic": "2번 산업 일반 (돌발)",
+        "question_en": "Tell me about the major industries in your country. What kinds of industries are most important or popular?",
+        "question_ko": "귀하의 나라의 주요 산업에 대해 말씀해 주세요. 어떤 산업들이 가장 중요하거나 인기가 있나요?",
+        "model_answer_en": "Well, in my country, South Korea, the biggest industries are IT, electronics, and semiconductors. Companies like Samsung and LG are famous worldwide. Also, the entertainment industry, like K-pop and Korean dramas, has become super popular globally these days. Overall, I think our industries are growing fast and changing in a good way.",
+        "model_answer_ko": "음, 우리나라 한국에서 가장 큰 산업은 IT, 전자, 그리고 반도체입니다. 삼성이나 LG 같은 기업들은 전 세계적으로 유명해요. 또한 K-pop이나 한국 드라마 같은 엔터테인먼트 산업도 요즘 전 세계적으로 엄청난 인기를 얻고 있습니다. 전반적으로 우리 산업이 빠르게 성장하고 좋은 방향으로 변하고 있다고 생각해요.",
+        "key_expressions": ["semiconductors", "famous worldwide", "entertainment industry", "growing fast"]
+      },
+      {
+        "id": "h261220_03",
+        "topic": "3번 산업/회사 선호도",
+        "question_en": "Which industry or type of company do people in your country prefer to work for, and why?",
+        "question_ko": "귀하의 나라 사람들은 어떤 산업이나 유형의 회사에서 일하는 것을 선호하나요? 그리고 그 이유는 무엇인가요?",
+        "model_answer_en": "Most people here prefer to work for big corporations or global IT companies. The main reasons are high salaries, great benefits, and job security. Plus, having a well-known company name on your resume helps a lot in Korea. Overall, that's why big tech companies are always the top choice.",
+        "model_answer_ko": "여기 대부분의 사람들은 대기업이나 글로벌 IT 기업에서 일하는 것을 선호합니다. 주된 이유는 높은 연봉, 좋은 복지, 그리고 고용 안정성이에요. 게다가 이력서에 잘 알려진 회사 이름이 있으면 한국에서는 큰 도움이 됩니다. 전반적으로, 그게 대기업 IT 회사들이 항상 1순위 선택인 이유예요.",
+        "key_expressions": ["big corporations", "high salaries", "great benefits", "job security"]
+      },
+      {
+        "id": "h261220_04",
+        "topic": "4번 회사와 직장 문화",
+        "question_en": "Describe the typical companies in your country and the people who work there. What is the work culture like?",
+        "question_ko": "귀하의 나라의 전형적인 회사들과 그곳에서 일하는 사람들을 묘사해 주세요. 직장 문화는 어떤가요?",
+        "model_answer_en": "As for the work culture, Korean office workers are generally very hard-working and responsible. In the past, the culture was quite strict and people worked a lot of overtime. However, these days, younger generations really value work-life balance. So, many companies are becoming more flexible and open-minded.",
+        "model_answer_ko": "직장 문화에 관해서 말하자면, 한국 직장인들은 전반적으로 매우 성실하고 책임감이 강합니다. 과거에는 문화가 꽤 엄격했고 사람들이 야근을 많이 했어요. 하지만 요즘에는 젊은 세대가 워라밸을 정말 중요하게 생각합니다. 그래서 많은 회사들이 점점 더 유연하고 개방적으로 변하고 있어요.",
+        "key_expressions": ["hard-working and responsible", "worked a lot of overtime", "work-life balance", "flexible and open-minded"]
+      },
+      {
+        "id": "h261220_05",
+        "topic": "5번 은행 위치 (돌발)",
+        "question_en": "Where do you usually go to do your banking? Tell me about the banks in your neighborhood.",
+        "question_ko": "보통 은행 업무를 보러 어디에 가시나요? 동네에 있는 은행들에 대해 말씀해 주세요.",
+        "model_answer_en": "There is a bank right near my apartment, just a five-minute walk away. It's located on the first floor of a big building, right next to a subway station, so it's super convenient. The interior is clean, bright, and well-organized, and the staff there are always very polite and helpful.",
+        "model_answer_ko": "우리 아파트 바로 근처에 걸어서 딱 5분 거리에 은행이 하나 있습니다. 큰 건물 1층, 지하철역 바로 옆에 위치해 있어서 정말 편리해요. 내부는 깨끗하고 밝으며 잘 정돈되어 있고, 직원분들도 항상 매우 정중하고 친절하십니다.",
+        "key_expressions": ["five-minute walk away", "right next to", "clean and well-organized", "polite and helpful"]
+      },
+      {
+        "id": "h261220_06",
+        "topic": "6번 은행에서 하는 일",
+        "question_en": "What do you usually do when you go to the bank? Walk me through your typical routine.",
+        "question_ko": "은행에 가면 보통 무엇을 하시나요? 전형적인 루틴을 순서대로 설명해 주세요.",
+        "model_answer_en": "Actually, I don't go there often, but when I do, my routine is pretty simple. First, I take a number ticket and sit down to wait for my turn. While waiting, I usually look at my phone. When my number is called, I go to the counter and transfer money, withdraw cash, or ask about savings accounts. That's pretty much what I do at the bank.",
+        "model_answer_ko": "사실 자주 가지는 않지만, 가게 되면 제 루틴은 꽤 단순합니다. 먼저 번호표를 뽑고 앉아서 제 차례를 기다립니다. 기다리는 동안에는 보통 휴대폰을 봐요. 제 번호가 불리면 창구로 가서 송금하거나, 현금을 인출하거나, 예적금 계좌에 대해 문의합니다. 그게 대체로 제가 은행에서 하는 일이에요.",
+        "key_expressions": ["take a number ticket", "wait for my turn", "transfer money", "withdraw cash", "savings accounts"]
+      },
+      {
+        "id": "h261220_07",
+        "topic": "7번 은행의 변화 (비교)",
+        "question_en": "How have banks changed over the past few years? Compare the past and the present.",
+        "question_ko": "지난 몇 년 동안 은행이 어떻게 변했나요? 과거와 현재를 비교해 보세요.",
+        "model_answer_en": "Banks have changed a lot over the past few years. In the past, people had to visit a bank branch in person for almost everything, wait in long lines, fill out lots of paper forms, and use paper bankbooks. However, these days, thanks to mobile banking apps, I can check my balance and send money 24/7 with just a few taps. Because of this, there are fewer bank branches now, and they are mostly used for big things like getting a loan.",
+        "model_answer_ko": "은행은 지난 몇 년 동안 많이 변했습니다. 과거에는 거의 모든 일을 직접 은행 지점에 방문해서 처리해야 했고, 긴 줄을 서고, 많은 종이 서류를 작성하고, 종이 통장을 써야 했습니다. 하지만 요즘에는 모바일 뱅킹 앱 덕분에 몇 번의 터치만으로 24시간 내내 잔액을 확인하고 송금할 수 있어요. 이 때문에 지금은 은행 지점이 줄어들었고, 주로 대출을 받는 것처럼 큰 일에만 이용됩니다.",
+        "key_expressions": ["visit a bank branch in person", "fill out paper forms", "24/7", "fewer bank branches", "getting a loan"]
+      },
+      {
+        "id": "h261220_08",
+        "topic": "8번 집에서 보낸 휴가 (루틴)",
+        "question_en": "What do you usually do when you spend your vacation at home?",
+        "question_ko": "집에서 휴가를 보낼 때 보통 무엇을 하시나요?",
+        "model_answer_en": "Since I have a 5-year-old daughter and a 6-month-old baby, we often prefer having a staycation at home rather than going somewhere crowded. Usually, I sleep in a little bit, order tasty delivery food, and relax on the couch. I also enjoy playing OOTP or watching Korean baseball games on TV while blowing off some steam.",
+        "model_answer_ko": "5살 딸과 6개월 아기가 있어서 붐비는 곳에 가기보다 집에서 휴가(스테이케이션)를 보내는 걸 더 선호해요. 보통은 조금 늦잠을 자고, 맛있는 배달 음식을 시켜 먹고, 소파에서 편히 쉽니다. 또 OOTP 게임을 하거나 TV로 한국 야구를 보며 스트레스를 푸는 걸 즐겨요.",
+        "key_expressions": ["having a staycation", "sleep in", "order delivery food", "relax on the couch"]
+      },
+      {
+        "id": "h261220_09",
+        "topic": "9번 집 휴가 (최근 경험)",
+        "question_en": "Tell me about the most recent time you stayed at home for a vacation. What did you do?",
+        "question_ko": "가장 최근에 집에서 휴가를 보냈던 때에 대해 말씀해 주세요. 무엇을 하셨나요?",
+        "model_answer_en": "Most recently, during a long holiday weekend, we decided to stay home instead of traveling far. In the morning, I took my daughter to the neighborhood park for an hour. After lunch, while the baby was napping, we watched a Disney animation together and shared some pastries. In the evening, my wife and I ordered fried chicken and had a great time relaxing.",
+        "model_answer_ko": "가장 최근에는 긴 연휴 주말 동안 멀리 여행 가는 대신 집에 있기로 했습니다. 아침에는 딸을 동네 공원에 데려가 한 시간 동안 놀았어요. 점심 후 아기가 낮잠 자는 동안 딸과 함께 디즈니 애니메이션을 보고 페이스트리를 나눠 먹었습니다. 저녁에는 아내와 치킨을 시켜 먹으며 정말 편하게 쉬었어요.",
+        "key_expressions": ["decided to stay home", "while the baby was napping", "shared some pastries", "had a great time"]
+      },
+      {
+        "id": "h261220_10",
+        "topic": "10번 집 휴가 (기억에 남는 경험)",
+        "question_en": "Tell me about a memorable vacation you spent at home. Why was it so special?",
+        "question_ko": "집에서 보낸 기억에 남는 휴가에 대해 말씀해 주세요. 왜 그렇게 특별했나요?",
+        "model_answer_en": "Speaking of staycations, the most memorable one was last summer when it rained heavily all week. Instead of feeling disappointed, we set up a small indoor tent in our living room for my daughter. We turned off the main lights, used a warm lantern, and read picture books inside. Seeing her so thrilled and happy made that simple staycation completely unforgettable!",
+        "model_answer_ko": "집 휴가 말이 나와서 말인데, 가장 기억에 남는 건 일주일 내내 비가 많이 왔던 작년 여름이었어요. 실망하는 대신 거실에 딸을 위한 작은 실내 텐트를 쳤습니다. 거실 불을 끄고 따뜻한 랜턴을 켠 채 안에서 그림책을 읽었어요. 딸이 그렇게 신나고 행복해하는 모습을 보니 그 소박한 집 휴가가 정말 잊을 수 없는 추억이 되었습니다.",
+        "key_expressions": ["set up an indoor tent", "warm lantern", "so thrilled", "completely unforgettable"]
+      },
+      {
+        "id": "h261220_11",
+        "topic": "11번 롤플레이① 새 집 구하기 질문",
+        "question_en": "I'm a real estate agent. You are looking for a new apartment. Ask me 3 or 4 questions about the place.",
+        "question_ko": "저는 부동산 중개인입니다. 당신은 새 아파트를 구하고 있습니다. 그 집에 대해 3~4가지 질문을 해보세요.",
+        "model_answer_en": "Hi, I'm calling because I'm interested in renting a new apartment. Can I ask you a few quick questions about the place? First, how much is the monthly rent and the security deposit, and are utilities included in the rent? Second, where is it located exactly, and is it close to a subway station? Third, how big is the apartment, and how many bedrooms does it have? Lastly, is it furnished with basic appliances like a fridge and a washing machine? Thanks! When can I come by to take a look?",
+        "model_answer_ko": "안녕하세요, 새 아파트를 임차하는 데 관심이 있어서 전화드렸습니다. 그 집에 대해 몇 가지 빠르게 여쭤봐도 될까요? 먼저 월세와 보증금이 얼마인지, 그리고 관리비(공과금)가 월세에 포함되어 있는지 궁금합니다. 둘째로 정확한 위치가 어디이고 지하철역과 가까운가요? 셋째로 아파트 크기가 얼마나 되고 방은 몇 개인가요? 마지막으로 냉장고나 세탁기 같은 기본 가전이 갖춰진 풀옵션인가요? 감사합니다! 언제 가서 둘러볼 수 있을까요?",
+        "key_expressions": ["monthly rent", "security deposit", "utilities included", "is it furnished", "basic appliances"]
+      },
+      {
+        "id": "h261220_12",
+        "topic": "12번 롤플레이② 창문 파손 해결",
+        "question_en": "I'm your landlord. You accidentally broke a window in your apartment. Call me, explain what happened, and offer 2 or 3 solutions.",
+        "question_ko": "저는 집주인입니다. 당신이 실수로 아파트 창문을 깼습니다. 전화해서 상황을 설명하고 2~3가지 해결책을 제시해 보세요.",
+        "model_answer_en": "Hi, this is apartment 302 calling. I'm calling to tell you some bad news, and I'm really sorry about this. Earlier today, I accidentally broke the living room window while moving a chair to clean the floor. Thankfully, no one got hurt, and I've already cleaned up all the broken glass. First, I can call a repair company myself and pay for the repair. Or, if you prefer, you can call your usual repair person, and I will cover the full cost. Also, I can send you photos of the window right now. Please let me know which option works best for you!",
+        "model_answer_ko": "안녕하세요, 302호입니다. 안 좋은 소식을 전해드리게 되어 정말 죄송합니다. 오늘 낮에 바닥 청소를 하려고 의자를 옮기다가 실수로 거실 창문을 깼어요. 다행히 다친 사람은 없고, 깨진 유리는 이미 다 치웠습니다. 우선 제가 직접 수리 업체에 연락해서 수리비를 지불할 수 있습니다. 아니면 원하시면 평소 아시는 수리 기사님을 부르셔도 제가 비용 전액을 부담하겠습니다. 또한 지금 바로 창문 사진도 보내드릴 수 있어요. 어떤 방법이 가장 편하신지 알려주세요!",
+        "key_expressions": ["accidentally broke", "cleaned up the broken glass", "if you prefer", "cover the full cost", "which option works best for you"]
+      },
+      {
+        "id": "h261220_13",
+        "topic": "13번 롤플레이③ 집안 물건 파손 경험",
+        "question_en": "Have you ever broken something valuable at home or damaged something in your house? What happened and how did you fix it?",
+        "question_ko": "집에서 소중한 물건을 깨거나 집 안의 무언가를 망가뜨린 적이 있나요? 무슨 일이 있었고 어떻게 해결하셨나요?",
+        "model_answer_en": "Actually, I had a similar experience about six months ago. One weekend, I was cleaning the living room, and I accidentally knocked over my favorite coffee mug. It fell onto the floor and broke into pieces. At that moment, I panicked because it was a gift from my friend, and there was sharp glass everywhere. First, I carefully swept up the big pieces and used a vacuum cleaner to make sure nothing was left. Even though I was upset at first, I bought a new one the next day. Since then, I'm much more careful around fragile things. I definitely learned my lesson!",
+        "model_answer_ko": "사실 6개월쯤 전에 비슷한 경험이 있어요. 어느 주말에 거실 청소를 하다가 실수로 제가 제일 좋아하는 커피 머그컵을 건드려 넘어뜨렸습니다. 바닥에 떨어져서 산산조각이 났어요. 친구에게 받은 선물인 데다 날카로운 유리 조각이 사방에 있어서 순간 정말 당황했습니다. 먼저 큰 조각들을 조심스럽게 쓸어 담고, 아무것도 남지 않도록 진공청소기를 돌렸어요. 처음엔 속상했지만 다음 날 새 컵을 샀습니다. 그 이후로 깨지기 쉬운 물건 주변에서는 훨씬 더 조심하게 되었어요. 확실히 교훈을 얻었습니다!",
+        "key_expressions": ["knocked over", "broke into pieces", "swept up", "fragile things", "learned my lesson"]
+      },
+      {
+        "id": "h261220_14",
+        "topic": "14번 음악 감상",
+        "question_en": "What kind of music do you like? Who is your favorite musician, and why do you like them?",
+        "question_ko": "어떤 종류의 음악을 좋아하시나요? 가장 좋아하는 뮤지션은 누구이고 왜 좋아하시나요?",
+        "model_answer_en": "I listen to a wide variety of music, but my favorite genre is upbeat rock and acoustic pop. I really love rock bands that have been around for over 20 years because their music is energetic and always pumps me up. Usually, I put on my wireless earbuds during my morning commute on the subway. Listening to their songs helps me wake up, relieve stress, and get into a great mood for work.",
+        "model_answer_ko": "저는 다양한 음악을 듣지만, 가장 좋아하는 장르는 경쾌한 록과 어쿠스틱 팝입니다. 20년 넘게 활동해 온 록 밴드를 정말 좋아하는데, 음악이 에너지 넘치고 항상 저를 신나게 해주기 때문이에요. 보통 아침 지하철 출근길에 무선 이어폰을 끼고 듣습니다. 그들의 노래를 들으면 잠도 깨고 스트레스도 풀리며 일할 기분이 좋아집니다.",
+        "key_expressions": ["upbeat rock", "been around for over 20 years", "pumps me up", "get into a great mood"]
+      },
+      {
+        "id": "h261220_15",
+        "topic": "15번 바이올린 연주자 질문 (롤플레이)",
+        "question_en": "Imagine you meet a violinist. Ask them 3 or 4 questions about playing the violin.",
+        "question_ko": "바이올린 연주자를 만났다고 가정해 봅시다. 바이올린 연주에 대해 3~4가지 질문을 해보세요.",
+        "model_answer_en": "Hi! I heard that you play the violin. That's so cool! I've always been curious about it. Can I ask you a few questions? First, when and why did you start playing the violin, and was it hard to learn at first? Second, how many hours a day do you usually practice? Third, what is the most difficult part about playing the violin? Lastly, what is your favorite piece of music to play, and do you have any tips for beginners like me? Thanks for sharing! I'd love to listen to you play sometime.",
+        "model_answer_ko": "안녕하세요! 바이올린을 연주하신다고 들었어요. 정말 멋지네요! 항상 궁금했는데 몇 가지 질문해도 될까요? 먼저 언제, 왜 바이올린을 시작하셨는지, 그리고 처음 배울 때 어려웠는지 궁금합니다. 둘째로 하루에 보통 몇 시간이나 연습하시나요? 셋째로 바이올린 연주에서 가장 어려운 부분은 무엇인가요? 마지막으로 연주하기 가장 좋아하는 곡이 무엇인지, 저 같은 초보자를 위한 팁이 있는지도 알고 싶어요! 공유해 주셔서 감사합니다. 언제 한 번 연주하시는 걸 꼭 들어보고 싶네요.",
+        "key_expressions": ["always been curious about", "how many hours a day", "most difficult part", "favorite piece of music", "tips for beginners"]
+      }
+    ]
+  }
+]

@@ -8,12 +8,13 @@ import type {
   ExpressionItem,
   GrammarItem,
   ItemType,
+  OpicExamRecord,
   StudyStats,
   UserProgress,
   VocabItem
 } from '../types/models';
 
-const DATA_PACK_VERSION = 9;
+const DATA_PACK_VERSION = 10;
 
 const KEYS = {
   vocab: 'opic_app_vocab_v1',
@@ -23,6 +24,7 @@ const KEYS = {
   settings: 'opic_app_settings_v1',
   stats: 'opic_app_stats_v1',
   opicAnswers: 'opic_app_user_opic_answers_v1',
+  examHistory: 'opic_app_exam_history_v1',
   packVersion: 'opic_app_pack_version'
 } as const;
 
@@ -158,6 +160,26 @@ export function saveUserOpicAnswer(questionId: string, text: string): Record<str
   const next = { ...prev, [questionId]: text };
   writeJson(KEYS.opicAnswers, next);
   return next;
+}
+
+export function loadExamHistory(defaults: OpicExamRecord[]): OpicExamRecord[] {
+  const saved = readJson<OpicExamRecord[]>(KEYS.examHistory, []);
+  const savedById = new Map(saved.map((item) => [item.id, item]));
+  const mergedDefaults = defaults.map((def) => {
+    const existing = savedById.get(def.id);
+    if (!existing) return def;
+    return {
+      ...def,
+      notes: existing.notes ?? def.notes
+    };
+  });
+  const defaultIds = new Set(defaults.map((d) => d.id));
+  const customRecords = saved.filter((item) => !defaultIds.has(item.id));
+  return [...customRecords, ...mergedDefaults];
+}
+
+export function saveExamHistory(records: OpicExamRecord[]): void {
+  writeJson(KEYS.examHistory, records);
 }
 
 export function resetProgressOnly(): void {

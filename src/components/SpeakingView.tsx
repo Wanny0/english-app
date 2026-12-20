@@ -2,23 +2,37 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Eye,
   EyeOff,
+  History,
   Mic,
   Pause,
   Play,
+  Plus,
   RotateCcw,
   Square,
   Timer,
+  Trash2,
   Volume2
 } from 'lucide-react';
 import dialoguesJson from '../../data/samples/dialogues_sample.json';
+import opicExamHistoryJson from '../../data/samples/opic_exam_history_sample.json';
 import opicSpeakingJson from '../../data/samples/opic_speaking_sample.json';
-import type { AppSettings, ExpressionItem } from '../types/models';
+import type {
+  AppSettings,
+  ExpressionItem,
+  OpicExamRecord,
+  OpicQuestionItem
+} from '../types/models';
 import {
   isRecordingSupported,
   startVoiceRecording,
   type VoiceRecorderSession
 } from '../utils/recorder';
-import { loadUserOpicAnswers, saveUserOpicAnswer } from '../utils/storage';
+import {
+  loadExamHistory,
+  loadUserOpicAnswers,
+  saveExamHistory,
+  saveUserOpicAnswer
+} from '../utils/storage';
 import { playAudioWithFallback, speakCustomTextWithAi } from '../utils/tts';
 
 interface DialogueTurn {
@@ -35,23 +49,25 @@ interface DialogueScenario {
   turns: DialogueTurn[];
 }
 
-interface OpicSpeakingItem {
-  id: string;
-  topic: string;
-  question_en: string;
-  question_ko: string;
-  model_answer_en: string;
-  model_answer_ko: string;
-  key_expressions: string[];
-}
-
 interface SpeakingViewProps {
   expressions: ExpressionItem[];
   settings: AppSettings;
 }
 
 const DIALOGUES = dialoguesJson as DialogueScenario[];
-const OPIC_QUESTIONS = opicSpeakingJson as OpicSpeakingItem[];
+const DEFAULT_EXAM_RECORDS: OpicExamRecord[] = [
+  ...(opicExamHistoryJson as OpicExamRecord[]),
+  {
+    id: 'exam_master_4_4',
+    date: '맞춤 서베이',
+    level: '4-4',
+    title: '맞춤 서베이 마스터 세트 (4-4)',
+    summary_ko: '내 서베이 12개 주제(공원·헬스·OOTP·야구·여행·카페) & 15문항 만능 세트',
+    notes: '서베이 선택 주제 및 롤플레이·AI 이슈 대비 세트',
+    is_custom: false,
+    questions: opicSpeakingJson as OpicQuestionItem[]
+  }
+];
 
 export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
   const [subMode, setSubMode] = useState<'dialogue' | 'shadowing' | 'opic'>('dialogue');
@@ -60,6 +76,19 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
 
   // 따라 말하기(섀도잉) 상태
   const [shadowIdx, setShadowIdx] = useState(0);
+
+  // 오픽 실전 기출 & 과거 이력 상태
+  const [examRecords, setExamRecords] = useState<OpicExamRecord[]>(() =>
+    loadExamHistory(DEFAULT_EXAM_RECORDS)
+  );
+  const [selectedExamId, setSelectedExamId] = useState<string>('exam_20261220');
+  const [showNewExamForm, setShowNewExamForm] = useState(false);
+  const [newExamDate, setNewExamDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [newExamLevel, setNewExamLevel] = useState('4-4');
+  const [newExamTitle, setNewExamTitle] = useState('');
+  const [newExamSummary, setNewExamSummary] = useState('');
+  const [newExamQuestionsRaw, setNewExamQuestionsRaw] = useState('');
+  const [newExamNotes, setNewExamNotes] = useState('');
 
   // 오픽 실전 말하기 상태
   const [opicIdx, setOpicIdx] = useState(0);
@@ -128,7 +157,69 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
   const currentDialogue =
     DIALOGUES.find((d) => d.id === selectedDialogueId) ?? DIALOGUES[0];
   const currentShadow = expressions[shadowIdx % Math.max(1, expressions.length)];
-  const currentOpic = OPIC_QUESTIONS[opicIdx % Math.max(1, OPIC_QUESTIONS.length)];
+  const currentExam =
+    examRecords.find((r) => r.id === selectedExamId) ?? examRecords[0];
+  const currentExamQuestions = currentExam?.questions ?? [];
+  const currentOpic =
+    currentExamQuestions[opicIdx % Math.max(1, currentExamQuestions.length)];
+
+  const handleUpdateExamNotes = (examId: string, notes: string) => {
+    const next = examRecords.map((r) => (r.id === examId ? { ...r, notes } : r));
+    setExamRecords(next);
+    saveExamHistory(next);
+  };
+
+  const handleCreateExamRecord = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lines = newExamQuestionsRaw
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!newExamTitle.trim() || lines.length === 0) return;
+
+    const recordId = `custom_exam_${Date.now()}`;
+    const newQuestions: OpicQuestionItem[] = lines.map((line, idx) => ({
+      id: `${recordId}_q${idx + 1}`,
+      topic: `${idx + 1}번 기출`,
+      question_en: line,
+      question_ko: '직접 등록한 기출 질문',
+      model_answer_en: '',
+      model_answer_ko: '',
+      key_expressions: []
+    }));
+
+    const created: OpicExamRecord = {
+      id: recordId,
+      date: newExamDate || new Date().toISOString().slice(0, 10),
+      level: newExamLevel.trim() || '4-4',
+      title: newExamTitle.trim(),
+      summary_ko: newExamSummary.trim() || `${newQuestions.length}문항 기출 복원`,
+      notes: newExamNotes.trim(),
+      is_custom: true,
+      questions: newQuestions
+    };
+
+    const next = [created, ...examRecords];
+    setExamRecords(next);
+    saveExamHistory(next);
+    setSelectedExamId(recordId);
+    setOpicIdx(0);
+    setShowNewExamForm(false);
+    setNewExamTitle('');
+    setNewExamSummary('');
+    setNewExamQuestionsRaw('');
+    setNewExamNotes('');
+  };
+
+  const handleDeleteExamRecord = (examId: string) => {
+    const next = examRecords.filter((r) => r.id !== examId);
+    setExamRecords(next);
+    saveExamHistory(next);
+    if (selectedExamId === examId && next[0]) {
+      setSelectedExamId(next[0].id);
+      setOpicIdx(0);
+    }
+  };
 
   return (
     <>
@@ -359,11 +450,130 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
         </section>
       )}
 
+      {subMode === 'opic' && (
+        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 800 }}>
+              <History size={17} color="#2563eb" /> 오픽 기출 · 응시 이력
+            </div>
+            <button
+              className="btn btn-soft btn-sm"
+              onClick={() => setShowNewExamForm((v) => !v)}
+            >
+              <Plus size={14} /> {showNewExamForm ? '닫기' : '새 기출 기록'}
+            </button>
+          </div>
+
+          <div className="chip-row" style={{ paddingBottom: 2 }}>
+            {examRecords.map((rec) => (
+              <button
+                key={rec.id}
+                className={`chip ${currentExam?.id === rec.id ? 'active' : ''}`}
+                onClick={() => {
+                  setSelectedExamId(rec.id);
+                  setOpicIdx(0);
+                  setTimerRunning(false);
+                  setSecondsLeft(timerDuration);
+                }}
+              >
+                {rec.title}
+              </button>
+            ))}
+          </div>
+
+          {currentExam && (
+            <div className="tip-box" style={{ fontSize: '0.8rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                <strong>
+                  {currentExam.date} · 난이도 {currentExam.level} ({currentExamQuestions.length}문항)
+                </strong>
+                {currentExam.is_custom && (
+                  <button
+                    className="btn btn-danger btn-sm"
+                    style={{ padding: '2px 7px', fontSize: '0.72rem' }}
+                    onClick={() => handleDeleteExamRecord(currentExam.id)}
+                  >
+                    <Trash2 size={12} /> 삭제
+                  </button>
+                )}
+              </div>
+              <div style={{ marginTop: 3 }}>{currentExam.summary_ko}</div>
+              <input
+                type="text"
+                className="input-field"
+                style={{ marginTop: 6, padding: '6px 10px', fontSize: '0.78rem' }}
+                placeholder="응시 후기·목표 등급·실수 메모 (자동 저장)"
+                value={currentExam.notes || ''}
+                onChange={(e) => handleUpdateExamNotes(currentExam.id, e.target.value)}
+              />
+            </div>
+          )}
+
+          {showNewExamForm && (
+            <form
+              onSubmit={handleCreateExamRecord}
+              className="example-box"
+              style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+            >
+              <strong style={{ fontSize: '0.86rem' }}>새 오픽 응시 이력 추가 (로컬 저장)</strong>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                <input
+                  type="date"
+                  className="input-field"
+                  value={newExamDate}
+                  onChange={(e) => setNewExamDate(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="input-field"
+                  placeholder="난이도 (예: 4-4, 5-5)"
+                  value={newExamLevel}
+                  onChange={(e) => setNewExamLevel(e.target.value)}
+                />
+              </div>
+              <input
+                type="text"
+                className="input-field"
+                placeholder="제목 (예: 2026-12-28 2차 응시 기출)"
+                value={newExamTitle}
+                onChange={(e) => setNewExamTitle(e.target.value)}
+                required
+              />
+              <input
+                type="text"
+                className="input-field"
+                placeholder="출제 주제 요약 (예: 공원·은행·집 파손·음악)"
+                value={newExamSummary}
+                onChange={(e) => setNewExamSummary(e.target.value)}
+              />
+              <textarea
+                className="input-field"
+                rows={4}
+                placeholder="기억나는 영어 질문을 한 줄에 하나씩 입력하세요."
+                value={newExamQuestionsRaw}
+                onChange={(e) => setNewExamQuestionsRaw(e.target.value)}
+                required
+              />
+              <input
+                type="text"
+                className="input-field"
+                placeholder="시험 후기 / 점수 메모 (선택)"
+                value={newExamNotes}
+                onChange={(e) => setNewExamNotes(e.target.value)}
+              />
+              <button type="submit" className="btn btn-primary btn-sm">
+                기출 이력 저장하기
+              </button>
+            </form>
+          )}
+        </section>
+      )}
+
       {subMode === 'opic' && currentOpic && (
         <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <span className="tag tag-blue">
-              오픽 실전 {opicIdx + 1}/{OPIC_QUESTIONS.length} · {currentOpic.topic}
+              오픽 실전 {opicIdx + 1}/{currentExamQuestions.length} · {currentOpic.topic}
             </span>
             <div style={{ display: 'flex', gap: 4 }}>
               <button
@@ -409,7 +619,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                 className="btn btn-soft btn-sm"
                 onClick={() =>
                   playAudioWithFallback(
-                    `./audio/opic/${currentOpic.id}_q.mp3?v=3`,
+                    currentExam?.is_custom ? undefined : `./audio/opic/${currentOpic.id}_q.mp3?v=4`,
                     currentOpic.question_en,
                     settings.ttsRate,
                     settings.ttsLang
@@ -422,7 +632,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                 className="btn btn-secondary btn-sm"
                 onClick={() =>
                   playAudioWithFallback(
-                    `./audio/opic/${currentOpic.id}_q.mp3?v=3`,
+                    currentExam?.is_custom ? undefined : `./audio/opic/${currentOpic.id}_q.mp3?v=4`,
                     currentOpic.question_en,
                     0.8,
                     settings.ttsLang
@@ -500,48 +710,52 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
                 </button>
               </div>
               <div style={{ lineHeight: 1.55, color: '#0f172a' }}>
-                {currentOpic.model_answer_en}
+                {currentOpic.model_answer_en || '등록된 AI 모범 답변이 없습니다. 내 답변 작성 탭에서 직접 스크립트를 작성해 보세요.'}
               </div>
-              {showOpicAnswerKo && (
+              {showOpicAnswerKo && currentOpic.model_answer_ko && (
                 <div className="muted" style={{ fontSize: '0.84rem', lineHeight: 1.5 }}>
                   {currentOpic.model_answer_ko}
                 </div>
               )}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {currentOpic.key_expressions.map((expr) => (
-                  <span key={expr} className="tag tag-green">
-                    {expr}
-                  </span>
-                ))}
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                <button
-                  className="btn btn-soft btn-sm"
-                  onClick={() =>
-                    playAudioWithFallback(
-                      `./audio/opic/${currentOpic.id}_a.mp3?v=3`,
-                      currentOpic.model_answer_en,
-                      settings.ttsRate,
-                      settings.ttsLang
-                    )
-                  }
-                >
-                  <Volume2 size={14} /> AI 답변 듣기 1.0x
-                </button>
-                <button
-                  className="btn btn-secondary btn-sm"
-                  onClick={() =>
-                    playAudioWithFallback(
-                      `./audio/opic/${currentOpic.id}_a.mp3?v=3`,
-                      currentOpic.model_answer_en,
-                      0.8,
-                      settings.ttsLang
-                    )
-                  }
-                >
-                  천천히 0.8x
-                </button>
-              </div>
+              {currentOpic.key_expressions.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                  {currentOpic.key_expressions.map((expr) => (
+                    <span key={expr} className="tag tag-green">
+                      {expr}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {currentOpic.model_answer_en && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  <button
+                    className="btn btn-soft btn-sm"
+                    onClick={() =>
+                      playAudioWithFallback(
+                        currentExam?.is_custom ? undefined : `./audio/opic/${currentOpic.id}_a.mp3?v=4`,
+                        currentOpic.model_answer_en,
+                        settings.ttsRate,
+                        settings.ttsLang
+                      )
+                    }
+                  >
+                    <Volume2 size={14} /> AI 답변 듣기 1.0x
+                  </button>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    onClick={() =>
+                      playAudioWithFallback(
+                        currentExam?.is_custom ? undefined : `./audio/opic/${currentOpic.id}_a.mp3?v=4`,
+                        currentOpic.model_answer_en,
+                        0.8,
+                        settings.ttsLang
+                      )
+                    }
+                  >
+                    천천히 0.8x
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="example-box" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -623,7 +837,7 @@ export function SpeakingView({ expressions, settings }: SpeakingViewProps) {
           <button
             className="btn btn-secondary btn-block"
             onClick={() => {
-              setOpicIdx((i) => (i + 1) % OPIC_QUESTIONS.length);
+              setOpicIdx((i) => (i + 1) % Math.max(1, currentExamQuestions.length));
               setTimerRunning(false);
               setSecondsLeft(timerDuration);
             }}

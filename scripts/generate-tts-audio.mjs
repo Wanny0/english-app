@@ -31,6 +31,11 @@ const opicSpeaking = fs.existsSync(opicSpeakingPath)
   ? JSON.parse(fs.readFileSync(opicSpeakingPath, 'utf8'))
   : [];
 
+const opicExamHistoryPath = path.join(root, 'data', 'samples', 'opic_exam_history_sample.json');
+const opicExamHistory = fs.existsSync(opicExamHistoryPath)
+  ? JSON.parse(fs.readFileSync(opicExamHistoryPath, 'utf8'))
+  : [];
+
 const jobs = [];
 
 if (!onlyExpressions && !onlyExpressionsAndOpic && !onlyOpic) {
@@ -118,13 +123,33 @@ if (!onlyExpressions) {
       outPath: path.join(root, 'public', 'audio', 'opic', `${item.id}_a.mp3`)
     });
   }
+
+  for (const exam of opicExamHistory) {
+    for (const q of exam.questions || []) {
+      jobs.push({
+        text: q.question_en,
+        voice: VOICE_MALE,
+        format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+        outPath: path.join(root, 'public', 'audio', 'opic', `${q.id}_q.mp3`)
+      });
+      jobs.push({
+        text: q.model_answer_en,
+        voice: VOICE_FEMALE,
+        format: OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+        outPath: path.join(root, 'public', 'audio', 'opic', `${q.id}_a.mp3`)
+      });
+    }
+  }
 }
 
 function sanitizeTtsText(text) {
   return String(text)
+    .replace(/24\/7/g, 'twenty-four seven')
+    .replace(/\.{3}/g, ' ')
     .replace(/[—–]/g, ', ')
     .replace(/&/g, ' and ')
     .replace(/[<>]/g, '')
+    .replace(/,\s*,+/g, ',')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -181,20 +206,21 @@ async function processJob(job) {
   }
 
   let lastErr;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
     try {
       await synthesizeToFile(job);
+      await new Promise((r) => setTimeout(r, 500));
       return 'created';
     } catch (err) {
       lastErr = err;
-      await new Promise((r) => setTimeout(r, 400 * attempt));
+      await new Promise((r) => setTimeout(r, 1000 * attempt));
     }
   }
-  throw lastErr;
+  throw new Error(`Failed [${job.outPath}] text="${sanitizeTtsText(job.text)}": ${lastErr?.message || lastErr}`);
 }
 
 async function main() {
-  const concurrency = 3;
+  const concurrency = 1;
   let index = 0;
   let created = 0;
   let skipped = 0;

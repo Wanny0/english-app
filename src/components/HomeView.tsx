@@ -168,7 +168,7 @@ export function HomeView({
             맞춤 스토리·롤플레이
           </button>
           <button className="btn btn-primary btn-sm" onClick={() => onNavigate('speaking')}>
-            실전 15문항 연습
+            실전 15문항 (12/20 기출)
           </button>
         </div>
 

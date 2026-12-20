@@ -82,3 +82,24 @@ export interface StudyStats {
   streakDays: number;
   lastStudyDate: string; // YYYY-MM-DD
 }
+
+export interface OpicQuestionItem {
+  id: string;
+  topic: string;
+  question_en: string;
+  question_ko: string;
+  model_answer_en: string;
+  model_answer_ko: string;
+  key_expressions: string[];
+}
+
+export interface OpicExamRecord {
+  id: string;
+  date: string;
+  level: string;
+  title: string;
+  summary_ko: string;
+  notes?: string;
+  is_custom?: boolean;
+  questions: OpicQuestionItem[];
+}
