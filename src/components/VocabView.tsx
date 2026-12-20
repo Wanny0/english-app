@@ -96,14 +96,14 @@ export function VocabView({
     const unique = Array.from(new Set(vocab.map((v) => v.opic_topic))).filter(
       (t) => t !== '내 오픽 맞춤'
     );
-    const weekCount = Math.max(1, Math.ceil(vocab.length / 100));
-    const weekLabels = Array.from({ length: weekCount }, (_, idx) => `${idx + 1}주차`);
+    const dayCount = Math.max(1, Math.ceil(vocab.length / 50));
+    const dayLabels = Array.from({ length: dayCount }, (_, idx) => `Day ${idx + 1}`);
     const hasCustomTopic = vocab.some((v) => v.opic_topic === '내 오픽 맞춤');
     return [
       '전체',
       '복습 필요',
       ...(hasCustomTopic ? ['내 오픽 맞춤'] : []),
-      ...weekLabels,
+      ...dayLabels,
       ...unique
     ];
   }, [vocab]);
@@ -116,10 +116,10 @@ export function VocabView({
       );
       return due.length > 0 ? due : vocab;
     }
-    const weekMatch = topicFilter.match(/^(\d+)주차$/);
-    if (weekMatch) {
-      const weekNum = Number(weekMatch[1]);
-      return vocab.slice((weekNum - 1) * 100, weekNum * 100);
+    const dayMatch = topicFilter.match(/^Day (\d+)$/);
+    if (dayMatch) {
+      const dayNum = Number(dayMatch[1]);
+      return vocab.slice((dayNum - 1) * 50, dayNum * 50);
     }
     return vocab.filter((v) => v.opic_topic === topicFilter);
   }, [vocab, topicFilter, progressMap]);

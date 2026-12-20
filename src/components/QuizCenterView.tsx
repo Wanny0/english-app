@@ -27,18 +27,7 @@ interface QuizCenterViewProps {
 }
 
 type QuizArea = 'vocab' | 'grammar' | 'expressions' | 'konglish' | 'mixed';
-type QuizScope =
-  | 'all'
-  | 'mastered'
-  | 'weak'
-  | 'week1'
-  | 'week2'
-  | 'week3'
-  | 'week4'
-  | 'week5'
-  | 'week6'
-  | 'week7'
-  | 'topic';
+type QuizScope = 'all' | 'mastered' | 'weak' | 'topic' | `day${number}`;
 
 interface QuizQuestion {
   uid: string;
@@ -133,16 +122,10 @@ export function QuizCenterView({
 
   const buildQuestions = (): QuizQuestion[] => {
     const pool: QuizQuestion[] = [];
-    const weekMap: Record<string, [number, number]> = {
-      week1: [0, 100],
-      week2: [100, 200],
-      week3: [200, 300],
-      week4: [300, 400],
-      week5: [400, 500],
-      week6: [500, 600],
-      week7: [600, 700]
-    };
-    const slice = weekMap[scope];
+    const dayMatch = scope.match(/^day(\d+)$/);
+    const slice: [number, number] | undefined = dayMatch
+      ? [(Number(dayMatch[1]) - 1) * 50, Number(dayMatch[1]) * 50]
+      : undefined;
 
     if (area === 'vocab' || area === 'mixed') {
       const vList = filterByScope(vocab, 'vocab', (v) => v.opic_topic, slice);
@@ -354,7 +337,7 @@ export function QuizCenterView({
                   onClick={() => {
                     setArea(k);
                     setSelectedTopic('전체');
-                    if ((k === 'grammar' || k === 'expressions' || k === 'konglish') && scope.startsWith('week')) {
+                    if ((k === 'grammar' || k === 'expressions' || k === 'konglish') && scope.startsWith('day')) {
                       setScope('all');
                     }
                   }}
@@ -367,7 +350,7 @@ export function QuizCenterView({
 
           <div>
             <div className="muted" style={{ marginBottom: 6, fontWeight: 700 }}>
-              2. 학습 범위 (과거 암기 · 오답 · 주차 · 주제)
+              2. 학습 범위 (과거 암기 · 오답 · Day(50단어) · 주제)
             </div>
             <div className="chip-row">
               {(
@@ -377,15 +360,10 @@ export function QuizCenterView({
                   ['weak', '오답·헷갈림'],
                   ['topic', '주제/분류 선택'],
                   ...(area === 'vocab' || area === 'mixed'
-                    ? [
-                        ['week1', '1주차'],
-                        ['week2', '2주차'],
-                        ['week3', '3주차'],
-                        ['week4', '4주차'],
-                        ['week5', '5주차'],
-                        ['week6', '6주차'],
-                        ['week7', '7주차']
-                      ]
+                    ? Array.from({ length: Math.max(1, Math.ceil(vocab.length / 50)) }, (_, idx) => [
+                        `day${idx + 1}` as QuizScope,
+                        `Day ${idx + 1}`
+                      ])
                     : [])
                 ] as [QuizScope, string][]
               ).map(([k, label]) => (
